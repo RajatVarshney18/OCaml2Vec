@@ -1,0 +1,7 @@
+define @camlExample__less_300(%x_302 {mach_type: val}, %y_303 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_302, %y_303
+    %t1 {mach_type: int} = Clsl %t0, 1
+    %t2 {mach_type: int} = Caddi %t1, 1
+    ret %t2
+}

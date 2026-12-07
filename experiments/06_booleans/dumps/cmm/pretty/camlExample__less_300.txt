@@ -1,0 +1,9 @@
+Cop (Caddi,
+  [Cop (Clsl,
+     [Cop (Ccmpi Clt,
+        [Cvar x/302; Cvar y/303],
+        dbg);
+      Cconst_int (1, dbg)],
+     dbg);
+   Cconst_int (1, dbg)],
+  dbg)

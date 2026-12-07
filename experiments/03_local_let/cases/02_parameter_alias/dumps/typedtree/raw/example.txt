@@ -1,0 +1,51 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[3,54+7])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..example.ml[1,0+11])
+          Tpat_var "compute/267"
+        expression (example.ml[1,0+12]..example.ml[3,54+7]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[1,0+13]..example.ml[1,0+14])
+                extra
+                  Tpat_extra_constraint
+                  core_type (example.ml[1,0+17]..example.ml[1,0+20])
+                    Ttyp_constr "int/1!"
+                    []
+                Tpat_alias "x/269"
+                pattern (example.ml[1,0+13]..example.ml[1,0+14])
+                  Tpat_any
+              expression (example.ml[1,0+22]..example.ml[3,54+7]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[1,0+23]..example.ml[1,0+25])
+                      extra
+                        Tpat_extra_constraint
+                        core_type (example.ml[1,0+28]..example.ml[1,0+31])
+                          Ttyp_constr "int/1!"
+                          []
+                      Tpat_alias "_y/270"
+                      pattern (example.ml[1,0+23]..example.ml[1,0+25])
+                        Tpat_any
+                    expression (example.ml[2,35+2]..example.ml[3,54+7])
+                      Texp_let Nonrec
+                      [
+                        <def>
+                          pattern (example.ml[2,35+6]..example.ml[2,35+11])
+                            Tpat_var "alias/271"
+                          expression (example.ml[2,35+14]..example.ml[2,35+15])
+                            Texp_ident "x/269"
+                      ]
+                      expression (example.ml[3,54+2]..example.ml[3,54+7])
+                        Texp_ident "alias/271"
+                ]
+          ]
+    ]
+]
+

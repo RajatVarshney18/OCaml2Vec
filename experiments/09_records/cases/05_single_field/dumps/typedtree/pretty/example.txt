@@ -1,0 +1,14 @@
+Typedtree module Example (inspection only)
+Tstr_type type box = { value : int; }
+Tstr_value Nonrecursive
+  Tpat_var compute_269 : int -> int -> box
+    Texp_function parameter x_271 : int -> int -> box
+      Tpat_var x_271 : int
+      Texp_function parameter y_272 : int -> box
+        Tpat_var y_272 : int
+        Texp_record : box
+          field value (position 0):
+            Texp_apply : int
+              Texp_ident Stdlib.+ : int -> int -> int
+              Texp_ident x : int
+              Texp_ident y : int

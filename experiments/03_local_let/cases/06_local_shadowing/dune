@@ -1,0 +1,3 @@
+(library
+ (name let_case_06_local_shadowing)
+ (modules example))

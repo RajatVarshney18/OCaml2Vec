@@ -1,0 +1,23 @@
+Typedtree module Example (inspection only)
+Tstr_type type point = { x : int; y : int; }
+Tstr_value Nonrecursive
+  Tpat_var compute_270 : int -> int -> point
+    Texp_function parameter x_272 : int -> int -> point
+      Tpat_var x_272 : int
+      Texp_function parameter y_273 : int -> point
+        Tpat_var y_273 : int
+        Texp_ifthenelse : point
+          Texp_apply : bool
+            Texp_ident Stdlib.< : int -> int -> bool
+            Texp_ident x : int
+            Texp_ident y : int
+          Texp_record : point
+            field x (position 0):
+              Texp_ident x : int
+            field y (position 1):
+              Texp_ident y : int
+          Texp_record : point
+            field x (position 0):
+              Texp_ident y : int
+            field y (position 1):
+              Texp_ident x : int

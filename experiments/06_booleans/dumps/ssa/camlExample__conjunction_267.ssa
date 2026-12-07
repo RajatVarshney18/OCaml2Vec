@@ -1,0 +1,16 @@
+define @camlExample__conjunction_267(%a_269 {mach_type: val}, %b_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cne] %a_269, 1
+    condbr %t0, b2, b3
+b1:
+    br b5
+b2:
+    br b4
+b3:
+    br b1
+b4:
+    br b5
+b5:
+    %t1 {mach_type: val} = phi [b4: %b_270], [b1: 1]
+    ret %t1
+}

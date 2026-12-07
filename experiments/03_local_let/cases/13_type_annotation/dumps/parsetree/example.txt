@@ -1,0 +1,62 @@
+[
+  structure_item (example.ml[1,0+0]..[3,47+11])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..[1,0+11])
+          Ppat_var "compute" (example.ml[1,0+4]..[1,0+11])
+        expression (example.ml[1,0+12]..[3,47+11]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+12]..[1,0+13])
+            Ppat_var "x" (example.ml[1,0+12]..[1,0+13])
+          expression (example.ml[1,0+14]..[3,47+11]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[1,0+14]..[1,0+15])
+              Ppat_var "y" (example.ml[1,0+14]..[1,0+15])
+            expression (example.ml[2,18+2]..[3,47+11])
+              Pexp_let Nonrec
+              [
+                <def>
+                  pattern (example.ml[2,18+6]..[2,18+17])
+                    Ppat_constraint
+                    pattern (example.ml[2,18+7]..[2,18+10])
+                      Ppat_var "sum" (example.ml[2,18+7]..[2,18+10])
+                    core_type (example.ml[2,18+13]..[2,18+16])
+                      Ptyp_constr "int" (example.ml[2,18+13]..[2,18+16])
+                      []
+                  expression (example.ml[2,18+20]..[2,18+25])
+                    Pexp_apply
+                    expression (example.ml[2,18+22]..[2,18+23])
+                      Pexp_ident "+" (example.ml[2,18+22]..[2,18+23])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[2,18+20]..[2,18+21])
+                          Pexp_ident "x" (example.ml[2,18+20]..[2,18+21])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[2,18+24]..[2,18+25])
+                          Pexp_ident "y" (example.ml[2,18+24]..[2,18+25])
+                    ]
+              ]
+              expression (example.ml[3,47+2]..[3,47+11])
+                Pexp_apply
+                expression (example.ml[3,47+6]..[3,47+7])
+                  Pexp_ident "*" (example.ml[3,47+6]..[3,47+7])
+                [
+                  <arg>
+                  Nolabel
+                    expression (example.ml[3,47+2]..[3,47+5])
+                      Pexp_ident "sum" (example.ml[3,47+2]..[3,47+5])
+                  <arg>
+                  Nolabel
+                    expression (example.ml[3,47+8]..[3,47+11])
+                      Pexp_ident "sum" (example.ml[3,47+8]..[3,47+11])
+                ]
+    ]
+]
+

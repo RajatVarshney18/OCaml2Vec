@@ -1,0 +1,5 @@
+define @camlExample__compute_273(%n_275 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__even_267, %n_275
+    ret %t0
+}

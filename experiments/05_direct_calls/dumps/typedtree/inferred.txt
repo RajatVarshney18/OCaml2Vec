@@ -1,0 +1,9 @@
+val add : int -> int -> int
+val square : int -> int
+val direct : int -> int -> int
+val nested : int -> int -> int
+val bound : int -> int -> int
+val branches : int -> int -> int
+val operands : int -> int -> int
+val discarded : int -> int -> int
+val constants : int -> int -> int

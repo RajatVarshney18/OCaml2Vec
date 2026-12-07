@@ -1,0 +1,7 @@
+define @camlExample__operands_291(%x_293 {mach_type: val}, %y_294 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__square_271, %y_294
+    %t1 {mach_type: val} = Capply @camlExample__square_271, %x_293
+    %t2 {mach_type: val} = Capply @camlExample__add_267, %t1, %t0
+    ret %t2
+}

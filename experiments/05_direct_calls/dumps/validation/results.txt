@@ -1,0 +1,1 @@
+PASS: 7700 native/Cmm/SSA comparisons; stock Cmm equality; all emitted SSA validated; execution traces and right-to-left nested call order; four unsupported forms rejected.

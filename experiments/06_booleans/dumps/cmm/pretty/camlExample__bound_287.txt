@@ -1,0 +1,17 @@
+Clet (both/291,
+  Ccatch (Nonrecursive,
+    [(9, [],
+      Cconst_int (1, dbg),
+      dbg)],
+    Cifthenelse (
+      Cop (Ccmpi Cne,
+        [Cvar a/289; Cconst_int (1, dbg)],
+        dbg),
+      dbg,
+      Cvar b/290,
+      dbg,
+      Cexit (9, []),
+      dbg)),
+  Cop (Csubi,
+    [Cconst_int (4, dbg); Cvar both/291],
+    dbg))

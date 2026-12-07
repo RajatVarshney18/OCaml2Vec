@@ -1,0 +1,3 @@
+(library
+ (name let_case_12_wildcard_binding)
+ (modules example))

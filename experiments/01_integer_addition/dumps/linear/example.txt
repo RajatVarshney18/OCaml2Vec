@@ -1,0 +1,15 @@
+*** Linearized code
+camlExample__add_267: {example.ml:1,8-19}
+  L100: {example.ml:1,14-19}
+  I/31[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:1,14-19}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L101:
+  add/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := add/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

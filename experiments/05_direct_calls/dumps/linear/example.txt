@@ -1,0 +1,114 @@
+*** Linearized code
+camlExample__add_267: {example.ml:1,23-34}
+  L100: {example.ml:1,29-34}
+  I/31[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:1,29-34}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__square_271: {example.ml:2,26-35}
+  L101:
+  I/30[%rbx] := x/29[%rax]
+  I/30[%rbx] := I/30[%rbx] >>s 1 {example.ml:2,30-35}
+  I/31[%rax] := I/31[%rax] + -1 {example.ml:2,30-35}
+  I/32[%rax] := I/32[%rax] * I/30[%rbx] {example.ml:2,30-35}
+  I/33[%rax] := I/33[%rax] + 1 {example.ml:2,30-35}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__direct_274: {example.ml:3,11-24}
+  L102: {example.ml:3,17-24}
+  tailcall "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:3,17-24}
+  
+*** Linearized code
+camlExample__nested_278: {example.ml:4,11-33}
+  prologue {example.ml:4,24-33}
+  L103: {example.ml:4,24-33}
+  {}
+  R/0[%rax] := call "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:4,24-33}
+  tailcall "camlExample__square_271" R/0[%rax] {example.ml:4,17-33}
+  
+*** Linearized code
+camlExample__bound_282: {example.ml:5,10-40}
+  prologue {example.ml:5,24-31}
+  L105: {example.ml:5,24-31}
+  {}
+  R/0[%rax] := call "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:5,24-31}
+  I/32[%rbx] := n/31[%rax]
+  I/32[%rbx] := I/32[%rbx] >>s 1 {example.ml:5,35-40}
+  I/33[%rax] := I/33[%rax] + -1 {example.ml:5,35-40}
+  I/34[%rax] := I/34[%rax] * I/32[%rbx] {example.ml:5,35-40}
+  I/35[%rax] := I/35[%rax] + 1 {example.ml:5,35-40}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__branches_287: {example.ml:6,13-54}
+  L108:
+  if x/29[%rax] >=s y/30[%rbx] goto L107
+  tailcall "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:6,33-40}
+  L107:
+  tailcall "camlExample__square_271" R/0[%rax] {example.ml:6,46-54}
+  
+*** Linearized code
+camlExample__operands_291: {example.ml:7,13-44}
+  prologue
+  L109:
+  spilled-x/34[s0] := x/29[%rax] (spill)
+  y/30[%rax] := R/1[%rbx]
+  {spilled-x/34[s0]*}
+  R/0[%rax] := call "camlExample__square_271" R/0[%rax] {example.ml:7,34-44}
+  V/33[s1] := V/31[%rax] (spill)
+  x/35[%rax] := spilled-x/34[s0] (reload)
+  {V/33[s1]*}
+  R/0[%rax] := call "camlExample__square_271" R/0[%rax] {example.ml:7,23-33}
+  V/36[%rbx] := V/33[s1] (reload)
+  tailcall "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:7,19-44}
+  
+*** Linearized code
+camlExample__discarded_295: {example.ml:8,14-47}
+  prologue
+  L112:
+  spilled-x/32[s0] := x/29[%rax] (spill)
+  spilled-y/31[s1] := y/30[%rbx] (spill)
+  {spilled-y/31[s1]* spilled-x/32[s0]*}
+  call "camlExample__square_271" R/0[%rax] {example.ml:8,28-36}
+  x/33[%rax] := spilled-x/32[s0] (reload)
+  y/34[%rbx] := spilled-y/31[s1] (reload)
+  tailcall "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:8,40-47}
+  
+*** Linearized code
+camlExample__constants_299: {example.ml:9,14-35}
+  prologue
+  L114:
+  spilled-y/33[s0] := y/30[%rbx] (spill)
+  I/31[%rbx] := 15
+  {spilled-y/33[s0]*}
+  R/0[%rax] := call "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:9,24-33}
+  y/34[%rbx] := spilled-y/33[s0] (reload)
+  tailcall "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:9,20-35}
+  
+*** Linearized code
+camlExample__entry:
+  L116:
+  add/29[%rax] := "camlExample__9"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := add/29[%rax] (init)
+  square/31[%rax] := "camlExample__8"
+  val[I/32[%rbx] + 8] := square/31[%rax] (init)
+  direct/33[%rax] := "camlExample__7"
+  val[I/34[%rbx] + 16] := direct/33[%rax] (init)
+  nested/35[%rax] := "camlExample__6"
+  val[I/36[%rbx] + 24] := nested/35[%rax] (init)
+  bound/37[%rax] := "camlExample__5"
+  val[I/38[%rbx] + 32] := bound/37[%rax] (init)
+  branches/39[%rax] := "camlExample__4"
+  val[I/40[%rbx] + 40] := branches/39[%rax] (init)
+  operands/41[%rax] := "camlExample__3"
+  val[I/42[%rbx] + 48] := operands/41[%rax] (init)
+  discarded/43[%rax] := "camlExample__2"
+  val[I/44[%rbx] + 56] := discarded/43[%rax] (init)
+  constants/45[%rax] := "camlExample__1"
+  val[I/46[%rbx] + 64] := constants/45[%rax] (init)
+  I/47[%rax] := 1
+  return R/0[%rax]
+  

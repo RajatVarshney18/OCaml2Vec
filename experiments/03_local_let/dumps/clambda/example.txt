@@ -1,0 +1,10 @@
+
+clambda:
+(seq
+  (let
+    (square_sum/267
+       (closure 
+         (fun camlExample__square_sum_267:int 2  x/269[int] y/270[int]
+           (let (sum/271:int (+ x/269 y/270)) (* sum/271 sum/271))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) square_sum/267))
+  0)

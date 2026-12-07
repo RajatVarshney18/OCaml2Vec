@@ -1,0 +1,19 @@
+Clet (p/274,
+  Cop (Calloc,
+    [Cconst_natint (2048n, dbg);
+     Cvar x/272;
+     Cvar y/273],
+    dbg),
+  Cop (Caddi,
+    [Cop (Caddi,
+       [Cop (Cload (Word_val, Mutable),
+          [Cvar p/274],
+          dbg);
+        Cop (Cload (Word_val, Mutable),
+          [Cop (Cadda,
+             [Cvar p/274; Cconst_int (8, dbg)],
+             dbg)],
+          dbg)],
+       dbg);
+     Cconst_int (-1, dbg)],
+    dbg))

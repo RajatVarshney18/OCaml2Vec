@@ -1,0 +1,57 @@
+[
+  structure_item (example.ml[1,0+0]..[3,38+16])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..[1,0+11])
+          Ppat_var "compute" (example.ml[1,0+4]..[1,0+11])
+        expression (example.ml[1,0+12]..[3,38+16]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+12]..[1,0+13])
+            Ppat_var "x" (example.ml[1,0+12]..[1,0+13])
+          expression (example.ml[1,0+14]..[3,38+16]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[1,0+14]..[1,0+15])
+              Ppat_var "y" (example.ml[1,0+14]..[1,0+15])
+            expression (example.ml[2,18+2]..[3,38+16])
+              Pexp_let Nonrec
+              [
+                <def>
+                  pattern (example.ml[2,18+6]..[2,18+12])
+                    Ppat_var "offset" (example.ml[2,18+6]..[2,18+12])
+                  expression (example.ml[2,18+15]..[2,18+16])
+                    Pexp_constant PConst_int (7,None)
+              ]
+              expression (example.ml[3,38+2]..[3,38+16])
+                Pexp_apply
+                expression (example.ml[3,38+8]..[3,38+9])
+                  Pexp_ident "+" (example.ml[3,38+8]..[3,38+9])
+                [
+                  <arg>
+                  Nolabel
+                    expression (example.ml[3,38+2]..[3,38+7])
+                      Pexp_apply
+                      expression (example.ml[3,38+4]..[3,38+5])
+                        Pexp_ident "+" (example.ml[3,38+4]..[3,38+5])
+                      [
+                        <arg>
+                        Nolabel
+                          expression (example.ml[3,38+2]..[3,38+3])
+                            Pexp_ident "x" (example.ml[3,38+2]..[3,38+3])
+                        <arg>
+                        Nolabel
+                          expression (example.ml[3,38+6]..[3,38+7])
+                            Pexp_ident "y" (example.ml[3,38+6]..[3,38+7])
+                      ]
+                  <arg>
+                  Nolabel
+                    expression (example.ml[3,38+10]..[3,38+16])
+                      Pexp_ident "offset" (example.ml[3,38+10]..[3,38+16])
+                ]
+    ]
+]
+

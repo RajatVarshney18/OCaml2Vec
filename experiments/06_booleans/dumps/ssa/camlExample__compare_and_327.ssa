@@ -1,0 +1,19 @@
+define @camlExample__compare_and_327(%x_329 {mach_type: val}, %y_330 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_329, %y_330
+    condbr %t0, b2, b3
+b1:
+    br b5
+b2:
+    %t1 {mach_type: int} = Ccmpi [predicate=Cgt] %x_329, 1
+    %t2 {mach_type: int} = Clsl %t1, 1
+    %t3 {mach_type: int} = Caddi %t2, 1
+    br b4
+b3:
+    br b1
+b4:
+    br b5
+b5:
+    %t4 {mach_type: int} = phi [b4: %t3], [b1: 1]
+    ret %t4
+}

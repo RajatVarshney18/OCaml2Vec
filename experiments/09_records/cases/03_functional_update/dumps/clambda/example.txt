@@ -1,0 +1,10 @@
+
+clambda:
+(seq
+  (let
+    (compute/270
+       (closure 
+         (fun camlExample__compute_270 1  p/272
+           (makeblock 0 (int,int) (+ (field 0 p/272) 1) (field 1 p/272))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) compute/270))
+  0)

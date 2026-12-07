@@ -1,0 +1,5 @@
+; Give the editor a Dune/Merlin configuration for this standalone example.
+; Research dumps still come from generate_ir.sh's direct ocamlopt calls.
+(library
+ (name experiment_01_example)
+ (modules example))

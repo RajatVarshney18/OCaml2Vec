@@ -1,0 +1,3 @@
+(library
+ (name let_case_03_alias_chain)
+ (modules example))

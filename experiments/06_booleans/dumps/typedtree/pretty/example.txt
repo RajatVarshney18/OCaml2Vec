@@ -1,0 +1,251 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var conjunction_267 : bool -> bool -> bool
+    Texp_function parameter a_269 : bool -> bool -> bool
+      Tpat_var a_269 : bool
+      Texp_function parameter b_270 : bool -> bool
+        Tpat_var b_270 : bool
+        Texp_apply : bool
+          Texp_ident Stdlib.&& : bool -> bool -> bool
+          Texp_ident a : bool
+          Texp_ident b : bool
+Tstr_value Nonrecursive
+  Tpat_var disjunction_271 : bool -> bool -> bool
+    Texp_function parameter a_273 : bool -> bool -> bool
+      Tpat_var a_273 : bool
+      Texp_function parameter b_274 : bool -> bool
+        Tpat_var b_274 : bool
+        Texp_apply : bool
+          Texp_ident Stdlib.|| : bool -> bool -> bool
+          Texp_ident a : bool
+          Texp_ident b : bool
+Tstr_value Nonrecursive
+  Tpat_var negate_275 : bool -> bool
+    Texp_function parameter a_277 : bool -> bool
+      Tpat_var a_277 : bool
+      Texp_apply : bool
+        Texp_ident Stdlib.not : bool -> bool
+        Texp_ident a : bool
+Tstr_value Nonrecursive
+  Tpat_var choose_278 : bool -> bool -> bool
+    Texp_function parameter a_280 : bool -> bool -> bool
+      Tpat_var a_280 : bool
+      Texp_function parameter b_281 : bool -> bool
+        Tpat_var b_281 : bool
+        Texp_ifthenelse : bool
+          Texp_ident a : bool
+          Texp_ident b : bool
+          Texp_apply : bool
+            Texp_ident Stdlib.not : bool -> bool
+            Texp_ident b : bool
+Tstr_value Nonrecursive
+  Tpat_var nested_282 : bool -> bool -> bool -> bool
+    Texp_function parameter a_284 : bool -> bool -> bool -> bool
+      Tpat_var a_284 : bool
+      Texp_function parameter b_285 : bool -> bool -> bool
+        Tpat_var b_285 : bool
+        Texp_function parameter c_286 : bool -> bool
+          Tpat_var c_286 : bool
+          Texp_apply : bool
+            Texp_ident Stdlib.|| : bool -> bool -> bool
+            Texp_apply : bool
+              Texp_ident Stdlib.&& : bool -> bool -> bool
+              Texp_ident a : bool
+              Texp_ident b : bool
+            Texp_ident c : bool
+Tstr_value Nonrecursive
+  Tpat_var bound_287 : bool -> bool -> bool
+    Texp_function parameter a_289 : bool -> bool -> bool
+      Tpat_var a_289 : bool
+      Texp_function parameter b_290 : bool -> bool
+        Tpat_var b_290 : bool
+        Texp_let Nonrecursive : bool
+          Tpat_var both_291 : bool
+            Texp_apply : bool
+              Texp_ident Stdlib.&& : bool -> bool -> bool
+              Texp_ident a : bool
+              Texp_ident b : bool
+          body:
+            Texp_apply : bool
+              Texp_ident Stdlib.not : bool -> bool
+              Texp_ident both : bool
+Tstr_value Nonrecursive
+  Tpat_var equal_292 : int -> int -> bool
+    Texp_function parameter x_294 : int -> int -> bool
+      Tpat_alias x_294 : int
+        Tpat_any : int
+      Texp_function parameter y_295 : int -> bool
+        Tpat_alias y_295 : int
+          Tpat_any : int
+        Texp_apply : bool
+          Texp_ident Stdlib.= : int -> int -> bool
+          Texp_ident x : int
+          Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var unequal_296 : int -> int -> bool
+    Texp_function parameter x_298 : int -> int -> bool
+      Tpat_alias x_298 : int
+        Tpat_any : int
+      Texp_function parameter y_299 : int -> bool
+        Tpat_alias y_299 : int
+          Tpat_any : int
+        Texp_apply : bool
+          Texp_ident Stdlib.<> : int -> int -> bool
+          Texp_ident x : int
+          Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var less_300 : int -> int -> bool
+    Texp_function parameter x_302 : int -> int -> bool
+      Tpat_alias x_302 : int
+        Tpat_any : int
+      Texp_function parameter y_303 : int -> bool
+        Tpat_alias y_303 : int
+          Tpat_any : int
+        Texp_apply : bool
+          Texp_ident Stdlib.< : int -> int -> bool
+          Texp_ident x : int
+          Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var less_equal_304 : int -> int -> bool
+    Texp_function parameter x_306 : int -> int -> bool
+      Tpat_alias x_306 : int
+        Tpat_any : int
+      Texp_function parameter y_307 : int -> bool
+        Tpat_alias y_307 : int
+          Tpat_any : int
+        Texp_apply : bool
+          Texp_ident Stdlib.<= : int -> int -> bool
+          Texp_ident x : int
+          Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var greater_308 : int -> int -> bool
+    Texp_function parameter x_310 : int -> int -> bool
+      Tpat_alias x_310 : int
+        Tpat_any : int
+      Texp_function parameter y_311 : int -> bool
+        Tpat_alias y_311 : int
+          Tpat_any : int
+        Texp_apply : bool
+          Texp_ident Stdlib.> : int -> int -> bool
+          Texp_ident x : int
+          Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var greater_equal_312 : int -> int -> bool
+    Texp_function parameter x_314 : int -> int -> bool
+      Tpat_alias x_314 : int
+        Tpat_any : int
+      Texp_function parameter y_315 : int -> bool
+        Tpat_alias y_315 : int
+          Tpat_any : int
+        Texp_apply : bool
+          Texp_ident Stdlib.>= : int -> int -> bool
+          Texp_ident x : int
+          Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var positive_316 : int -> bool
+    Texp_function parameter x_318 : int -> bool
+      Tpat_var x_318 : int
+      Texp_apply : bool
+        Texp_ident Stdlib.> : int -> int -> bool
+        Texp_ident x : int
+        Texp_constant 0 : int
+Tstr_value Nonrecursive
+  Tpat_var and_call_319 : bool -> int -> bool
+    Texp_function parameter a_321 : bool -> int -> bool
+      Tpat_var a_321 : bool
+      Texp_function parameter x_322 : int -> bool
+        Tpat_var x_322 : int
+        Texp_apply : bool
+          Texp_ident Stdlib.&& : bool -> bool -> bool
+          Texp_ident a : bool
+          Texp_apply : bool
+            Texp_ident positive : int -> bool
+            Texp_ident x : int
+Tstr_value Nonrecursive
+  Tpat_var or_call_323 : bool -> int -> bool
+    Texp_function parameter a_325 : bool -> int -> bool
+      Tpat_var a_325 : bool
+      Texp_function parameter x_326 : int -> bool
+        Tpat_var x_326 : int
+        Texp_apply : bool
+          Texp_ident Stdlib.|| : bool -> bool -> bool
+          Texp_ident a : bool
+          Texp_apply : bool
+            Texp_ident positive : int -> bool
+            Texp_ident x : int
+Tstr_value Nonrecursive
+  Tpat_var compare_and_327 : int -> int -> bool
+    Texp_function parameter x_329 : int -> int -> bool
+      Tpat_var x_329 : int
+      Texp_function parameter y_330 : int -> bool
+        Tpat_var y_330 : int
+        Texp_apply : bool
+          Texp_ident Stdlib.&& : bool -> bool -> bool
+          Texp_apply : bool
+            Texp_ident Stdlib.< : int -> int -> bool
+            Texp_ident x : int
+            Texp_ident y : int
+          Texp_apply : bool
+            Texp_ident Stdlib.> : int -> int -> bool
+            Texp_ident x : int
+            Texp_constant 0 : int
+Tstr_value Nonrecursive
+  Tpat_var compare_or_331 : int -> int -> bool
+    Texp_function parameter x_333 : int -> int -> bool
+      Tpat_var x_333 : int
+      Texp_function parameter y_334 : int -> bool
+        Tpat_var y_334 : int
+        Texp_apply : bool
+          Texp_ident Stdlib.|| : bool -> bool -> bool
+          Texp_apply : bool
+            Texp_ident Stdlib.< : int -> int -> bool
+            Texp_ident x : int
+            Texp_ident y : int
+          Texp_apply : bool
+            Texp_ident Stdlib.> : int -> int -> bool
+            Texp_ident y : int
+            Texp_constant 0 : int
+Tstr_value Nonrecursive
+  Tpat_var constant_false_335 : bool -> bool
+    Texp_function parameter a_337 : bool -> bool
+      Tpat_var a_337 : bool
+      Texp_apply : bool
+        Texp_ident Stdlib.&& : bool -> bool -> bool
+        Texp_construct false : bool
+        Texp_ident a : bool
+Tstr_value Nonrecursive
+  Tpat_var constant_true_338 : bool -> bool
+    Texp_function parameter a_340 : bool -> bool
+      Tpat_var a_340 : bool
+      Texp_apply : bool
+        Texp_ident Stdlib.|| : bool -> bool -> bool
+        Texp_construct true : bool
+        Texp_ident a : bool
+Tstr_value Nonrecursive
+  Tpat_var boolean_condition_341 : int -> int -> int
+    Texp_function parameter x_343 : int -> int -> int
+      Tpat_var x_343 : int
+      Texp_function parameter y_344 : int -> int
+        Tpat_var y_344 : int
+        Texp_ifthenelse : int
+          Texp_ifthenelse : bool
+            Texp_apply : bool
+              Texp_ident Stdlib.< : int -> int -> bool
+              Texp_ident x : int
+              Texp_ident y : int
+            Texp_apply : bool
+              Texp_ident Stdlib.= : int -> int -> bool
+              Texp_ident x : int
+              Texp_constant 0 : int
+            Texp_apply : bool
+              Texp_ident Stdlib.= : int -> int -> bool
+              Texp_ident y : int
+              Texp_constant 0 : int
+          Texp_apply : int
+            Texp_ident Stdlib.+ : int -> int -> int
+            Texp_ident x : int
+            Texp_ident y : int
+          Texp_apply : int
+            Texp_ident Stdlib.* : int -> int -> int
+            Texp_ident x : int
+            Texp_ident y : int

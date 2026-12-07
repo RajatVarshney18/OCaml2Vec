@@ -1,0 +1,3 @@
+(library
+ (name let_case_11_unused_binding)
+ (modules example))

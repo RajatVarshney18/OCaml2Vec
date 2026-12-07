@@ -1,0 +1,17 @@
+Cifthenelse (
+  Cop (Ccmpi Clt,
+    [Cvar x/272; Cvar y/273],
+    dbg),
+  dbg,
+  Cop (Calloc,
+    [Cconst_natint (2048n, dbg);
+     Cvar x/272;
+     Cvar y/273],
+    dbg),
+  dbg,
+  Cop (Calloc,
+    [Cconst_natint (2048n, dbg);
+     Cvar y/273;
+     Cvar x/272],
+    dbg),
+  dbg)

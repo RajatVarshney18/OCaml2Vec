@@ -1,0 +1,126 @@
+# OCaml 4.14.2 source audit
+
+Inspected the installed compiler-libs interfaces and the existing pinned source
+tree at:
+
+```text
+/home/rajat18/.opam/4.14.2/lib/ocaml/compiler-libs/
+/home/rajat18/.opam/4.14.2/.opam-switch/sources/ocaml-base-compiler.4.14.2/
+```
+
+The installed `cmm.mli` is byte-identical to the source tree's
+`asmcomp/cmm.mli`. Upstream `optcompile.ml` and `asmgen.ml` were also read at
+the 4.14.2 tag. The table links definitions used by the implementation; line
+numbers refer to that version.
+
+| Source | Verified definition / consequence |
+|---|---|
+| [asmcomp/cmm.mli](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm.mli#L18) | `machtype_component = Val \| Addr \| Int \| Float`; machine types are arrays. `Val` covers valid OCaml values, including tagged integers; `Int` is not a source type. |
+| [asmcomp/cmm.mli, operations and expressions](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm.mli#L141) | Nullary `Caddi`; `Cop` has operation, argument list and debug info. `Cconst_int` has an `int` and debug info. `Cvar` has `Backend_var.t`. |
+| [asmcomp/cmm.mli, functions/phrases](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm.mli#L202) | `fundecl` has symbol, typed parameters, body, codegen/poll/debug fields, but no result-type field. Phrases are `Cfunction` or `Cdata`. |
+| [asmcomp/cmm.mli, local binding](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm.mli#L175) | Experiment 03: `Clet` holds a `Backend_var.With_provenance.t`, defining expression and body. It has no explicit machine-type field; `Clet_mut` is a separate constructor. |
+| [middle_end/backend_var.mli](https://github.com/ocaml/ocaml/blob/4.14.2/middle_end/backend_var.mli) | Identity API and `With_provenance.var`; binding names alone are insufficient for lookup. |
+| [driver/compile_common.mli](https://github.com/ocaml/ocaml/blob/4.14.2/driver/compile_common.mli) | `with_info`, `parse_impl`, `typecheck_impl`; warning against compiling multiple distinct units through repeated `with_info` calls. |
+| [driver/optcompile.ml](https://github.com/ocaml/ocaml/blob/4.14.2/driver/optcompile.ml#L68) | Actual non-Flambda translation, simplification and middle-end setup. |
+| [driver/optmaindriver.ml](https://github.com/ocaml/ocaml/blob/4.14.2/driver/optmaindriver.ml#L18) | Actual `Backend_intf.S` implementation and native-code flag. |
+| [middle_end/closure/closure_middle_end.ml](https://github.com/ocaml/ocaml/blob/4.14.2/middle_end/closure/closure_middle_end.ml#L32) | Closure conversion and preallocated module block/constants. The extractor calls this implementation. |
+| [asmcomp/asmgen.ml](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/asmgen.ml#L238) | `Cmmgen.compunit`, phrase generation and appended external-primitive reference data. |
+| [asmcomp/cmmgen.ml](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmmgen.ml#L907) | `Paddint` lowers through `add_int_caml`. |
+| [asmcomp/cmmgen.ml, immutable binding](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmmgen.ml#L1162) | The non-unboxed immutable binding case emits `Clet (id, cexp, transl_body env)`; mutable cases emit `Clet_mut`. |
+| [asmcomp/cmm_helpers.ml](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm_helpers.ml#L2218) | `add_int_caml` decrements the machine sum; `decr_int` at line 138 uses `add_const` with `-1`. |
+| [asmcomp/cmm_helpers.ml, multiplication](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm_helpers.ml#L2231) | Experiment 02: `mul_int_caml` decrements one tagged operand, untags the other, multiplies, then increments. `mul_int` emits `Cmuli` for the observed nonconstant case. `Cmmgen` dispatches `Pmulint` here at line 912. |
+| [asmcomp/cmm_helpers.ml, untagging](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm_helpers.ml#L238) | `untag_int` uses `asr_int` with count one, producing the observed `Casr`. The shift is arithmetic (signed). |
+| [asmcomp/selectgen.ml, operation result types](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L67) | `oper_result_type` classifies `Caddi`, `Cmuli`, and `Casr` as `typ_int`. This internal helper is not exported; the supported rule is reproduced explicitly. |
+| [asmcomp/selectgen.ml, sequencing](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L863) | Right-to-left evaluation machinery and effect-aware deferral; `emit_parts_list` at line 930 and `emit_tuple_not_flattened` at line 952. |
+| [asmcomp/selectgen.ml, Clet evaluation](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L635) | Evaluate `e1` in the current environment, then `e2` after `bind_let`. The tail-position case at line 1024 follows the same order. This grounds the lexical lowering rule. |
+| [asmcomp/selectgen.ml, void](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L658) | `Ctuple []` returns an empty register array. It is a zero-component machine result, not a source tuple allocation. |
+| [asmcomp/selectgen.ml, Csequence](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L740) | Evaluate the first expression, discard its registers, then evaluate the second in the original environment. The tail case at line 1082 follows the same order. |
+| [asmcomp/cmm_helpers.ml, remove_unit](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm_helpers.ml#L591) | `remove_unit` can introduce `Ctuple []` and `Csequence`; the expanded wildcard-binding case contains these forms. |
+| [manual/src/refman/expr.etex, local bindings](https://github.com/ocaml/ocaml/blob/4.14.2/manual/src/refman/expr.etex#L470) | Source `let ... and ...` RHSs have unspecified evaluation order; their resulting bindings extend the environment for the body. The simultaneous-shadowing fixture verifies lookup of the outer parameter in another RHS. |
+| [file_formats/cmt_format.mli](https://github.com/ocaml/ocaml/blob/4.14.2/file_formats/cmt_format.mli) | `read_cmt` and `Implementation` structured annotations. Used only for human inspection. |
+| [typing/typedtree.mli](https://github.com/ocaml/ocaml/blob/4.14.2/typing/typedtree.mli) | Actual `Tstr_value`, `Tpat_var`, `Texp_function`, `Texp_apply`, `Texp_ident` and `Texp_let` shapes. The expanded suite also uses `Tpat_any`, `Tpat_alias` and `Texp_constant (Const_int ...)` for inspection. Only nonrecursive local bindings are handled. |
+
+The optional earlier repository's [README](https://github.com/hghit-harshit/ocaml2vec/blob/main/README.md)
+describes a patched-compiler binary dump workflow and a much broader TAC/CFG
+and embedding pipeline, with a 5.5.1 entity inventory. Only its repository
+listing and README were inspected; no claim of a full code compatibility audit
+is made. No code was imported. Installed 4.14.2 APIs suffice for this milestone,
+so that broader system and its compiler patches were unnecessary.
+
+## Experiment 04 source audit
+
+Inspected these definitions in the local pinned 4.14.2 source and compiler-libs:
+
+| Source | Consequence |
+|---|---|
+| [asmcomp/cmm.mli](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm.mli) | `Ccmpi of integer_comparison`; six predicates. `Cifthenelse` holds condition, then-debug, then-expression, else-debug, else-expression, final-debug, in that order. `Ccatch` and `Cexit` are separate constructors. |
+| [asmcomp/selectgen.ml, result types](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L67) | `Ccmpi` has `typ_int`, not a semantic boolean type. |
+| [asmcomp/selectgen.ml, signed comparison](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L477) | `Ccmpi` uses `Isigned`; predicate and operand order must be preserved. |
+| [asmcomp/selectgen.ml, conditions](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L519) | Comparison conditions can select direct tests; fallback uses `Itruetest`. Our research SSA keeps comparison computation explicit before `condbr`. |
+| [asmcomp/amd64/emit.mlp, truth test](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/amd64/emit.mlp#L736) | `Itruetest` emits a zero test followed by `jne`: nonzero is true. |
+| [asmcomp/selectgen.ml, Cifthenelse](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L745) | Lower condition, emit distinct arm sequences, join result registers; tail-position handling also emits conditional control flow. |
+| [asmcomp/selectgen.ml, join](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/selectgen.ml#L161) | Branch result registers use `ge_component`/`lub_component` to determine compatible joined types. Our phi replaces register moves into the joined result. |
+| [asmcomp/cmm.ml, machine-type lattice](https://github.com/ocaml/ocaml/blob/4.14.2/asmcomp/cmm.ml#L31) | `Int < Val < Addr`, with `Float` separate. Our subset calls `Cmm.lub_component` only on scalar Int/Val: mixed branches join as Val. |
+| [typing/typedtree.mli](https://github.com/ocaml/ocaml/blob/4.14.2/typing/typedtree.mli) | `Texp_ifthenelse` has an optional else expression; `Texp_construct` represents the observed `true` and `()` constants. Inspection only. |
+
+The boolean-valued nested-condition fixture's actual Cmm demonstrates the
+`Ccatch`/`Cexit` boundary; it is not generalized away or mistaken for an ordinary
+value-producing conditional. No static-handler translation was introduced.
+
+## Experiment 06 source audit
+
+Inspected the local pinned 4.14.2 definitions:
+
+- `asmcomp/cmm.mli:187`: Ccatch recursion flag, handler IDs/parameters/body/debug,
+  followed by Cexit identity/arguments. The implemented subset has one
+  nonrecursive handler and no exit arguments.
+- `asmcomp/selectgen.ml:772–822`: handler environments, result joins and static
+  exits; exit emission returns no result/fallthrough. `oper_result_type` gives
+  Csubi and Clsl machine Int.
+- `asmcomp/cmmgen.ml:831`: Pnot translation; lines 889–906 translate Psequand and
+  Psequor using conditional continuations with tagged 1/3 constants.
+- `asmcomp/cmm_helpers.ml:227`: tag_int. Lines 256–281 implement mk_not and emit
+  Csubi 4 minus the tagged argument. The static-continuation helpers use Cexit.
+
+Actual stock output and native execution corroborate the exact constructor
+shapes, tags and short-circuit behavior used in the experiment.
+
+## Experiment 07 source audit
+
+Inspected local OCaml 4.14.2 cmm.mli for Cconst_natint, Calloc, Cadda and
+Cload of memory_chunk * mutable_flag. cmm_helpers.ml:47 constructs the nativeint
+header by shifting field count left ten bits and adding the tag; lines 622–628
+compute field offsets using size_addr and emit Cload Word_val. selectgen.ml's
+oper_result_type gives Calloc/Word_val loads Val and Cadda Addr; its Ialloc
+emission allocates space and emits initialization stores for the supplied words.
+The experiment retains that allocation as one original Calloc operation.
+
+## Experiment 08 source audit
+
+Reverified the existing OCaml 4.14.2 environment. Inspected installed
+`compiler-libs/cmm.mli` for `Cswitch of expression * int array *
+(expression * Debuginfo.t) array * Debuginfo.t` and Ccmpa's comparison payload.
+Pinned `asmcomp/selectgen.ml:480` lowers Ccmpa through `Iunsigned`, while line 477
+uses `Isigned` for Ccmpi. Lines 757–770 emit distinct switch case sequences and
+join results, retaining the index table in Iswitch. Tail-position handling also
+matches Cswitch at line 1097. Existing Capply lowering resolves direct symbol
+targets without a separate recursion constructor.
+
+Installed `typedtree.mli` documents computation patterns (Tpat_value's private
+value-pattern wrapper and generic Tpat_or), Texp_match and guards. The readable
+inspector follows those constructors; it does not annotate SSA with source types.
+
+## Experiment 09 source audit
+
+Inspected pinned OCaml 4.14.2 `lambda/translcore.ml:369–395` for record expression,
+field access and field assignment translation. `lbl_pos` determines field access;
+Record_unboxed returns the payload, while Record_float uses floating operations.
+Lines 935–1023 distinguish ordinary allocation with kept/overridden fields,
+constant records, unboxed payloads, floating layouts and large functional updates
+that copy then update fields. `asmcomp/cmmgen.ml:462` handles Pmakeblock and line
+798 handles Pfield. `cmm_helpers.ml:47` constructs nativeint block headers;
+field_address/get_field at lines 622–628 supply offsets and Cload Word_val.
+
+The observed boxed one-field source produces Cconst_natint 1024 and Calloc;
+its explicitly unboxed counterpart produces only arithmetic. The actual mutation,
+float-record and static-record boundaries preserve their stock Cmm and diagnostics.

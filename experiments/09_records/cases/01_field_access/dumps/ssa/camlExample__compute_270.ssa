@@ -1,0 +1,6 @@
+define @camlExample__compute_270(%p_272 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: addr} = Cadda %p_272, 8
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    ret %t1
+}

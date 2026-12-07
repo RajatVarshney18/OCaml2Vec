@@ -1,0 +1,6 @@
+(seq
+  (let
+    (compute/270 =
+       (function param/274 : int (+ (field 0 param/274) (field 1 param/274))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/270))
+  0)

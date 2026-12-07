@@ -1,0 +1,5 @@
+define @camlExample__negate_275(%a_277 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Csubi 4, %a_277
+    ret %t0
+}

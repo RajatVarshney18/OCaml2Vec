@@ -1,0 +1,2 @@
+04_else_if: native result (2,3) = 9; tagged Cmm = SSA = 19
+PASS 04_else_if: 2 Cifthenelse, 7 blocks, 2 phi, 12 operations; stock Cmm equality, deterministic SSA, complete operation/predicate/debug trace, both edges of every branch; 1100 native/Cmm/SSA results and execution traces.

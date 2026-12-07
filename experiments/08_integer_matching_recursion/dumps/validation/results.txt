@@ -1,0 +1,1 @@
+PASS main: 26 native/Cmm/SSA comparisons; 351 evaluated SSA frames; 0 Cswitch; stock Cmm, complete opcode/debug paths, switch table/sharing, recursive traces and closed-call validation.

@@ -1,0 +1,99 @@
+# OCaml2Vec
+
+Experiments 01–09 are implemented and validated using the existing **OCaml 4.14.2,
+non-Flambda, amd64** compiler. [OCaml2Vec_PROJECT.md](docs/OCaml2Vec_PROJECT.md)
+is the authoritative specification; it has not been changed.
+
+```sh
+dune build
+./experiments/01_integer_addition/generate_ir.sh
+./experiments/02_nested_arithmetic/generate_ir.sh
+./experiments/03_local_let/generate_ir.sh
+./experiments/03_local_let/generate_cases.sh
+./experiments/04_conditionals/generate_ir.sh
+./experiments/04_conditionals/generate_cases.sh
+./experiments/04_conditionals/boundaries/boolean_condition/generate_ir.sh
+dune runtest
+```
+
+Each supported experiment's generation script delegates to `tools/generate_ir.sh`, which
+builds the tools, produces native compiler dumps and a
+`.cmt`, extracts structured Cmm, checks it against `ocamlopt -dcmm`, generates
+SSA and readable inspection reports, verifies reproducibility in a second
+process, and runs the native comparison harness. No compiler patch, new switch,
+external OCaml package or text-dump parser is required. Dune 3.0 or newer and
+`compiler-libs.optcomp` are needed; this workspace has Dune 3.24.2.
+
+Only the selected computational body is translated in each experiment:
+
+- [01: Integer addition](experiments/01_integer_addition/README.md): `let add x y = x + y`.
+- [02: Nested arithmetic](experiments/02_nested_arithmetic/README.md): `let product_of_sums x y z = (x + y) * (y + z)`.
+- [03: Local let binding](experiments/03_local_let/README.md): `let square_sum x y = let sum = x + y in sum * sum`.
+- [04: Conditionals](experiments/04_conditionals/README.md): `let choose x y = if x < y then x + y else x * y`.
+
+Experiment 03 also has [14 additional immutable binding cases](experiments/03_local_let/cases/README.md),
+with a [source → compact Cmm → SSA walkthrough](experiments/03_local_let/cases/WALKTHROUGH.md).
+These cover aliases, chaining, nesting, shadowing, simultaneous bindings,
+discarded bindings, annotations and alias patterns. Each has its own artifacts
+and native validation.
+
+Experiment 04 has [13 additional conditional cases](experiments/04_conditionals/cases/README.md)
+and a [source → Cmm → SSA walkthrough](experiments/04_conditionals/cases/WALKTHROUGH.md).
+It adds `Ccmpi` with preserved predicates and the structural operations `condbr`,
+`br` and `phi`. Nested branches, local bindings, conditional operands/results,
+mixed machine types and discarded conditionals are covered. A separate
+[boundary example](experiments/04_conditionals/boundaries/boolean_condition/README.md)
+records an explicit rejection of compiler-generated `Ccatch`/`Cexit`.
+The complete suite passes 35,000 native/Cmm/SSA comparisons.
+
+See the
+[architecture](docs/architecture.md), [lowering rules](docs/lowering_rules.md),
+[opcode vocabulary](docs/opcode_vocabulary.md), and
+[pinned compiler references](docs/compiler_sources.md).
+
+The current milestone stops after Experiment 09 (records, returning to the deferred roadmap feature). Further features, semantic type enrichment and
+embeddings require further researcher approval.
+
+For a compact nested-constructor view of each selected Cmm body, open
+`experiments/<experiment>/dumps/cmm/pretty/example_expression.txt`.
+The separate `tools/print_cmm_expression.ml` printer uses original variable IDs
+and constructor names, abbreviates debug information as `dbg`, and omits module
+data, initialization, function headers and trace-path annotations. The generation
+scripts regenerate this view alongside the existing detailed reports.
+
+SSA type annotations explicitly identify the machine layer, for example
+`%t0 {mach_type: int} = Caddi %x_269, %y_270`. Parameters, phi results and
+function results use the same `{mach_type: ...}` notation. These annotations
+come from Cmm machine-type rules; semantic types have not been attached yet.
+
+[Experiment 05: direct calls](experiments/05_direct_calls/README.md) adds
+`Capply` and direct symbol operands, with six caller shapes, two helper bodies,
+and a documented void-call boundary. Reproduce with
+`./experiments/05_direct_calls/generate_ir.sh`. Total native comparisons are now
+42,700; semantic types and embeddings remain deferred.
+
+[Experiment 06: booleans](experiments/06_booleans/README.md) adds `Csubi`,
+`Clsl` and the static-exit rules required by short circuiting. Reproduce with
+`./experiments/06_booleans/generate_ir.sh`. The former Experiment 04 boolean
+boundary is now supported. The complete suite passes 57,680 native comparisons;
+semantic enrichment and embeddings remain deferred.
+
+[Experiment 07: tuples](experiments/07_tuples/README.md) adds native-width
+constants, dynamic allocation, field addresses and loads. Run
+`./experiments/07_tuples/generate_ir.sh`; the constant-tuple boundary has its own
+script. Total native comparisons: 69,780. Integer pattern matching and recursion
+are the next intended milestone per the researcher's revised order.
+
+[Experiment 08: integer matching and recursion](experiments/08_integer_matching_recursion/README.md)
+keeps factorial in the main example and ten edge cases in separate folders.
+Run its `generate_ir.sh` and `generate_cases.sh`. It adds unsigned `Ccmpa`,
+structural `switch` and closed-call-group validation; recursive calls retain
+`Capply`. Total native comparisons: 76,254. See the report for tested domains
+and the distinction between recursive value semantics and tail-call stack usage.
+
+[Experiment 09: records](experiments/09_records/README.md) keeps one simple
+constructor in example.ml and eleven additional examples in separate folders.
+Run its `generate_ir.sh`, `generate_cases.sh` and `generate_boundaries.sh`.
+It reuses allocation/load/address opcodes and extends tag-0 blocks to one field.
+The complete suite now covers 89,454 native comparisons. Mutation, floating
+record layouts and static data remain explicit boundaries; see the report.

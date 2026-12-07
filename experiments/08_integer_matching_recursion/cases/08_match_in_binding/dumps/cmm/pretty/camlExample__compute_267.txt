@@ -1,0 +1,38 @@
+Clet (selected/270,
+  Cifthenelse (
+    Cop (Ccmpi Cne,
+      [Cvar n/269; Cconst_int (1, dbg)],
+      dbg),
+    dbg,
+    Cifthenelse (
+      Cop (Ccmpi Cne,
+        [Cvar n/269; Cconst_int (3, dbg)],
+        dbg),
+      dbg,
+      Cop (Caddi,
+        [Cvar n/269; Cconst_int (8, dbg)],
+        dbg),
+      dbg,
+      Cop (Caddi,
+        [Cop (Cmuli,
+           [Cvar n/269; Cconst_int (3, dbg)],
+           dbg);
+         Cconst_int (-2, dbg)],
+        dbg),
+      dbg),
+    dbg,
+    Cop (Caddi,
+      [Cvar n/269; Cconst_int (4, dbg)],
+      dbg),
+    dbg),
+  Cop (Caddi,
+    [Cop (Cmuli,
+       [Cop (Caddi,
+          [Cvar selected/270; Cconst_int (-1, dbg)],
+          dbg);
+        Cop (Casr,
+          [Cvar selected/270; Cconst_int (1, dbg)],
+          dbg)],
+       dbg);
+     Cconst_int (1, dbg)],
+    dbg))

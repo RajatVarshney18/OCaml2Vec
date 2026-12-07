@@ -1,0 +1,3 @@
+(library
+ (name let_case_01_constant_binding)
+ (modules example))

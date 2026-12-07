@@ -1,0 +1,14 @@
+define @camlExample__even_267(%n_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cne] %n_269, 1
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: int} = Caddi %n_269, -2
+    %t2 {mach_type: val} = Capply @camlExample__odd_268, %t1
+    br b3
+b2:
+    br b3
+b3:
+    %t3 {mach_type: val} = phi [b1: %t2], [b2: 3]
+    ret %t3
+}

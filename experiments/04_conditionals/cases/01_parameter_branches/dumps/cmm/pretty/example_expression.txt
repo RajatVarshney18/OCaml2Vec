@@ -1,0 +1,9 @@
+Cifthenelse (
+  Cop (Ccmpi Cle,
+    [Cvar x/269; Cvar y/270],
+    dbg),
+  dbg,
+  Cvar x/269,
+  dbg,
+  Cvar y/270,
+  dbg)

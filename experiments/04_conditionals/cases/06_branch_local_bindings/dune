@@ -1,0 +1,3 @@
+(library
+ (name conditional_06_branch_local_bindings)
+ (modules example))

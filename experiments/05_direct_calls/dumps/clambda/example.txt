@@ -1,0 +1,64 @@
+
+clambda:
+(seq
+  (let
+    (add/267
+       (closure 
+         (fun camlExample__add_267:int 2  x/269[int] y/270[int]
+           (+ x/269 y/270)) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) add/267))
+  (let
+    (square/271
+       (closure 
+         (fun camlExample__square_271:int 1  x/273[int] (* x/273 x/273)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) square/271))
+  (let
+    (direct/274
+       (closure 
+         (fun camlExample__direct_274:int 2  x/276[int] y/277[int]
+           (apply* camlExample__add_267  x/276 y/277)) ))
+    (setfield_ptr(root-init) 2 (read_symbol camlExample) direct/274))
+  (let
+    (nested/278
+       (closure 
+         (fun camlExample__nested_278:int 2  x/280[int] y/281[int]
+           (apply* camlExample__square_271 
+             (apply* camlExample__add_267  x/280 y/281))) ))
+    (setfield_ptr(root-init) 3 (read_symbol camlExample) nested/278))
+  (let
+    (bound/282
+       (closure 
+         (fun camlExample__bound_282:int 2  x/284[int] y/285[int]
+           (let (n/286:int (apply* camlExample__add_267  x/284 y/285))
+             (* n/286 n/286))) ))
+    (setfield_ptr(root-init) 4 (read_symbol camlExample) bound/282))
+  (let
+    (branches/287
+       (closure 
+         (fun camlExample__branches_287:int 2  x/289[int] y/290[int]
+           (if (< x/289 y/290) (apply* camlExample__add_267  x/289 y/290)
+             (apply* camlExample__square_271  x/289))) ))
+    (setfield_ptr(root-init) 5 (read_symbol camlExample) branches/287))
+  (let
+    (operands/291
+       (closure 
+         (fun camlExample__operands_291:int 2  x/293[int] y/294[int]
+           (apply* camlExample__add_267 
+             (apply* camlExample__square_271  x/293)
+             (apply* camlExample__square_271  y/294))) ))
+    (setfield_ptr(root-init) 6 (read_symbol camlExample) operands/291))
+  (let
+    (discarded/295
+       (closure 
+         (fun camlExample__discarded_295:int 2  x/297[int] y/298[int]
+           (seq (apply* camlExample__square_271  x/297)
+             (apply* camlExample__add_267  x/297 y/298))) ))
+    (setfield_ptr(root-init) 7 (read_symbol camlExample) discarded/295))
+  (let
+    (constants/299
+       (closure 
+         (fun camlExample__constants_299:int 2  x/301[int] y/302[int]
+           (apply* camlExample__add_267 
+             (apply* camlExample__add_267  x/301 7) y/302)) ))
+    (setfield_ptr(root-init) 8 (read_symbol camlExample) constants/299))
+  0)

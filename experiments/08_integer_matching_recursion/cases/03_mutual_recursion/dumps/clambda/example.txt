@@ -1,0 +1,22 @@
+
+clambda:
+(seq
+  (let
+    (clos/281
+       (closure 
+         (fun camlExample__even_267:int 1  n/269[int]
+           (if (!= n/269 0) (apply* camlExample__odd_268  (- n/269 1)) 1))
+         (fun camlExample__odd_268:int 1  n/271[int]
+           (if (!= n/271 0) (apply* camlExample__even_267  (- n/271 1)) 0)) ))
+    (seq
+      (setfield_ptr(root-init) 0 (read_symbol camlExample)
+        (offset clos/281 0))
+      (setfield_ptr(root-init) 1 (read_symbol camlExample)
+        (offset clos/281 3))))
+  (let
+    (compute/273
+       (closure 
+         (fun camlExample__compute_273:int 1  n/275[int]
+           (if (apply* camlExample__even_267  n/275) 1 0)) ))
+    (setfield_ptr(root-init) 2 (read_symbol camlExample) compute/273))
+  0)

@@ -1,0 +1,42 @@
+*** Linearized code
+camlExample__even_267: {example.ml:1,13-58}
+  prologue {example.ml:1,13-58}
+  L101: {example.ml:1,13-58}
+  {n/29[%rax]*}
+  poll call {example.ml:1,13-58}
+  if n/29[%rax] ==s 1 goto L100
+  I/31[%rax] := I/31[%rax] + -2 {example.ml:1,51-58}
+  tailcall "camlExample__odd_268" R/0[%rax] {example.ml:1,47-58}
+  L100:
+  I/30[%rax] := 3
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__odd_268: {example.ml:2,8-55}
+  L106:
+  if n/29[%rax] ==s 1 goto L105
+  I/31[%rax] := I/31[%rax] + -2 {example.ml:2,48-55}
+  tailcall "camlExample__even_267" R/0[%rax] {example.ml:2,43-55}
+  L105:
+  I/30[%rax] := 1
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_273: {example.ml:3,12-39}
+  L107: {example.ml:3,19-25}
+  tailcall "camlExample__even_267" R/0[%rax] {example.ml:3,19-25}
+  
+*** Linearized code
+camlExample__entry:
+  L108:
+  clos/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := clos/29[%rax] (init)
+  V/32[%rax] := V/32[%rax] + 24
+  val[I/31[%rbx] + 8] := V/32[%rax] (init)
+  compute/33[%rax] := "camlExample__1"
+  val[I/34[%rbx] + 16] := compute/33[%rax] (init)
+  I/35[%rax] := 1
+  return R/0[%rax]
+  

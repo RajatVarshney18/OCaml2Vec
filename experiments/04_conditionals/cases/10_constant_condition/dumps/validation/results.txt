@@ -1,0 +1,2 @@
+10_constant_condition: native result (2,3) = 5; tagged Cmm = SSA = 11
+PASS 10_constant_condition: 0 Cifthenelse, 1 blocks, 0 phi, 2 operations; stock Cmm equality, deterministic SSA, complete operation/predicate/debug trace, both edges of every branch; 1100 native/Cmm/SSA results and execution traces.

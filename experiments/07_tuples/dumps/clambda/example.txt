@@ -1,0 +1,67 @@
+
+clambda:
+(seq
+  (let
+    (pair/267
+       (closure 
+         (fun camlExample__pair_267 2  x/269 y/270 (makeblock 0 x/269 y/270)) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) pair/267))
+  (let
+    (first/271
+       (closure  (fun camlExample__first_271 1  p/273 (field 0 p/273)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) first/271))
+  (let
+    (second/274
+       (closure  (fun camlExample__second_274 1  p/276 (field 1 p/276)) ))
+    (setfield_ptr(root-init) 2 (read_symbol camlExample) second/274))
+  (let
+    (sum/277
+       (closure 
+         (fun camlExample__sum_277:int -2  param/325[int] param/326[int]
+           (+ param/325 param/326)) ))
+    (setfield_ptr(root-init) 3 (read_symbol camlExample) sum/277))
+  (let
+    (triple/282
+       (closure 
+         (fun camlExample__triple_282 2  x/284[int] y/285[int]
+           (makeblock 0 (int,int,int) x/284 y/285 (+ x/284 y/285))) ))
+    (setfield_ptr(root-init) 4 (read_symbol camlExample) triple/282))
+  (let
+    (nested/286
+       (closure 
+         (fun camlExample__nested_286 2  x/288 y/289
+           (makeblock 0 (makeblock 0 x/288 y/289) (makeblock 0 y/289 x/288))) ))
+    (setfield_ptr(root-init) 5 (read_symbol camlExample) nested/286))
+  (let
+    (mixed/290
+       (closure 
+         (fun camlExample__mixed_290 2  x/292[int] y/293[int]
+           (makeblock 0 (int,int) x/292 (< x/292 y/293))) ))
+    (setfield_ptr(root-init) 6 (read_symbol camlExample) mixed/290))
+  (let
+    (swap/294
+       (closure 
+         (fun camlExample__swap_294 -2  param/327 param/328
+           (makeblock 0 param/328 param/327)) ))
+    (setfield_ptr(root-init) 7 (read_symbol camlExample) swap/294))
+  (let
+    (bound/299
+       (closure 
+         (fun camlExample__bound_299:int 2  x/301[int] y/302[int]
+           (let (p/303 (apply* camlExample__pair_267  x/301 y/302))
+             (+ (field 0 p/303) (field 1 p/303)))) ))
+    (setfield_ptr(root-init) 8 (read_symbol camlExample) bound/299))
+  (let
+    (choose/304
+       (closure 
+         (fun camlExample__choose_304 2  x/306[int] y/307[int]
+           (if (< x/306 y/307) (makeblock 0 (int,int) x/306 y/307)
+             (makeblock 0 (int,int) y/307 x/306))) ))
+    (setfield_ptr(root-init) 9 (read_symbol camlExample) choose/304))
+  (let
+    (eliminated/308
+       (closure 
+         (fun camlExample__eliminated_308:int 2  x/310[int] y/311[int]
+           (+ x/310 y/311)) ))
+    (setfield_ptr(root-init) 10 (read_symbol camlExample) eliminated/308))
+  0)

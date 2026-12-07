@@ -1,0 +1,1 @@
+PASS: 14980 native/Cmm/SSA comparisons and operation/branch traces; exhaustive boolean truth tables; short-circuit call counts; complete static opcode/debug paths; both edges of every conditional; 8 rejection and 4 left-shift checks.

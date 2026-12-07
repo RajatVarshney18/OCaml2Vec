@@ -1,0 +1,17 @@
+Cop (Calloc,
+  [Cconst_natint (2048n, dbg);
+   Cop (Calloc,
+     [Cconst_natint (2048n, dbg);
+      Cvar x/275;
+      Cvar y/276],
+     dbg);
+   Cop (Caddi,
+     [Cop (Clsl,
+        [Cop (Ccmpi Clt,
+           [Cvar x/275; Cvar y/276],
+           dbg);
+         Cconst_int (1, dbg)],
+        dbg);
+      Cconst_int (1, dbg)],
+     dbg)],
+  dbg)

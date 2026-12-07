@@ -1,0 +1,34 @@
+define @camlExample__boolean_condition_341(%x_343 {mach_type: val}, %y_344 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_343, %y_344
+    condbr %t0, b3, b4
+b1:
+    %t7 {mach_type: int} = Caddi %x_343, %y_344
+    %t8 {mach_type: int} = Caddi %t7, -1
+    br b13
+b2:
+    %t3 {mach_type: int} = Casr %y_344, 1
+    %t4 {mach_type: int} = Caddi %x_343, -1
+    %t5 {mach_type: int} = Cmuli %t4, %t3
+    %t6 {mach_type: int} = Caddi %t5, 1
+    br b12
+b3:
+    %t1 {mach_type: int} = Ccmpi [predicate=Ceq] %x_343, 1
+    condbr %t1, b6, b7
+b4:
+    %t2 {mach_type: int} = Ccmpi [predicate=Ceq] %y_344, 1
+    condbr %t2, b9, b10
+b6:
+    br b1
+b7:
+    br b2
+b9:
+    br b1
+b10:
+    br b2
+b12:
+    br b13
+b13:
+    %t9 {mach_type: int} = phi [b12: %t6], [b1: %t8]
+    ret %t9
+}

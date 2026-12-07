@@ -1,0 +1,7 @@
+(seq
+  (let
+    (product_of_sums/267 =
+       (function x/269[int] y/270[int] z/271[int] : int
+         (* (+ x/269 y/270) (+ y/270 z/271))))
+    (setfield_ptr(root-init) 0 (global Example!) product_of_sums/267))
+  0)

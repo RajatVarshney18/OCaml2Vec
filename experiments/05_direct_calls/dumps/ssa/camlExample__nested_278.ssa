@@ -1,0 +1,6 @@
+define @camlExample__nested_278(%x_280 {mach_type: val}, %y_281 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__add_267, %x_280, %y_281
+    %t1 {mach_type: val} = Capply @camlExample__square_271, %t0
+    ret %t1
+}

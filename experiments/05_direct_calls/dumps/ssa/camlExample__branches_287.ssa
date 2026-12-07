@@ -1,0 +1,14 @@
+define @camlExample__branches_287(%x_289 {mach_type: val}, %y_290 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_289, %y_290
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: val} = Capply @camlExample__add_267, %x_289, %y_290
+    br b3
+b2:
+    %t2 {mach_type: val} = Capply @camlExample__square_271, %x_289
+    br b3
+b3:
+    %t3 {mach_type: val} = phi [b1: %t1], [b2: %t2]
+    ret %t3
+}

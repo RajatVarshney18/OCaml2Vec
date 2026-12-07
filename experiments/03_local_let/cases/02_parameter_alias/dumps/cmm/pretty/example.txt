@@ -1,0 +1,29 @@
+Cdata (0 items; omitted from SSA)
+(data)
+Cdata (5 items; omitted from SSA)
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_267")
+Cdata (4 items; omitted from SSA)
+(data int 1792 global "camlExample" "camlExample": int 1)
+Cdata (4 items; omitted from SSA)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+Cfunction camlExample__compute_267 (selected for SSA)
+  parameter x/269: val
+  parameter _y/270: val
+  body: Cvar x/269
+Cfunction camlExample__entry (omitted from SSA)
+(function camlExample__entry ()
+ (let compute/267 "camlExample__1"
+   (store val(root-init) "camlExample" compute/267))
+ 1)
+
+Cdata (0 items; omitted from SSA)
+(data)

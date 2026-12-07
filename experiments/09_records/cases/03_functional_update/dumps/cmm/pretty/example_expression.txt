@@ -1,0 +1,14 @@
+Cop (Calloc,
+  [Cconst_natint (2048n, dbg);
+   Cop (Caddi,
+     [Cop (Cload (Word_val, Mutable),
+        [Cvar p/272],
+        dbg);
+      Cconst_int (2, dbg)],
+     dbg);
+   Cop (Cload (Word_val, Mutable),
+     [Cop (Cadda,
+        [Cvar p/272; Cconst_int (8, dbg)],
+        dbg)],
+     dbg)],
+  dbg)

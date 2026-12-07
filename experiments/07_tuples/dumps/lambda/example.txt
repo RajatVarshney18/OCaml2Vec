@@ -1,0 +1,48 @@
+(seq
+  (let
+    (pair/267 = (function x/269 y/270 never_inline (makeblock 0 x/269 y/270)))
+    (setfield_ptr(root-init) 0 (global Example!) pair/267))
+  (let (first/271 = (function p/273 (field 0 p/273)))
+    (setfield_ptr(root-init) 1 (global Example!) first/271))
+  (let (second/274 = (function p/276 (field 1 p/276)))
+    (setfield_ptr(root-init) 2 (global Example!) second/274))
+  (let
+    (sum/277 =
+       (function (param/325[int], param/326[int]) : int
+         (+ param/325 param/326)))
+    (setfield_ptr(root-init) 3 (global Example!) sum/277))
+  (let
+    (triple/282 =
+       (function x/284[int] y/285[int]
+         (makeblock 0 (int,int,int) x/284 y/285 (+ x/284 y/285))))
+    (setfield_ptr(root-init) 4 (global Example!) triple/282))
+  (let
+    (nested/286 =
+       (function x/288 y/289
+         (makeblock 0 (makeblock 0 x/288 y/289) (makeblock 0 y/289 x/288))))
+    (setfield_ptr(root-init) 5 (global Example!) nested/286))
+  (let
+    (mixed/290 =
+       (function x/292[int] y/293[int]
+         (makeblock 0 (int,int) x/292 (< x/292 y/293))))
+    (setfield_ptr(root-init) 6 (global Example!) mixed/290))
+  (let
+    (swap/294 =
+       (function (param/327, param/328) (makeblock 0 param/328 param/327)))
+    (setfield_ptr(root-init) 7 (global Example!) swap/294))
+  (let
+    (bound/299 =
+       (function x/301[int] y/302[int] : int
+         (let (p/303 = (apply (field 0 (global Example!)) x/301 y/302))
+           (+ (field 0 p/303) (field 1 p/303)))))
+    (setfield_ptr(root-init) 8 (global Example!) bound/299))
+  (let
+    (choose/304 =
+       (function x/306[int] y/307[int]
+         (if (< x/306 y/307) (makeblock 0 (int,int) x/306 y/307)
+           (makeblock 0 (int,int) y/307 x/306))))
+    (setfield_ptr(root-init) 9 (global Example!) choose/304))
+  (let
+    (eliminated/308 = (function x/310[int] y/311[int] : int (+ x/310 y/311)))
+    (setfield_ptr(root-init) 10 (global Example!) eliminated/308))
+  0)

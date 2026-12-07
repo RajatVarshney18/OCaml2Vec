@@ -1,0 +1,2 @@
+08_scope_restoration: native compute 2 3 = 230; tagged Cmm = SSA = 461
+PASS 08_scope_restoration: 3 Clet, 0 Csequence, 0 discarded void, 12 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

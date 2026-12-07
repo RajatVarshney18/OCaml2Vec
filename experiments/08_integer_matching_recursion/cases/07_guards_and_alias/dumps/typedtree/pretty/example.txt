@@ -1,0 +1,38 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var compute_267 : int -> int
+    Texp_function parameter n_269 : int -> int
+      Tpat_var n_269 : int
+      Texp_match : int
+        Texp_ident n : int
+        Tpat_alias small_270 : int
+          Tpat_or
+            Tpat_constant 0
+            Tpat_constant 1
+        Texp_apply : int
+          Texp_ident Stdlib.+ : int -> int -> int
+          Texp_ident small : int
+          Texp_constant 10 : int
+        Tpat_var x_271 : int
+        Texp_apply : bool
+          Texp_ident Stdlib.< : int -> int -> bool
+          Texp_ident x : int
+          Texp_constant 0 : int
+        Texp_apply : int
+          Texp_ident Stdlib.* : int -> int -> int
+          Texp_ident x : int
+          Texp_ident x : int
+        Tpat_var x_272 : int
+        Texp_apply : bool
+          Texp_ident Stdlib.< : int -> int -> bool
+          Texp_ident x : int
+          Texp_constant 10 : int
+        Texp_apply : int
+          Texp_ident Stdlib.+ : int -> int -> int
+          Texp_ident x : int
+          Texp_constant 2 : int
+        Tpat_var x_273 : int
+        Texp_apply : int
+          Texp_ident Stdlib.+ : int -> int -> int
+          Texp_ident x : int
+          Texp_constant 3 : int

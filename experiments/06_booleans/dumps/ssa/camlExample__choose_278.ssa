@@ -1,0 +1,13 @@
+define @camlExample__choose_278(%a_280 {mach_type: val}, %b_281 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cne] %a_280, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: int} = Csubi 4, %b_281
+    br b3
+b3:
+    %t2 {mach_type: val} = phi [b1: %b_281], [b2: %t1]
+    ret %t2
+}

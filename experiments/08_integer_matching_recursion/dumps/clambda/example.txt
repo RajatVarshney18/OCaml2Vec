@@ -1,0 +1,11 @@
+
+clambda:
+(seq
+  (let
+    (clos/272
+       (closure 
+         (fun camlExample__factorial_267:int 1  n/268[int]
+           (if (!= n/268 0)
+             (* n/268 (apply* camlExample__factorial_267  (- n/268 1))) 1)) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/272 0)))
+  0)

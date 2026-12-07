@@ -1,0 +1,25 @@
+Clet (sum/271,
+  Cop (Caddi,
+    [Cop (Caddi,
+       [Cvar x/269; Cvar y/270],
+       dbg);
+     Cconst_int (-1, dbg)],
+    dbg),
+  Clet (square/272,
+    Cop (Caddi,
+      [Cop (Cmuli,
+         [Cop (Caddi,
+            [Cvar sum/271; Cconst_int (-1, dbg)],
+            dbg);
+          Cop (Casr,
+            [Cvar sum/271; Cconst_int (1, dbg)],
+            dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg),
+    Cop (Caddi,
+      [Cop (Caddi,
+         [Cvar square/272; Cvar sum/271],
+         dbg);
+       Cconst_int (-1, dbg)],
+      dbg)))

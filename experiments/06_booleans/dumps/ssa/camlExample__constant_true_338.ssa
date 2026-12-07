@@ -1,0 +1,4 @@
+define @camlExample__constant_true_338(%a_340 {mach_type: val}) -> {mach_type: int} {
+entry:
+    ret 3
+}

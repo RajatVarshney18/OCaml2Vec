@@ -1,0 +1,1 @@
+(library (name record_10_local_binding) (modules example))

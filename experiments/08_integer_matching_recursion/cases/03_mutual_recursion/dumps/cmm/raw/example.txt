@@ -1,0 +1,41 @@
+
+cmm:
+(data)
+(data
+ int 6135
+ "camlExample__2":
+ addr "camlExample__even_267"
+ int 72057594037927947
+ int 3321
+ addr "camlExample__odd_268"
+ int 72057594037927941)
+(data
+ int 3063
+ "camlExample__1":
+ addr "camlExample__compute_273"
+ int 72057594037927941)
+(data int 3840 global "camlExample" "camlExample": int 1 int 1 int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,13-58} camlExample__even_267 (n/269: val)
+ (if (!= n/269 1)
+   (app{example.ml:1,47-58} "camlExample__odd_268" (+ n/269 -2) val) 3))
+
+(function{example.ml:2,8-55} camlExample__odd_268 (n/271: val)
+ (if (!= n/271 1)
+   (app{example.ml:2,43-55} "camlExample__even_267" (+ n/271 -2) val) 1))
+
+(function{example.ml:3,12-39} camlExample__compute_273 (n/275: val)
+ (app{example.ml:3,19-25} "camlExample__even_267" n/275 val))
+
+(function camlExample__entry ()
+ (let clos/281 "camlExample__2" (store val(root-init) "camlExample" clos/281)
+   (store val(root-init) (+a "camlExample" 8) (+v clos/281 24)))
+ (let compute/273 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 16) compute/273))
+ 1)
+
+(data)

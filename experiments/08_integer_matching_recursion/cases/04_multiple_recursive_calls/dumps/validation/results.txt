@@ -1,0 +1,1 @@
+PASS 04_multiple_recursive_calls: 19 native/Cmm/SSA comparisons; 21871 evaluated SSA frames; 0 Cswitch; stock Cmm, complete opcode/debug paths, switch table/sharing, recursive traces and closed-call validation.

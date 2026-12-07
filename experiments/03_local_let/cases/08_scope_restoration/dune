@@ -1,0 +1,3 @@
+(library
+ (name let_case_08_scope_restoration)
+ (modules example))

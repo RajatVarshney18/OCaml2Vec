@@ -1,0 +1,2 @@
+type point = { x : int; y : int; }
+val compute : int -> int -> point

@@ -1,0 +1,14 @@
+Cifthenelse (
+  Cop (Ccmpi Cne,
+    [Cvar n/271; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__even_267", dbg);
+     Cop (Caddi,
+       [Cvar n/271; Cconst_int (-2, dbg)],
+       dbg)],
+    dbg),
+  dbg,
+  Cconst_int (1, dbg),
+  dbg)

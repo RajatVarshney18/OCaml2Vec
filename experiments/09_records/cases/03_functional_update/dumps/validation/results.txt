@@ -1,0 +1,1 @@
+PASS 03_functional_update: 1100 native/Cmm/SSA structural results and execution traces; complete opcode/attribute/literal/debug paths; 2 total allocations per run including input; immutable input/fresh update checks; 4 malformed-header rejections.

@@ -1,0 +1,1 @@
+PASS 01_tail_recursive: 102 native/Cmm/SSA comparisons; 6254 evaluated SSA frames; 0 Cswitch; stock Cmm, complete opcode/debug paths, switch table/sharing, recursive traces and closed-call validation.

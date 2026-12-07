@@ -1,0 +1,4 @@
+native 5 + 10 = 15; Cmm = SSA = tagged word 31
+native -4611686018427387904 + -1 = 4611686018427387903; Cmm = SSA = tagged word 9223372036854775807
+native 4611686018427387903 + 1 = -4611686018427387904; Cmm = SSA = tagged word -9223372036854775807
+PASS: stock Cmm equality; deterministic SSA; identities/opcodes/trace; 15 rejection checks; 1100 tagged Cmm/SSA/native comparisons (100 boundary pairs + 1000 seeded random pairs).

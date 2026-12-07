@@ -1,0 +1,2 @@
+10_simultaneous_shadowing: native compute 2 3 = 10; tagged Cmm = SSA = 21
+PASS 10_simultaneous_shadowing: 1 Clet, 0 Csequence, 0 discarded void, 6 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

@@ -1,0 +1,3 @@
+val even : int -> bool
+val odd : int -> bool
+val compute : int -> int

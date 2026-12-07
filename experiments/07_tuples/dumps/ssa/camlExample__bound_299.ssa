@@ -1,0 +1,10 @@
+define @camlExample__bound_299(%x_301 {mach_type: val}, %y_302 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__pair_267, %x_301, %y_302
+    %t1 {mach_type: addr} = Cadda %t0, 8
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t4 {mach_type: int} = Caddi %t3, %t2
+    %t5 {mach_type: int} = Caddi %t4, -1
+    ret %t5
+}

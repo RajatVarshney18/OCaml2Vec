@@ -1,0 +1,4 @@
+native (-1 + 0) * (0 + 2) = -2; Cmm = SSA = tagged word -3
+native (2 + 3) * (3 + 4) = 35; Cmm = SSA = tagged word 71
+native (4611686018427387903 + 1) * (1 + 1) = 0; Cmm = SSA = tagged word 1
+PASS: stock Cmm equality; deterministic SSA; exact tree reconstruction; right-to-left paths; 9 rejection checks; 4 signed-shift checks; 2000 tagged Cmm/SSA/native comparisons (1000 boundary triples + 1000 seeded random triples).

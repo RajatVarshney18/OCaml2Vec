@@ -1,0 +1,7 @@
+define @camlExample__triple_282(%x_284 {mach_type: val}, %y_285 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Caddi %x_284, %y_285
+    %t1 {mach_type: int} = Caddi %t0, -1
+    %t2 {mach_type: val} = Calloc 3072, %x_284, %y_285, %t1
+    ret %t2
+}

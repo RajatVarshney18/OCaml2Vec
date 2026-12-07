@@ -1,0 +1,63 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+26])
+    Pstr_type Rec
+    [
+      type_declaration "box" (example.ml[1,0+5]..[1,0+8]) (example.ml[1,0+0]..[1,0+26])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ptype_record
+            [
+              (example.ml[1,0+13]..[1,0+24])
+                Immutable
+                "value" (example.ml[1,0+13]..[1,0+18])                core_type (example.ml[1,0+21]..[1,0+24])
+                  Ptyp_constr "int" (example.ml[1,0+21]..[1,0+24])
+                  []
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[2,27+0]..[2,27+35])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[2,27+4]..[2,27+11])
+          Ppat_var "compute" (example.ml[2,27+4]..[2,27+11])
+        expression (example.ml[2,27+12]..[2,27+35]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[2,27+12]..[2,27+13])
+            Ppat_var "x" (example.ml[2,27+12]..[2,27+13])
+          expression (example.ml[2,27+14]..[2,27+35]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[2,27+14]..[2,27+15])
+              Ppat_var "y" (example.ml[2,27+14]..[2,27+15])
+            expression (example.ml[2,27+18]..[2,27+35])
+              Pexp_record
+              [
+                "value" (example.ml[2,27+20]..[2,27+25])
+                  expression (example.ml[2,27+28]..[2,27+33])
+                    Pexp_apply
+                    expression (example.ml[2,27+30]..[2,27+31])
+                      Pexp_ident "+" (example.ml[2,27+30]..[2,27+31])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[2,27+28]..[2,27+29])
+                          Pexp_ident "x" (example.ml[2,27+28]..[2,27+29])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[2,27+32]..[2,27+33])
+                          Pexp_ident "y" (example.ml[2,27+32]..[2,27+33])
+                    ]
+              ]
+              None
+    ]
+]
+

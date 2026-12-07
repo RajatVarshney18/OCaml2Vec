@@ -1,0 +1,103 @@
+# Opcode vocabulary — through Experiment 04
+
+| Token | Category | Original constructor | Operands | Attributes | Machine constraint | Lowering / semantics | First experiment |
+|---|---|---|---|---|---|---|---|
+| `Caddi` | Computational | `Cmm.Caddi` | Two ordered scalar words | None in 4.14.2 | `Val`/`Int` inputs in this subset; `Int` result | Flatten `Cop` recursively, retain operand positions, emit one definition; addition modulo target word width (64 here) | 01 |
+| `Cmuli` | Computational | `Cmm.Cmuli` | Two ordered scalar words | None in 4.14.2 | `Val`/`Int` inputs; `Int` result | Same recursive lowering; low 64 bits of the product (multiplication modulo 2^64) | 02 |
+| `Casr` | Computational | `Cmm.Casr` | Word, then shift count | None in 4.14.2 | `Val`/`Int` word; literal count `0..63` in our subset; `Int` result | Same recursive lowering; arithmetic right shift with sign extension. Count is an operand, not an opcode attribute | 02 |
+| `Ccmpi` | Computational | `Cmm.Ccmpi of integer_comparison` | Two ordered scalar words | Original predicate: `Ceq`, `Cne`, `Clt`, `Cgt`, `Cle`, `Cge` | `Val`/`Int` inputs; `Int` result | Signed comparison, raw 0 (false) or 1 (true); same right-to-left lowering | 04 |
+| `br` | Structural | Custom `Ssa.Br` | One block target | None | Target must exist | Unconditional CFG edge | 04 |
+| `condbr` | Structural | Custom `Ssa.Condbr`, from `Cifthenelse` | Condition and two block targets | Cmm debug/path retained | Scalar `Int` condition | Zero selects else; nonzero selects then; exactly one arm executes | 04 |
+| `phi` | Structural | Custom `Ssa.phi`, from expression result merge | One predecessor/value pair per incoming edge | Cmm debug/path retained | Incoming scalar `Int`/`Val`; result is compiler machine-type join | Select the value from the actual incoming edge; no computation or cast | 04 |
+| `Csubi` | Computational | `Cmm.Csubi` | Two ordered scalar words | None | Int/Val operands, Int result | Subtraction modulo 2^64; used by boolean negation | 06 |
+| `Clsl` | Computational | `Cmm.Clsl` | Word and literal count 0..63 | None | Int/Val word, Int result | Left shift, low 64 bits; used to tag comparison results | 06 |
+| `Calloc` | Computational | `Cmm.Calloc` | Header followed by fields | Header retained as an operand | Literal tag-0 header matching at least one Int/Val field; Val result (one-field extension in 09) | Allocate and initialize a supported tag-0 block (tuples/regular records) | 07 |
+| `Cadda` | Computational | `Cmm.Cadda` | Base address, byte offset | None | Val/Addr base, literal nonnegative multiple of 8; Addr result | Compute a derived field address | 07 |
+| `Cload` | Computational | `Cmm.Cload` | One address | Original Word_val chunk and Mutable/Immutable flag | Val/Addr input; Val result | Read a word-valued field | 07 |
+| `Ccmpa` | Computational | `Cmm.Ccmpa of integer_comparison` | Two scalar words | Original comparison predicate | Int/Val inputs, Int result | Unsigned comparison, raw 0/1; preserves compiler integer-match range tests | 08 |
+| `switch` | Structural | Custom Ssa.Switch from Cmm.Cswitch | Int selector and index-to-target table | Original debug/path retained | Nonempty valid target table | Jump to table[selector]; original surrounding guard handles out-of-range inputs | 08 |
+| `ret` | Structural | Custom `Ssa.Ret` | One defined value or literal | None | Same machine type as function result | Return the lowered body's value | 01 |
+
+`val` and `int` are machine-type tokens, explicitly printed as `{mach_type: val}`
+and `{mach_type: int}` on SSA parameters, results and phis. `mach_type` is a
+metadata key, not a computational opcode or a semantic-type annotation.
+`entry` and `bN` are block labels. `Cifthenelse`, `Csequence`, `Ctuple`, `Clet`, `Cvar`, `Cconst_int`, `Cop` and `Cfunction` describe
+input syntax, not computational vocabulary. Literals such as `-2`, `-1`, `1`, symbol names,
+parameter stamps, source locations and temporary numbers are preserved as
+information; no embedding vocabulary or normalization pass exists yet.
+
+The operation field stores the compiler ADT, preserving comparison attributes.
+Only the four computational operations above are supported; memory operations,
+calls and other arithmetic remain unsupported. Constructor names in diagnostic utilities do not
+expand this vocabulary.
+
+Experiment 03 adds support for the expression constructor `Cmm.Clet`, with no
+new computational or structural opcode. The binding associates an original
+compiler identity with an existing SSA operand in a lexical environment;
+subsequent `Cvar` uses reuse that operand. It does not emit `let`, `mov`, `assign`
+or `phi`. The registered opcode vocabulary therefore remains unchanged.
+
+The expanded Experiment 03 suite also supports `Csequence` and discarded
+`Ctuple []` as structural input forms. Sequencing preserves the original
+first-then-second computation order. The empty tuple denotes a void machine
+value and emits no instruction. Neither form adds an SSA opcode; full tuples,
+memory operations and effects remain deferred. Experiment 04 adds only the
+structured conditional control operations listed above.
+
+`Ccmpi` remains one base opcode. Its predicates are attributes, not six newly
+invented opcode tokens. `Cifthenelse` is an input expression constructor;
+`condbr`/`br`/`phi` express its control flow and result merging. Comparisons yield
+raw machine truth values; no semantic `bool` annotation is inferred. Semantic
+enrichment and vocabulary/embedding generation are still deferred.
+
+## Experiment 05 — direct scalar calls
+
+`Capply` is now supported with its original result-machtype payload (`Int` or
+`Val`) and a leading direct `Cconst_symbol` operand. SSA stores that callee as
+`Symbol (name, debug)` and prints `@name`; it is not a source type or an opcode.
+Arguments are lowered right to left with positions preserved. The resulting
+instruction retains `Capply`, call debug/path and result type. Calls compose
+with existing bindings, operations and phi joins; tail-position calls emit
+`Capply` plus `ret`. No new control-flow opcode is needed.
+
+Symbols are rejected outside callee position. Indirect calls and void/float/
+multi-component results remain unsupported. Symbol resolution and cross-function
+arity validation are not part of the single-function SSA validator. See the
+[Experiment 05 report](../experiments/05_direct_calls/README.md) for actual
+source, artifacts, rules, validation and the discarded-call boundary. Earlier
+sections describe the supported subset before this extension.
+
+Experiment 06 introduces the two computational operations above. Short-circuit
+booleans use supported `Ccatch`/`Cexit` input forms and existing `br`, `condbr`
+and `phi` structural vocabulary. `not`, `&&`, `||`, `Ccatch` and `Cexit` are not
+new computational SSA opcodes. Source boolean tags and machine comparison
+truth values are preserved without semantic annotations.
+
+## Experiment 07 — dynamic tuples
+
+Supported additions: `Cconst_natint` becomes a native-width constant operand;
+`Calloc` preserves a literal tag-0 header and at least two fields, producing Val;
+`Cadda` preserves word-aligned nonnegative literal offsets, producing Addr;
+`Cload (Word_val, mutability)` preserves its attributes and produces Val.
+Calloc initialization is atomic at this research-IR level; no new stores are
+invented. Source heap tuples are not nonempty Cmm Ctuple expressions.
+
+Addr is now admitted for intermediate address definitions and load/address
+operands, with operation-specific checks. It is rejected in ordinary arithmetic,
+call arguments, tuple fields and joins; lowering rejects derived-address returns.
+Cconst_natint preserves nativeint/debug internally and renders a decimal literal.
+The test-only abstract heap models successful allocation and reads, not GC or
+mutation. Static tuple constants still require unsupported data-symbol resolution.
+See [Experiment 07](../experiments/07_tuples/README.md) for source-grounded rules,
+examples, native validation and explicit limitations. Earlier subset descriptions
+are superseded only by these additions.
+
+Experiment 08 adds no recursive-call opcode. Capply already represents direct
+self and mutual calls. Pattern constants, aliases, guards and wildcard branches
+follow their actual compiler decision trees; no source-named match/rec opcode
+is invented. Repeated switch table destinations retain sharing.
+
+Experiment 09 adds no computational or structural opcode. It extends the tested
+Calloc layout to a single field (header 1024), and validates existing allocation,
+load and address operations on regular records. Record labels/type names remain
+in source/Typedtree inspection; no record-specific seed tokens are invented.

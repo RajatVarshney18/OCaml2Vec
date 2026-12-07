@@ -1,0 +1,2 @@
+07_nested_rhs: native compute 2 3 = 50; tagged Cmm = SSA = 101
+PASS 07_nested_rhs: 2 Clet, 0 Csequence, 0 discarded void, 8 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

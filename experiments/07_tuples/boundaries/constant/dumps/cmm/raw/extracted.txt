@@ -1,0 +1,24 @@
+
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__2":
+ addr "camlExample__constant_267"
+ int 72057594037927941)
+(data int 1792 global "camlExample" "camlExample": int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,13-23} camlExample__constant_267 (param/269: val)
+ "camlExample__1")
+
+(data int 2816 global "camlExample__1" "camlExample__1": int 3 int 5)
+(function camlExample__entry ()
+ (let constant/267 "camlExample__2"
+   (store val(root-init) "camlExample" constant/267))
+ 1)
+
+(data)

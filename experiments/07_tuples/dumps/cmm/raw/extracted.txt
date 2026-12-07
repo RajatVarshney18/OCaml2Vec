@@ -1,0 +1,153 @@
+
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__9":
+ addr "camlExample__second_274"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__8":
+ addr "caml_tuplify2"
+ int -144115188075855865
+ addr "camlExample__sum_277")
+(data
+ int 4087
+ "camlExample__7":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__triple_282")
+(data
+ int 4087
+ "camlExample__6":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__nested_286")
+(data
+ int 4087
+ "camlExample__5":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__mixed_290")
+(data
+ int 4087
+ "camlExample__4":
+ addr "caml_tuplify2"
+ int -144115188075855865
+ addr "camlExample__swap_294")
+(data
+ int 4087
+ "camlExample__3":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__bound_299")
+(data
+ int 4087
+ "camlExample__2":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__choose_304")
+(data
+ int 4087
+ "camlExample__11":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__pair_267")
+(data
+ int 3063
+ "camlExample__10":
+ addr "camlExample__first_271"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__eliminated_308")
+(data
+ int 12032
+ global "camlExample"
+ "camlExample":
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,24-36} camlExample__pair_267 (x/269: val y/270: val)
+ (alloc{example.ml:1,30-36} 2048 x/269 y/270))
+
+(function{example.ml:2,10-19} camlExample__first_271 (p/273: val)
+ (load_mut val p/273))
+
+(function{example.ml:3,11-20} camlExample__second_274 (p/276: val)
+ (load_mut val (+a p/276 8)))
+
+(function{example.ml:4,8-22} camlExample__sum_277
+     (param/325: val param/326: val)
+ (+ (+ param/325 param/326) -1))
+
+(function{example.ml:5,11-30} camlExample__triple_282 (x/284: val y/285: val)
+ (alloc{example.ml:5,17-30} 3072 x/284 y/285 (+ (+ x/284 y/285) -1)))
+
+(function{example.ml:6,11-33} camlExample__nested_286 (x/288: val y/289: val)
+ (alloc{example.ml:6,17-33} 2048 (alloc{example.ml:6,18-24} 2048 x/288 y/289)
+   (alloc{example.ml:6,26-32} 2048 y/289 x/288)))
+
+(function{example.ml:7,10-42} camlExample__mixed_290 (x/292: val y/293: val)
+ (alloc{example.ml:7,32-42} 2048 x/292 (+ (<< (< x/292 y/293) 1) 1)))
+
+(function{example.ml:8,9-24} camlExample__swap_294
+     (param/327: val param/328: val)
+ (alloc{example.ml:8,18-24} 2048 param/328 param/327))
+
+(function{example.ml:9,10-49} camlExample__bound_299 (x/301: val y/302: val)
+ (let p/303 (app{example.ml:9,24-32} "camlExample__pair_267" x/301 y/302 val)
+   (+ (+ (load_mut val p/303) (load_mut val (+a p/303 8))) -1)))
+
+(function{example.ml:10,11-63} camlExample__choose_304
+     (x/306: val y/307: val)
+ (if (< x/306 y/307) (alloc{example.ml:10,47-52} 2048 x/306 y/307)
+   (alloc{example.ml:10,58-63} 2048 y/307 x/306)))
+
+(function{example.ml:11,15-45} camlExample__eliminated_308
+     (x/310: val y/311: val)
+ (+ (+ x/310 y/311) -1))
+
+(function camlExample__entry ()
+ (let pair/267 "camlExample__11"
+   (store val(root-init) "camlExample" pair/267))
+ (let first/271 "camlExample__10"
+   (store val(root-init) (+a "camlExample" 8) first/271))
+ (let second/274 "camlExample__9"
+   (store val(root-init) (+a "camlExample" 16) second/274))
+ (let sum/277 "camlExample__8"
+   (store val(root-init) (+a "camlExample" 24) sum/277))
+ (let triple/282 "camlExample__7"
+   (store val(root-init) (+a "camlExample" 32) triple/282))
+ (let nested/286 "camlExample__6"
+   (store val(root-init) (+a "camlExample" 40) nested/286))
+ (let mixed/290 "camlExample__5"
+   (store val(root-init) (+a "camlExample" 48) mixed/290))
+ (let swap/294 "camlExample__4"
+   (store val(root-init) (+a "camlExample" 56) swap/294))
+ (let bound/299 "camlExample__3"
+   (store val(root-init) (+a "camlExample" 64) bound/299))
+ (let choose/304 "camlExample__2"
+   (store val(root-init) (+a "camlExample" 72) choose/304))
+ (let eliminated/308 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 80) eliminated/308))
+ 1)
+
+(data)

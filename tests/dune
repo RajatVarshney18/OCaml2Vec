@@ -1,0 +1,456 @@
+(library
+ (name arithmetic_support)
+ (wrapped false)
+ (modules arithmetic_support)
+ (libraries ocaml2vec))
+
+(executable
+ (name test_integer_addition)
+ (modules test_integer_addition)
+ (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_harness.ml ../experiments/01_integer_addition/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_integer_addition.exe}
+   %{dep:../experiments/01_integer_addition/example.ml}
+   %{dep:native_harness.ml})))
+
+(executable
+ (name test_nested_arithmetic)
+ (modules test_nested_arithmetic)
+ (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_nested_harness.ml ../experiments/02_nested_arithmetic/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_nested_arithmetic.exe}
+   %{dep:../experiments/02_nested_arithmetic/example.ml}
+   %{dep:native_nested_harness.ml})))
+
+(executable
+ (name test_local_let)
+ (modules test_local_let)
+ (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_local_let_harness.ml ../experiments/03_local_let/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_local_let.exe}
+   %{dep:../experiments/03_local_let/example.ml}
+   %{dep:native_local_let_harness.ml})))
+
+(executable
+ (name test_let_cases)
+ (modules test_let_cases)
+ (libraries ocaml2vec arithmetic_support))
+
+(executable
+ (name test_discard)
+ (modules test_discard)
+ (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run_discard.sh ../experiments/03_local_let/example.ml)
+ (action
+  (run sh %{dep:run_discard.sh} %{exe:test_discard.exe}
+   %{dep:../experiments/03_local_let/example.ml})))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/01_constant_binding/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/01_constant_binding/example.ml} %{dep:native_let_cases_harness.ml} 01_constant_binding)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/02_parameter_alias/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/02_parameter_alias/example.ml} %{dep:native_let_cases_harness.ml} 02_parameter_alias)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/03_alias_chain/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/03_alias_chain/example.ml} %{dep:native_let_cases_harness.ml} 03_alias_chain)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/04_chained_bindings/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/04_chained_bindings/example.ml} %{dep:native_let_cases_harness.ml} 04_chained_bindings)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/05_parameter_shadowing/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/05_parameter_shadowing/example.ml} %{dep:native_let_cases_harness.ml} 05_parameter_shadowing)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/06_local_shadowing/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/06_local_shadowing/example.ml} %{dep:native_let_cases_harness.ml} 06_local_shadowing)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/07_nested_rhs/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/07_nested_rhs/example.ml} %{dep:native_let_cases_harness.ml} 07_nested_rhs)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/08_scope_restoration/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/08_scope_restoration/example.ml} %{dep:native_let_cases_harness.ml} 08_scope_restoration)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/09_simultaneous_bindings/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/09_simultaneous_bindings/example.ml} %{dep:native_let_cases_harness.ml} 09_simultaneous_bindings)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/10_simultaneous_shadowing/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/10_simultaneous_shadowing/example.ml} %{dep:native_let_cases_harness.ml} 10_simultaneous_shadowing)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/11_unused_binding/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/11_unused_binding/example.ml} %{dep:native_let_cases_harness.ml} 11_unused_binding)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/12_wildcard_binding/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/12_wildcard_binding/example.ml} %{dep:native_let_cases_harness.ml} 12_wildcard_binding)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/13_type_annotation/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/13_type_annotation/example.ml} %{dep:native_let_cases_harness.ml} 13_type_annotation)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_let_cases_harness.ml ../experiments/03_local_let/cases/14_alias_pattern/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_let_cases.exe}
+   %{dep:../experiments/03_local_let/cases/14_alias_pattern/example.ml} %{dep:native_let_cases_harness.ml} 14_alias_pattern)))
+
+(executable
+ (name test_conditionals)
+ (modules test_conditionals)
+ (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_harness.ml ../experiments/04_conditionals/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/example.ml} %{dep:native_conditional_harness.ml} main)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/01_parameter_branches/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/01_parameter_branches/example.ml} %{dep:native_conditional_cases_harness.ml} 01_parameter_branches)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/02_constant_branches/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/02_constant_branches/example.ml} %{dep:native_conditional_cases_harness.ml} 02_constant_branches)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/03_mixed_machine_types/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/03_mixed_machine_types/example.ml} %{dep:native_conditional_cases_harness.ml} 03_mixed_machine_types)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/04_else_if/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/04_else_if/example.ml} %{dep:native_conditional_cases_harness.ml} 04_else_if)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/05_nested_both_branches/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/05_nested_both_branches/example.ml} %{dep:native_conditional_cases_harness.ml} 05_nested_both_branches)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/06_branch_local_bindings/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/06_branch_local_bindings/example.ml} %{dep:native_conditional_cases_harness.ml} 06_branch_local_bindings)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/07_bound_conditional/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/07_bound_conditional/example.ml} %{dep:native_conditional_cases_harness.ml} 07_bound_conditional)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/08_conditional_operands/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/08_conditional_operands/example.ml} %{dep:native_conditional_cases_harness.ml} 08_conditional_operands)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/09_discarded_conditional/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/09_discarded_conditional/example.ml} %{dep:native_conditional_cases_harness.ml} 09_discarded_conditional)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/10_constant_condition/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/10_constant_condition/example.ml} %{dep:native_conditional_cases_harness.ml} 10_constant_condition)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/11_conditional_condition/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/11_conditional_condition/example.ml} %{dep:native_conditional_cases_harness.ml} 11_conditional_condition)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/12_identical_branches/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/12_identical_branches/example.ml} %{dep:native_conditional_cases_harness.ml} 12_identical_branches)))
+
+(rule
+ (alias runtest)
+ (deps run.sh native_conditional_cases_harness.ml ../experiments/04_conditionals/cases/13_without_else/example.ml)
+ (action
+  (run sh %{dep:run.sh} %{exe:test_conditionals.exe}
+   %{dep:../experiments/04_conditionals/cases/13_without_else/example.ml} %{dep:native_conditional_cases_harness.ml} 13_without_else)))
+
+(executable
+ (name test_conditional_boundary)
+ (modules test_conditional_boundary)
+ (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run_conditional_boundary.sh ../experiments/04_conditionals/boundaries/boolean_condition/example.ml)
+ (action
+  (run sh %{dep:run_conditional_boundary.sh} %{exe:test_conditional_boundary.exe}
+   %{dep:../experiments/04_conditionals/boundaries/boolean_condition/example.ml})))
+
+(executable (name test_calls) (modules test_calls) (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run_calls.sh ../experiments/05_direct_calls/example.ml ../experiments/05_direct_calls/native_harness.ml)
+ (action (run sh %{dep:run_calls.sh} %{exe:test_calls.exe}
+  %{dep:../experiments/05_direct_calls/example.ml} %{dep:../experiments/05_direct_calls/native_harness.ml})))
+
+(executable (name test_booleans) (modules test_booleans) (libraries ocaml2vec arithmetic_support))
+(rule
+ (alias runtest)
+ (deps run_booleans.sh ../experiments/06_booleans/example.ml ../experiments/06_booleans/native_harness.ml)
+ (action (run sh %{dep:run_booleans.sh} %{exe:test_booleans.exe}
+  %{dep:../experiments/06_booleans/example.ml} %{dep:../experiments/06_booleans/native_harness.ml})))
+
+(library (name aggregate_heap_support) (wrapped false) (modules tuple_heap) (libraries ocaml2vec arithmetic_support))
+(executable (name test_tuples) (modules test_tuples) (libraries ocaml2vec arithmetic_support aggregate_heap_support))
+(rule
+ (alias runtest)
+ (deps run_calls.sh ../experiments/07_tuples/example.ml ../experiments/07_tuples/native_harness.ml)
+ (action (run sh %{dep:run_calls.sh} %{exe:test_tuples.exe}
+  %{dep:../experiments/07_tuples/example.ml} %{dep:../experiments/07_tuples/native_harness.ml})))
+
+(executable (name test_matching) (modules test_matching) (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/example.ml ../experiments/08_integer_matching_recursion/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/example.ml} %{dep:../experiments/08_integer_matching_recursion/native_harness.ml} main)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/01_tail_recursive/example.ml ../experiments/08_integer_matching_recursion/cases/01_tail_recursive/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/01_tail_recursive/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/01_tail_recursive/native_harness.ml} 01_tail_recursive)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/02_negative_guard/example.ml ../experiments/08_integer_matching_recursion/cases/02_negative_guard/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/02_negative_guard/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/02_negative_guard/native_harness.ml} 02_negative_guard)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/03_mutual_recursion/example.ml ../experiments/08_integer_matching_recursion/cases/03_mutual_recursion/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/03_mutual_recursion/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/03_mutual_recursion/native_harness.ml} 03_mutual_recursion)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/04_multiple_recursive_calls/example.ml ../experiments/08_integer_matching_recursion/cases/04_multiple_recursive_calls/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/04_multiple_recursive_calls/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/04_multiple_recursive_calls/native_harness.ml} 04_multiple_recursive_calls)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/05_sparse_patterns/example.ml ../experiments/08_integer_matching_recursion/cases/05_sparse_patterns/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/05_sparse_patterns/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/05_sparse_patterns/native_harness.ml} 05_sparse_patterns)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/06_dense_switch/example.ml ../experiments/08_integer_matching_recursion/cases/06_dense_switch/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/06_dense_switch/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/06_dense_switch/native_harness.ml} 06_dense_switch)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/07_guards_and_alias/example.ml ../experiments/08_integer_matching_recursion/cases/07_guards_and_alias/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/07_guards_and_alias/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/07_guards_and_alias/native_harness.ml} 07_guards_and_alias)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/08_match_in_binding/example.ml ../experiments/08_integer_matching_recursion/cases/08_match_in_binding/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/08_match_in_binding/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/08_match_in_binding/native_harness.ml} 08_match_in_binding)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/09_function_syntax/example.ml ../experiments/08_integer_matching_recursion/cases/09_function_syntax/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/09_function_syntax/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/09_function_syntax/native_harness.ml} 09_function_syntax)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/08_integer_matching_recursion/cases/10_shared_switch/example.ml ../experiments/08_integer_matching_recursion/cases/10_shared_switch/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_matching.exe}
+  %{dep:../experiments/08_integer_matching_recursion/cases/10_shared_switch/example.ml} %{dep:../experiments/08_integer_matching_recursion/cases/10_shared_switch/native_harness.ml} 10_shared_switch)))
+
+(executable (name test_records) (modules test_records) (libraries ocaml2vec arithmetic_support aggregate_heap_support))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/example.ml ../experiments/09_records/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/example.ml} %{dep:../experiments/09_records/native_harness.ml} main)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/01_field_access/example.ml ../experiments/09_records/cases/01_field_access/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/01_field_access/example.ml} %{dep:../experiments/09_records/cases/01_field_access/native_harness.ml} 01_field_access)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/02_record_pattern/example.ml ../experiments/09_records/cases/02_record_pattern/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/02_record_pattern/example.ml} %{dep:../experiments/09_records/cases/02_record_pattern/native_harness.ml} 02_record_pattern)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/03_functional_update/example.ml ../experiments/09_records/cases/03_functional_update/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/03_functional_update/example.ml} %{dep:../experiments/09_records/cases/03_functional_update/native_harness.ml} 03_functional_update)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/04_nested_record/example.ml ../experiments/09_records/cases/04_nested_record/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/04_nested_record/example.ml} %{dep:../experiments/09_records/cases/04_nested_record/native_harness.ml} 04_nested_record)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/05_single_field/example.ml ../experiments/09_records/cases/05_single_field/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/05_single_field/example.ml} %{dep:../experiments/09_records/cases/05_single_field/native_harness.ml} 05_single_field)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/06_field_order/example.ml ../experiments/09_records/cases/06_field_order/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/06_field_order/example.ml} %{dep:../experiments/09_records/cases/06_field_order/native_harness.ml} 06_field_order)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/07_record_branches/example.ml ../experiments/09_records/cases/07_record_branches/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/07_record_branches/example.ml} %{dep:../experiments/09_records/cases/07_record_branches/native_harness.ml} 07_record_branches)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/08_polymorphic_record/example.ml ../experiments/09_records/cases/08_polymorphic_record/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/08_polymorphic_record/example.ml} %{dep:../experiments/09_records/cases/08_polymorphic_record/native_harness.ml} 08_polymorphic_record)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/09_call_and_sharing/example.ml ../experiments/09_records/cases/09_call_and_sharing/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/09_call_and_sharing/example.ml} %{dep:../experiments/09_records/cases/09_call_and_sharing/native_harness.ml} 09_call_and_sharing)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/10_local_binding/example.ml ../experiments/09_records/cases/10_local_binding/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/10_local_binding/example.ml} %{dep:../experiments/09_records/cases/10_local_binding/native_harness.ml} 10_local_binding)))
+
+(rule
+ (alias runtest)
+ (deps run_matching.sh ../experiments/09_records/cases/11_unboxed_record/example.ml ../experiments/09_records/cases/11_unboxed_record/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_records.exe}
+  %{dep:../experiments/09_records/cases/11_unboxed_record/example.ml} %{dep:../experiments/09_records/cases/11_unboxed_record/native_harness.ml} 11_unboxed_record)))
+
+(executable (name test_record_boundary) (modules test_record_boundary) (libraries ocaml2vec arithmetic_support))
+
+(rule
+ (alias runtest)
+ (deps run_record_boundary.sh ../experiments/09_records/boundaries/mutable_assignment/example.ml)
+ (action (run sh %{dep:run_record_boundary.sh} %{exe:test_record_boundary.exe} %{dep:../experiments/09_records/boundaries/mutable_assignment/example.ml} mutable_assignment)))
+
+(rule
+ (alias runtest)
+ (deps run_record_boundary.sh ../experiments/09_records/boundaries/float_record/example.ml)
+ (action (run sh %{dep:run_record_boundary.sh} %{exe:test_record_boundary.exe} %{dep:../experiments/09_records/boundaries/float_record/example.ml} float_record)))
+
+(rule
+ (alias runtest)
+ (deps run_record_boundary.sh ../experiments/09_records/boundaries/static_constant/example.ml)
+ (action (run sh %{dep:run_record_boundary.sh} %{exe:test_record_boundary.exe} %{dep:../experiments/09_records/boundaries/static_constant/example.ml} static_constant)))

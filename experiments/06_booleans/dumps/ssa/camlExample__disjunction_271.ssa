@@ -1,0 +1,16 @@
+define @camlExample__disjunction_271(%a_273 {mach_type: val}, %b_274 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cne] %a_273, 1
+    condbr %t0, b2, b3
+b1:
+    br b5
+b2:
+    br b1
+b3:
+    br b4
+b4:
+    br b5
+b5:
+    %t1 {mach_type: val} = phi [b4: %b_274], [b1: 3]
+    ret %t1
+}

@@ -1,0 +1,2 @@
+03_mixed_machine_types: native result (2,3) = 2; tagged Cmm = SSA = 5
+PASS 03_mixed_machine_types: 1 Cifthenelse, 4 blocks, 1 phi, 3 operations; stock Cmm equality, deterministic SSA, complete operation/predicate/debug trace, both edges of every branch; 1100 native/Cmm/SSA results and execution traces.

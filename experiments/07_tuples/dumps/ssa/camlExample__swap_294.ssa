@@ -1,0 +1,5 @@
+define @camlExample__swap_294(%param_327 {mach_type: val}, %param_328 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 2048, %param_328, %param_327
+    ret %t0
+}

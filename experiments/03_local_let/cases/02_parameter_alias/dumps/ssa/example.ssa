@@ -1,0 +1,4 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %_y_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    ret %x_269
+}

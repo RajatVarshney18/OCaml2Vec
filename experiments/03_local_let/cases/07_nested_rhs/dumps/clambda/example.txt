@@ -1,0 +1,13 @@
+
+clambda:
+(seq
+  (let
+    (compute/267
+       (closure 
+         (fun camlExample__compute_267:int 2  x/269[int] y/270[int]
+           (let
+             (result/271:int
+                (let (sum/272:int (+ x/269 y/270)) (* sum/272 sum/272)))
+             (+ result/271 result/271))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) compute/267))
+  0)

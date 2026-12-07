@@ -1,0 +1,20 @@
+val conjunction : bool -> bool -> bool
+val disjunction : bool -> bool -> bool
+val negate : bool -> bool
+val choose : bool -> bool -> bool
+val nested : bool -> bool -> bool -> bool
+val bound : bool -> bool -> bool
+val equal : int -> int -> bool
+val unequal : int -> int -> bool
+val less : int -> int -> bool
+val less_equal : int -> int -> bool
+val greater : int -> int -> bool
+val greater_equal : int -> int -> bool
+val positive : int -> bool
+val and_call : bool -> int -> bool
+val or_call : bool -> int -> bool
+val compare_and : int -> int -> bool
+val compare_or : int -> int -> bool
+val constant_false : bool -> bool
+val constant_true : bool -> bool
+val boolean_condition : int -> int -> int

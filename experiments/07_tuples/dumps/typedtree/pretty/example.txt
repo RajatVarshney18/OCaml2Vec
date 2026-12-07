@@ -1,0 +1,141 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var pair_267 : 'a -> 'b -> 'a * 'b
+    Texp_function parameter x_269 : 'a -> 'b -> 'a * 'b
+      Tpat_var x_269 : 'a
+      Texp_function parameter y_270 : 'a -> 'b * 'a
+        Tpat_var y_270 : 'a
+        Texp_tuple : 'a * 'b
+          Texp_ident x : 'a
+          Texp_ident y : 'a
+Tstr_value Nonrecursive
+  Tpat_var first_271 : 'a * 'b -> 'a
+    Texp_function parameter p_273 : 'a * 'b -> 'a
+      Tpat_var p_273 : 'a * 'b
+      Texp_apply : 'a
+        Texp_ident Stdlib.fst : 'a * 'b -> 'a
+        Texp_ident p : 'a * 'b
+Tstr_value Nonrecursive
+  Tpat_var second_274 : 'a * 'b -> 'b
+    Texp_function parameter p_276 : 'a * 'b -> 'b
+      Tpat_var p_276 : 'a * 'b
+      Texp_apply : 'a
+        Texp_ident Stdlib.snd : 'a * 'b -> 'b
+        Texp_ident p : 'a * 'b
+Tstr_value Nonrecursive
+  Tpat_var sum_277 : int * int -> int
+    Texp_function parameter param_281 : int * int -> int
+      Tpat_tuple
+        Tpat_var x_279 : int
+        Tpat_var y_280 : int
+      Texp_apply : int
+        Texp_ident Stdlib.+ : int -> int -> int
+        Texp_ident x : int
+        Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var triple_282 : int -> int -> int * int * int
+    Texp_function parameter x_284 : int -> int -> int * int * int
+      Tpat_var x_284 : int
+      Texp_function parameter y_285 : int -> int * int * int
+        Tpat_var y_285 : int
+        Texp_tuple : int * int * int
+          Texp_ident x : int
+          Texp_ident y : int
+          Texp_apply : int
+            Texp_ident Stdlib.+ : int -> int -> int
+            Texp_ident x : int
+            Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var nested_286 : 'a -> 'b -> ('a * 'b) * ('b * 'a)
+    Texp_function parameter x_288 : 'a -> 'b -> ('a * 'b) * ('b * 'a)
+      Tpat_var x_288 : 'a
+      Texp_function parameter y_289 : 'a -> ('b * 'a) * ('a * 'b)
+        Tpat_var y_289 : 'a
+        Texp_tuple : ('a * 'b) * ('b * 'a)
+          Texp_tuple : 'a * 'b
+            Texp_ident x : 'a
+            Texp_ident y : 'a
+          Texp_tuple : 'a * 'b
+            Texp_ident y : 'a
+            Texp_ident x : 'a
+Tstr_value Nonrecursive
+  Tpat_var mixed_290 : int -> int -> int * bool
+    Texp_function parameter x_292 : int -> int -> int * bool
+      Tpat_alias x_292 : int
+        Tpat_any : int
+      Texp_function parameter y_293 : int -> int * bool
+        Tpat_alias y_293 : int
+          Tpat_any : int
+        Texp_tuple : int * bool
+          Texp_ident x : int
+          Texp_apply : bool
+            Texp_ident Stdlib.< : int -> int -> bool
+            Texp_ident x : int
+            Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var swap_294 : 'a * 'b -> 'b * 'a
+    Texp_function parameter param_298 : 'a * 'b -> 'b * 'a
+      Tpat_tuple
+        Tpat_var x_296 : 'a
+        Tpat_var y_297 : 'a
+      Texp_tuple : 'a * 'b
+        Texp_ident y : 'a
+        Texp_ident x : 'a
+Tstr_value Nonrecursive
+  Tpat_var bound_299 : int -> int -> int
+    Texp_function parameter x_301 : int -> int -> int
+      Tpat_var x_301 : int
+      Texp_function parameter y_302 : int -> int
+        Tpat_var y_302 : int
+        Texp_let Nonrecursive : int
+          Tpat_var p_303 : int * int
+            Texp_apply : int * int
+              Texp_ident pair : int -> int -> int * int
+              Texp_ident x : int
+              Texp_ident y : int
+          body:
+            Texp_apply : int
+              Texp_ident Stdlib.+ : int -> int -> int
+              Texp_apply : int
+                Texp_ident Stdlib.fst : int * int -> int
+                Texp_ident p : int * int
+              Texp_apply : int
+                Texp_ident Stdlib.snd : int * int -> int
+                Texp_ident p : int * int
+Tstr_value Nonrecursive
+  Tpat_var choose_304 : int -> int -> int * int
+    Texp_function parameter x_306 : int -> int -> int * int
+      Tpat_alias x_306 : int
+        Tpat_any : int
+      Texp_function parameter y_307 : int -> int * int
+        Tpat_alias y_307 : int
+          Tpat_any : int
+        Texp_ifthenelse : int * int
+          Texp_apply : bool
+            Texp_ident Stdlib.< : int -> int -> bool
+            Texp_ident x : int
+            Texp_ident y : int
+          Texp_tuple : int * int
+            Texp_ident x : int
+            Texp_ident y : int
+          Texp_tuple : int * int
+            Texp_ident y : int
+            Texp_ident x : int
+Tstr_value Nonrecursive
+  Tpat_var eliminated_308 : int -> int -> int
+    Texp_function parameter x_310 : int -> int -> int
+      Tpat_var x_310 : int
+      Texp_function parameter y_311 : int -> int
+        Tpat_var y_311 : int
+        Texp_let Nonrecursive : int
+          Tpat_tuple
+            Tpat_var a_312 : int
+            Tpat_var b_313 : int
+            Texp_tuple : int * int
+              Texp_ident x : int
+              Texp_ident y : int
+          body:
+            Texp_apply : int
+              Texp_ident Stdlib.+ : int -> int -> int
+              Texp_ident a : int
+              Texp_ident b : int

@@ -1,0 +1,20 @@
+Cop (Caddi,
+  [Cop (Cmuli,
+     [Cop (Caddi,
+        [Cop (Caddi,
+           [Cvar x/269; Cvar y/270],
+           dbg);
+         Cconst_int (-2, dbg)],
+        dbg);
+      Cop (Casr,
+        [Cop (Caddi,
+           [Cop (Caddi,
+              [Cvar y/270; Cvar z/271],
+              dbg);
+            Cconst_int (-1, dbg)],
+           dbg);
+         Cconst_int (1, dbg)],
+        dbg)],
+     dbg);
+   Cconst_int (1, dbg)],
+  dbg)

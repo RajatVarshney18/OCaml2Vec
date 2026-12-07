@@ -1,0 +1,6 @@
+define @camlExample__eliminated_308(%x_310 {mach_type: val}, %y_311 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Caddi %x_310, %y_311
+    %t1 {mach_type: int} = Caddi %t0, -1
+    ret %t1
+}

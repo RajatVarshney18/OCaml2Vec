@@ -1,0 +1,74 @@
+(seq
+  (let
+    (conjunction/267 =
+       (function a/269[int] b/270[int] : int (&& a/269 b/270)))
+    (setfield_ptr(root-init) 0 (global Example!) conjunction/267))
+  (let
+    (disjunction/271 =
+       (function a/273[int] b/274[int] : int (|| a/273 b/274)))
+    (setfield_ptr(root-init) 1 (global Example!) disjunction/271))
+  (let (negate/275 = (function a/277[int] : int (not a/277)))
+    (setfield_ptr(root-init) 2 (global Example!) negate/275))
+  (let
+    (choose/278 =
+       (function a/280[int] b/281[int] : int (if a/280 b/281 (not b/281))))
+    (setfield_ptr(root-init) 3 (global Example!) choose/278))
+  (let
+    (nested/282 =
+       (function a/284[int] b/285[int] c/286[int] : int
+         (|| (&& a/284 b/285) c/286)))
+    (setfield_ptr(root-init) 4 (global Example!) nested/282))
+  (let
+    (bound/287 =
+       (function a/289[int] b/290[int] : int
+         (let (both/291 =[int] (&& a/289 b/290)) (not both/291))))
+    (setfield_ptr(root-init) 5 (global Example!) bound/287))
+  (let (equal/292 = (function x/294[int] y/295[int] : int (== x/294 y/295)))
+    (setfield_ptr(root-init) 6 (global Example!) equal/292))
+  (let
+    (unequal/296 = (function x/298[int] y/299[int] : int (!= x/298 y/299)))
+    (setfield_ptr(root-init) 7 (global Example!) unequal/296))
+  (let (less/300 = (function x/302[int] y/303[int] : int (< x/302 y/303)))
+    (setfield_ptr(root-init) 8 (global Example!) less/300))
+  (let
+    (less_equal/304 = (function x/306[int] y/307[int] : int (<= x/306 y/307)))
+    (setfield_ptr(root-init) 9 (global Example!) less_equal/304))
+  (let (greater/308 = (function x/310[int] y/311[int] : int (> x/310 y/311)))
+    (setfield_ptr(root-init) 10 (global Example!) greater/308))
+  (let
+    (greater_equal/312 =
+       (function x/314[int] y/315[int] : int (>= x/314 y/315)))
+    (setfield_ptr(root-init) 11 (global Example!) greater_equal/312))
+  (let (positive/316 = (function x/318[int] never_inline : int (> x/318 0)))
+    (setfield_ptr(root-init) 12 (global Example!) positive/316))
+  (let
+    (and_call/319 =
+       (function a/321[int] x/322[int] : int
+         (&& a/321 (apply (field 12 (global Example!)) x/322))))
+    (setfield_ptr(root-init) 13 (global Example!) and_call/319))
+  (let
+    (or_call/323 =
+       (function a/325[int] x/326[int] : int
+         (|| a/325 (apply (field 12 (global Example!)) x/326))))
+    (setfield_ptr(root-init) 14 (global Example!) or_call/323))
+  (let
+    (compare_and/327 =
+       (function x/329[int] y/330[int] : int
+         (&& (< x/329 y/330) (> x/329 0))))
+    (setfield_ptr(root-init) 15 (global Example!) compare_and/327))
+  (let
+    (compare_or/331 =
+       (function x/333[int] y/334[int] : int
+         (|| (< x/333 y/334) (> y/334 0))))
+    (setfield_ptr(root-init) 16 (global Example!) compare_or/331))
+  (let (constant_false/335 = (function a/337[int] : int (&& 0 a/337)))
+    (setfield_ptr(root-init) 17 (global Example!) constant_false/335))
+  (let (constant_true/338 = (function a/340[int] : int (|| 1 a/340)))
+    (setfield_ptr(root-init) 18 (global Example!) constant_true/338))
+  (let
+    (boolean_condition/341 =
+       (function x/343[int] y/344[int] : int
+         (if (if (< x/343 y/344) (== x/343 0) (== y/344 0)) (+ x/343 y/344)
+           (* x/343 y/344))))
+    (setfield_ptr(root-init) 19 (global Example!) boolean_condition/341))
+  0)

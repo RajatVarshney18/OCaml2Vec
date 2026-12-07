@@ -1,0 +1,11 @@
+
+clambda:
+(seq
+  (let
+    (product_of_sums/267
+       (closure 
+         (fun camlExample__product_of_sums_267:int 3
+            x/269[int] y/270[int] z/271[int]
+           (* (+ x/269 y/270) (+ y/270 z/271))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) product_of_sums/267))
+  0)

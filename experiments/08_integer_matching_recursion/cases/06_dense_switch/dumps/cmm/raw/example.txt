@@ -1,0 +1,29 @@
+
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__1":
+ addr "camlExample__compute_267"
+ int 72057594037927941)
+(data int 1792 global "camlExample" "camlExample": int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,12-123} camlExample__compute_267 (n/269: val)
+ (if (<a 9 n/269) (+ (* (+ n/269 -1) (>>s n/269 1)) 1)
+   (switch (>>s n/269 1) 
+   case 0: (+ n/269 22)
+   case 1: (+ (* n/269 17) -16)
+   case 2: (+ n/269 46)
+   case 3: (+ (* n/269 29) -28)
+   case 4: (+ n/269 62))))
+
+(function camlExample__entry ()
+ (let compute/267 "camlExample__1"
+   (store val(root-init) "camlExample" compute/267))
+ 1)
+
+(data)

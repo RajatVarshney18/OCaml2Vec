@@ -1,0 +1,2 @@
+12_identical_branches: native result (2,3) = 5; tagged Cmm = SSA = 11
+PASS 12_identical_branches: 1 Cifthenelse, 4 blocks, 1 phi, 5 operations; stock Cmm equality, deterministic SSA, complete operation/predicate/debug trace, both edges of every branch; 1100 native/Cmm/SSA results and execution traces.

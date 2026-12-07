@@ -1,0 +1,3 @@
+(library
+ (name let_case_09_simultaneous_bindings)
+ (modules example))

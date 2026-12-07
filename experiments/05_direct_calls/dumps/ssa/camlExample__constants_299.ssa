@@ -1,0 +1,6 @@
+define @camlExample__constants_299(%x_301 {mach_type: val}, %y_302 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__add_267, %x_301, 15
+    %t1 {mach_type: val} = Capply @camlExample__add_267, %t0, %y_302
+    ret %t1
+}

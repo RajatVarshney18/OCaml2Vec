@@ -1,0 +1,9 @@
+Cifthenelse (
+  Cop (Ccmpi Ceq,
+    [Cvar x/269; Cvar y/270],
+    dbg),
+  dbg,
+  Cconst_int (15, dbg),
+  dbg,
+  Cconst_int (23, dbg),
+  dbg)

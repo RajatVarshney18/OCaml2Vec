@@ -1,0 +1,20 @@
+*** Linearized code
+camlExample__square_sum_267: {example.ml:1,15-53}
+  L100: {example.ml:2,12-17}
+  sum/31[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:2,12-17}
+  I/32[%rbx] := sum/31[%rax]
+  I/32[%rbx] := I/32[%rbx] >>s 1 {example.ml:3,2-11}
+  I/33[%rax] := I/33[%rax] + -1 {example.ml:3,2-11}
+  I/34[%rax] := I/34[%rax] * I/32[%rbx] {example.ml:3,2-11}
+  I/35[%rax] := I/35[%rax] + 1 {example.ml:3,2-11}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L101:
+  square_sum/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := square_sum/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

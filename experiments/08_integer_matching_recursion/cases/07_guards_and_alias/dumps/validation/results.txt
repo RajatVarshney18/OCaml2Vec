@@ -1,0 +1,1 @@
+PASS 07_guards_and_alias: 1020 native/Cmm/SSA comparisons; 1020 evaluated SSA frames; 0 Cswitch; stock Cmm, complete opcode/debug paths, switch table/sharing, recursive traces and closed-call validation.

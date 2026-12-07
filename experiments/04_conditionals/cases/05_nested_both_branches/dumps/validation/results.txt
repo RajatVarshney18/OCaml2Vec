@@ -1,0 +1,2 @@
+05_nested_both_branches: native result (2,3) = 6; tagged Cmm = SSA = 13
+PASS 05_nested_both_branches: 3 Cifthenelse, 10 blocks, 3 phi, 17 operations; stock Cmm equality, deterministic SSA, complete operation/predicate/debug trace, both edges of every branch; 1100 native/Cmm/SSA results and execution traces.

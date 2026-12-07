@@ -1,0 +1,279 @@
+
+cmm:
+(data)
+(data
+ int 4087
+ "camlExample__9":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__greater_equal_312")
+(data
+ int 3063
+ "camlExample__8":
+ addr "camlExample__positive_316"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__7":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__and_call_319")
+(data
+ int 4087
+ "camlExample__6":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__or_call_323")
+(data
+ int 4087
+ "camlExample__5":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compare_and_327")
+(data
+ int 4087
+ "camlExample__4":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compare_or_331")
+(data
+ int 3063
+ "camlExample__3":
+ addr "camlExample__constant_false_335"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__20":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__conjunction_267")
+(data
+ int 3063
+ "camlExample__2":
+ addr "camlExample__constant_true_338"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__19":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__disjunction_271")
+(data
+ int 3063
+ "camlExample__18":
+ addr "camlExample__negate_275"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__17":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__choose_278")
+(data
+ int 4087
+ "camlExample__16":
+ addr "caml_curry3"
+ int 216172782113783815
+ addr "camlExample__nested_282")
+(data
+ int 4087
+ "camlExample__15":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__bound_287")
+(data
+ int 4087
+ "camlExample__14":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__equal_292")
+(data
+ int 4087
+ "camlExample__13":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__unequal_296")
+(data
+ int 4087
+ "camlExample__12":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__less_300")
+(data
+ int 4087
+ "camlExample__11":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__less_equal_304")
+(data
+ int 4087
+ "camlExample__10":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__greater_308")
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__boolean_condition_341")
+(data
+ int 21248
+ global "camlExample"
+ "camlExample":
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,16-28} camlExample__conjunction_267
+     (a/269: val b/270: val)
+ (catch (if (!= a/269 1) b/270 (exit 13)) with(13) 1))
+
+(function{example.ml:2,16-28} camlExample__disjunction_271
+     (a/273: val b/274: val)
+ (catch (if (!= a/273 1) (exit 12) b/274) with(12) 3))
+
+(function{example.ml:3,11-20} camlExample__negate_275 (a/277: val)
+ (- 4 a/277))
+
+(function{example.ml:4,11-39} camlExample__choose_278 (a/280: val b/281: val)
+ (if (!= a/280 1) b/281 (- 4 b/281)))
+
+(function{example.ml:5,11-32} camlExample__nested_282
+     (a/284: val b/285: val c/286: val)
+ (catch
+   (catch (if (!= a/284 1) (if (!= b/285 1) (exit 10) (exit 11)) (exit 11))
+   with(11) c/286)
+ with(10) 3))
+
+(function{example.ml:6,10-45} camlExample__bound_287 (a/289: val b/290: val)
+ (let both/291 (catch (if (!= a/289 1) b/290 (exit 9)) with(9) 1)
+   (- 4 both/291)))
+
+(function{example.ml:7,10-37} camlExample__equal_292 (x/294: val y/295: val)
+ (+ (<< (== x/294 y/295) 1) 1))
+
+(function{example.ml:8,12-40} camlExample__unequal_296
+     (x/298: val y/299: val)
+ (+ (<< (!= x/298 y/299) 1) 1))
+
+(function{example.ml:9,9-36} camlExample__less_300 (x/302: val y/303: val)
+ (+ (<< (< x/302 y/303) 1) 1))
+
+(function{example.ml:10,15-43} camlExample__less_equal_304
+     (x/306: val y/307: val)
+ (+ (<< (<= x/306 y/307) 1) 1))
+
+(function{example.ml:11,12-39} camlExample__greater_308
+     (x/310: val y/311: val)
+ (+ (<< (> x/310 y/311) 1) 1))
+
+(function{example.ml:12,18-46} camlExample__greater_equal_312
+     (x/314: val y/315: val)
+ (+ (<< (>= x/314 y/315) 1) 1))
+
+(function{example.ml:13,28-37} camlExample__positive_316 (x/318: val)
+ (+ (<< (> x/318 1) 1) 1))
+
+(function{example.ml:14,13-34} camlExample__and_call_319
+     (a/321: val x/322: val)
+ (catch
+   (if (!= a/321 1)
+     (app{example.ml:14,24-34} "camlExample__positive_316" x/322 val)
+     (exit 8))
+ with(8) 1))
+
+(function{example.ml:15,12-33} camlExample__or_call_323
+     (a/325: val x/326: val)
+ (catch
+   (if (!= a/325 1) (exit 7)
+     (app{example.ml:15,23-33} "camlExample__positive_316" x/326 val))
+ with(7) 3))
+
+(function{example.ml:16,16-36} camlExample__compare_and_327
+     (x/329: val y/330: val)
+ (catch (if (< x/329 y/330) (+ (<< (> x/329 1) 1) 1) (exit 6)) with(6) 1))
+
+(function{example.ml:17,15-35} camlExample__compare_or_331
+     (x/333: val y/334: val)
+ (catch (if (< x/333 y/334) (exit 5) (+ (<< (> y/334 1) 1) 1)) with(5) 3))
+
+(function{example.ml:18,19-33} camlExample__constant_false_335 (a/337: val)
+ 1)
+
+(function{example.ml:19,18-31} camlExample__constant_true_338 (a/340: val) 3)
+
+(function{example.ml:20,22-87} camlExample__boolean_condition_341
+     (x/343: val y/344: val)
+ (catch
+   (catch
+     (if (< x/343 y/344) (if (== x/343 1) (exit 1) (exit 2))
+       (if (== y/344 1) (exit 1) (exit 2)))
+   with(2) (+ (* (+ x/343 -1) (>>s y/344 1)) 1))
+ with(1) (+ (+ x/343 y/344) -1)))
+
+(function camlExample__entry ()
+ (let conjunction/267 "camlExample__20"
+   (store val(root-init) "camlExample" conjunction/267))
+ (let disjunction/271 "camlExample__19"
+   (store val(root-init) (+a "camlExample" 8) disjunction/271))
+ (let negate/275 "camlExample__18"
+   (store val(root-init) (+a "camlExample" 16) negate/275))
+ (let choose/278 "camlExample__17"
+   (store val(root-init) (+a "camlExample" 24) choose/278))
+ (let nested/282 "camlExample__16"
+   (store val(root-init) (+a "camlExample" 32) nested/282))
+ (let bound/287 "camlExample__15"
+   (store val(root-init) (+a "camlExample" 40) bound/287))
+ (let equal/292 "camlExample__14"
+   (store val(root-init) (+a "camlExample" 48) equal/292))
+ (let unequal/296 "camlExample__13"
+   (store val(root-init) (+a "camlExample" 56) unequal/296))
+ (let less/300 "camlExample__12"
+   (store val(root-init) (+a "camlExample" 64) less/300))
+ (let less_equal/304 "camlExample__11"
+   (store val(root-init) (+a "camlExample" 72) less_equal/304))
+ (let greater/308 "camlExample__10"
+   (store val(root-init) (+a "camlExample" 80) greater/308))
+ (let greater_equal/312 "camlExample__9"
+   (store val(root-init) (+a "camlExample" 88) greater_equal/312))
+ (let positive/316 "camlExample__8"
+   (store val(root-init) (+a "camlExample" 96) positive/316))
+ (let and_call/319 "camlExample__7"
+   (store val(root-init) (+a "camlExample" 104) and_call/319))
+ (let or_call/323 "camlExample__6"
+   (store val(root-init) (+a "camlExample" 112) or_call/323))
+ (let compare_and/327 "camlExample__5"
+   (store val(root-init) (+a "camlExample" 120) compare_and/327))
+ (let compare_or/331 "camlExample__4"
+   (store val(root-init) (+a "camlExample" 128) compare_or/331))
+ (let constant_false/335 "camlExample__3"
+   (store val(root-init) (+a "camlExample" 136) constant_false/335))
+ (let constant_true/338 "camlExample__2"
+   (store val(root-init) (+a "camlExample" 144) constant_true/338))
+ (let boolean_condition/341 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 152) boolean_condition/341))
+ 1)
+
+(data)

@@ -1,0 +1,42 @@
+Cifthenelse (
+  Cop (Ccmpi Cgt,
+    [Cvar x/269; Cvar y/270],
+    dbg),
+  dbg,
+  Cop (Caddi,
+    [Cop (Cmuli,
+       [Cop (Caddi,
+          [Cvar x/269; Cconst_int (-1, dbg)],
+          dbg);
+        Cop (Casr,
+          [Cvar x/269; Cconst_int (1, dbg)],
+          dbg)],
+       dbg);
+     Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cifthenelse (
+    Cop (Ccmpi Ceq,
+      [Cvar x/269; Cvar y/270],
+      dbg),
+    dbg,
+    Cop (Caddi,
+      [Cop (Caddi,
+         [Cvar x/269; Cvar y/270],
+         dbg);
+       Cconst_int (-1, dbg)],
+      dbg),
+    dbg,
+    Cop (Caddi,
+      [Cop (Cmuli,
+         [Cop (Caddi,
+            [Cvar y/270; Cconst_int (-1, dbg)],
+            dbg);
+          Cop (Casr,
+            [Cvar y/270; Cconst_int (1, dbg)],
+            dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg),
+    dbg),
+  dbg)

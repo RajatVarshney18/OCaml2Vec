@@ -1,0 +1,6 @@
+Cop (Caddi,
+  [Cop (Caddi,
+     [Cvar x/310; Cvar y/311],
+     dbg);
+   Cconst_int (-1, dbg)],
+  dbg)

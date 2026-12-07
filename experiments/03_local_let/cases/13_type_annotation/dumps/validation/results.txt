@@ -1,0 +1,2 @@
+13_type_annotation: native compute 2 3 = 25; tagged Cmm = SSA = 51
+PASS 13_type_annotation: 1 Clet, 0 Csequence, 0 discarded void, 6 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

@@ -1,0 +1,56 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+47])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..[1,0+11])
+          Ppat_var "compute" (example.ml[1,0+4]..[1,0+11])
+        expression (example.ml[1,0+12]..[1,0+47]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+12]..[1,0+13])
+            Ppat_var "x" (example.ml[1,0+12]..[1,0+13])
+          expression (example.ml[1,0+14]..[1,0+47]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[1,0+14]..[1,0+15])
+              Ppat_var "y" (example.ml[1,0+14]..[1,0+15])
+            expression (example.ml[1,0+18]..[1,0+47])
+              Pexp_ifthenelse
+              expression (example.ml[1,0+21]..[1,0+25])
+                Pexp_construct "true" (example.ml[1,0+21]..[1,0+25])
+                None
+              expression (example.ml[1,0+31]..[1,0+36])
+                Pexp_apply
+                expression (example.ml[1,0+33]..[1,0+34])
+                  Pexp_ident "+" (example.ml[1,0+33]..[1,0+34])
+                [
+                  <arg>
+                  Nolabel
+                    expression (example.ml[1,0+31]..[1,0+32])
+                      Pexp_ident "x" (example.ml[1,0+31]..[1,0+32])
+                  <arg>
+                  Nolabel
+                    expression (example.ml[1,0+35]..[1,0+36])
+                      Pexp_ident "y" (example.ml[1,0+35]..[1,0+36])
+                ]
+              Some
+                expression (example.ml[1,0+42]..[1,0+47])
+                  Pexp_apply
+                  expression (example.ml[1,0+44]..[1,0+45])
+                    Pexp_ident "*" (example.ml[1,0+44]..[1,0+45])
+                  [
+                    <arg>
+                    Nolabel
+                      expression (example.ml[1,0+42]..[1,0+43])
+                        Pexp_ident "x" (example.ml[1,0+42]..[1,0+43])
+                    <arg>
+                    Nolabel
+                      expression (example.ml[1,0+46]..[1,0+47])
+                        Pexp_ident "y" (example.ml[1,0+46]..[1,0+47])
+                  ]
+    ]
+]
+

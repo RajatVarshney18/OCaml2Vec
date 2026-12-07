@@ -1,0 +1,230 @@
+*** Linearized code
+camlExample__conjunction_267: {example.ml:1,16-28}
+  L101:
+  if a/29[%rax] ==s 1 goto L100
+  R/0[%rax] := b/30[%rbx]
+  return R/0[%rax]
+  L100:
+  I/31[%rax] := 1
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__disjunction_271: {example.ml:2,16-28}
+  L103:
+  if a/29[%rax] !=s 1 goto L102
+  R/0[%rax] := b/30[%rbx]
+  return R/0[%rax]
+  L102:
+  I/31[%rax] := 3
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__negate_275: {example.ml:3,11-20}
+  L104:
+  a/29[%rbx] := R/0[%rax]
+  I/30[%rax] := 4
+  I/31[%rax] := I/31[%rax] - a/29[%rbx] {example.ml:3,15-20}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__choose_278: {example.ml:4,11-39}
+  L106:
+  if a/29[%rax] ==s 1 goto L105
+  R/0[%rax] := b/30[%rbx]
+  return R/0[%rax]
+  L105:
+  I/31[%rax] := 4
+  I/32[%rax] := I/32[%rax] - b/30[%rbx] {example.ml:4,34-39}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__nested_282: {example.ml:5,11-32}
+  L109:
+  if a/29[%rax] ==s 1 goto L108
+  if b/30[%rbx] !=s 1 goto L107
+  L108:
+  R/0[%rax] := c/31[%rdi]
+  return R/0[%rax]
+  L107:
+  I/32[%rax] := 3
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__bound_287: {example.ml:6,10-45}
+  L112:
+  if a/29[%rax] !=s 1 goto L110
+  L111:
+  I/31[%rbx] := 1
+  L110:
+  I/33[%rax] := 4
+  I/34[%rax] := I/34[%rax] - both/32[%rbx] {example.ml:6,37-45}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__equal_292: {example.ml:7,10-37}
+  L113: {example.ml:7,32-37}
+  I/31[%rax] := x/29[%rax] ==s y/30[%rbx] {example.ml:7,32-37}
+  I/32[%rax] := I/31[%rax]  * 2 + 1 {example.ml:7,32-37}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__unequal_296: {example.ml:8,12-40}
+  L114: {example.ml:8,34-40}
+  I/31[%rax] := x/29[%rax] !=s y/30[%rbx] {example.ml:8,34-40}
+  I/32[%rax] := I/31[%rax]  * 2 + 1 {example.ml:8,34-40}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__less_300: {example.ml:9,9-36}
+  L115: {example.ml:9,31-36}
+  I/31[%rax] := x/29[%rax] <s y/30[%rbx] {example.ml:9,31-36}
+  I/32[%rax] := I/31[%rax]  * 2 + 1 {example.ml:9,31-36}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__less_equal_304: {example.ml:10,15-43}
+  L116: {example.ml:10,37-43}
+  I/31[%rax] := x/29[%rax] <=s y/30[%rbx] {example.ml:10,37-43}
+  I/32[%rax] := I/31[%rax]  * 2 + 1 {example.ml:10,37-43}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__greater_308: {example.ml:11,12-39}
+  L117: {example.ml:11,34-39}
+  I/31[%rax] := x/29[%rax] >s y/30[%rbx] {example.ml:11,34-39}
+  I/32[%rax] := I/31[%rax]  * 2 + 1 {example.ml:11,34-39}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__greater_equal_312: {example.ml:12,18-46}
+  L118: {example.ml:12,40-46}
+  I/31[%rax] := x/29[%rax] >=s y/30[%rbx] {example.ml:12,40-46}
+  I/32[%rax] := I/31[%rax]  * 2 + 1 {example.ml:12,40-46}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__positive_316: {example.ml:13,28-37}
+  L119: {example.ml:13,32-37}
+  I/30[%rax] := x/29[%rax] >s 1 {example.ml:13,32-37}
+  I/31[%rax] := I/30[%rax]  * 2 + 1 {example.ml:13,32-37}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__and_call_319: {example.ml:14,13-34}
+  L121:
+  if a/29[%rax] ==s 1 goto L120
+  R/0[%rax] := x/30[%rbx]
+  tailcall "camlExample__positive_316" R/0[%rax] {example.ml:14,24-34}
+  L120:
+  I/31[%rax] := 1
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__or_call_323: {example.ml:15,12-33}
+  L123:
+  if a/29[%rax] !=s 1 goto L122
+  R/0[%rax] := x/30[%rbx]
+  tailcall "camlExample__positive_316" R/0[%rax] {example.ml:15,23-33}
+  L122:
+  I/31[%rax] := 3
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compare_and_327: {example.ml:16,16-36}
+  L125:
+  if x/29[%rax] >=s y/30[%rbx] goto L124
+  I/31[%rax] := x/29[%rax] >s 1 {example.ml:16,31-36}
+  I/32[%rax] := I/31[%rax]  * 2 + 1 {example.ml:16,31-36}
+  return R/0[%rax]
+  L124:
+  I/33[%rax] := 1
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compare_or_331: {example.ml:17,15-35}
+  L127:
+  if x/29[%rax] <s y/30[%rbx] goto L126
+  I/31[%rax] := y/30[%rbx] >s 1 {example.ml:17,30-35}
+  I/32[%rax] := I/31[%rax]  * 2 + 1 {example.ml:17,30-35}
+  return R/0[%rax]
+  L126:
+  I/33[%rax] := 3
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__constant_false_335: {example.ml:18,19-33}
+  L128:
+  I/30[%rax] := 1
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__constant_true_338: {example.ml:19,18-31}
+  L129:
+  I/30[%rax] := 3
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__boolean_condition_341: {example.ml:20,22-87}
+  L133:
+  if x/29[%rax] >=s y/30[%rbx] goto L132
+  if x/29[%rax] ==s 1 goto L130
+  goto L131
+  L132:
+  if y/30[%rbx] ==s 1 goto L130
+  L131:
+  I/31[%rbx] := I/31[%rbx] >>s 1 {example.ml:21,54-59}
+  I/32[%rax] := I/32[%rax] + -1 {example.ml:21,54-59}
+  I/33[%rax] := I/33[%rax] * I/31[%rbx] {example.ml:21,54-59}
+  I/34[%rax] := I/34[%rax] + 1 {example.ml:21,54-59}
+  return R/0[%rax]
+  L130:
+  I/35[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:21,43-48}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L134:
+  conjunction/29[%rax] := "camlExample__20"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := conjunction/29[%rax] (init)
+  disjunction/31[%rax] := "camlExample__19"
+  val[I/32[%rbx] + 8] := disjunction/31[%rax] (init)
+  negate/33[%rax] := "camlExample__18"
+  val[I/34[%rbx] + 16] := negate/33[%rax] (init)
+  choose/35[%rax] := "camlExample__17"
+  val[I/36[%rbx] + 24] := choose/35[%rax] (init)
+  nested/37[%rax] := "camlExample__16"
+  val[I/38[%rbx] + 32] := nested/37[%rax] (init)
+  bound/39[%rax] := "camlExample__15"
+  val[I/40[%rbx] + 40] := bound/39[%rax] (init)
+  equal/41[%rax] := "camlExample__14"
+  val[I/42[%rbx] + 48] := equal/41[%rax] (init)
+  unequal/43[%rax] := "camlExample__13"
+  val[I/44[%rbx] + 56] := unequal/43[%rax] (init)
+  less/45[%rax] := "camlExample__12"
+  val[I/46[%rbx] + 64] := less/45[%rax] (init)
+  less_equal/47[%rax] := "camlExample__11"
+  val[I/48[%rbx] + 72] := less_equal/47[%rax] (init)
+  greater/49[%rax] := "camlExample__10"
+  val[I/50[%rbx] + 80] := greater/49[%rax] (init)
+  greater_equal/51[%rax] := "camlExample__9"
+  val[I/52[%rbx] + 88] := greater_equal/51[%rax] (init)
+  positive/53[%rax] := "camlExample__8"
+  val[I/54[%rbx] + 96] := positive/53[%rax] (init)
+  and_call/55[%rax] := "camlExample__7"
+  val[I/56[%rbx] + 104] := and_call/55[%rax] (init)
+  or_call/57[%rax] := "camlExample__6"
+  val[I/58[%rbx] + 112] := or_call/57[%rax] (init)
+  compare_and/59[%rax] := "camlExample__5"
+  val[I/60[%rbx] + 120] := compare_and/59[%rax] (init)
+  compare_or/61[%rax] := "camlExample__4"
+  val[I/62[%rbx] + 128] := compare_or/61[%rax] (init)
+  constant_false/63[%rax] := "camlExample__3"
+  val[I/64[%rbx] + 136] := constant_false/63[%rax] (init)
+  constant_true/65[%rax] := "camlExample__2"
+  val[I/66[%rbx] + 144] := constant_true/65[%rax] (init)
+  boolean_condition/67[%rax] := "camlExample__1"
+  val[I/68[%rbx] + 152] := boolean_condition/67[%rax] (init)
+  I/69[%rax] := 1
+  return R/0[%rax]
+  

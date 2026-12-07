@@ -1,0 +1,17 @@
+define @camlExample__or_call_323(%a_325 {mach_type: val}, %x_326 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cne] %a_325, 1
+    condbr %t0, b2, b3
+b1:
+    br b5
+b2:
+    br b1
+b3:
+    %t1 {mach_type: val} = Capply @camlExample__positive_316, %x_326
+    br b4
+b4:
+    br b5
+b5:
+    %t2 {mach_type: val} = phi [b4: %t1], [b1: 3]
+    ret %t2
+}

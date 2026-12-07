@@ -1,0 +1,1 @@
+val product_of_sums : int -> int -> int -> int

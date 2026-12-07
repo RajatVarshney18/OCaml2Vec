@@ -1,0 +1,13 @@
+(seq
+  (letrec
+    (loop/267
+       (function n/268[int] acc/269[int] : int
+         (if (!= n/268 0) (apply loop/267 (- n/268 1) (+ acc/269 n/268))
+           acc/269)))
+    (setfield_ptr(root-init) 0 (global Example!) loop/267))
+  (let
+    (compute/271 =
+       (function n/273[int] : int
+         (apply (field 0 (global Example!)) n/273 0)))
+    (setfield_ptr(root-init) 1 (global Example!) compute/271))
+  0)

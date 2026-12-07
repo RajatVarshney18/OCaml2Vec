@@ -1,0 +1,7 @@
+define @camlExample__positive_316(%x_318 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cgt] %x_318, 1
+    %t1 {mach_type: int} = Clsl %t0, 1
+    %t2 {mach_type: int} = Caddi %t1, 1
+    ret %t2
+}

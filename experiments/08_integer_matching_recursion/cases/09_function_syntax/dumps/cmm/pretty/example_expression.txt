@@ -1,0 +1,19 @@
+Cifthenelse (
+  Cop (Ccmpi Cne,
+    [Cvar n/269; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cifthenelse (
+    Cop (Ccmpi Cne,
+      [Cvar n/269; Cconst_int (3, dbg)],
+      dbg),
+    dbg,
+    Cop (Caddi,
+      [Cvar n/269; Cconst_int (26, dbg)],
+      dbg),
+    dbg,
+    Cconst_int (23, dbg),
+    dbg),
+  dbg,
+  Cconst_int (15, dbg),
+  dbg)

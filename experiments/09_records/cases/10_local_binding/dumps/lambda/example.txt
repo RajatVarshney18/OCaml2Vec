@@ -1,0 +1,8 @@
+(seq
+  (let
+    (compute/270 =
+       (function x/272[int] y/273[int] : int
+         (let (p/274 = (makeblock 0 (int,int) x/272 y/273))
+           (+ (field 0 p/274) (field 1 p/274)))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/270))
+  0)

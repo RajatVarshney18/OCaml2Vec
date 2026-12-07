@@ -1,0 +1,23 @@
+define @camlExample__nested_282(%a_284 {mach_type: val}, %b_285 {mach_type: val}, %c_286 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cne] %a_284, 1
+    condbr %t0, b3, b4
+b1:
+    br b10
+b2:
+    br b9
+b3:
+    %t1 {mach_type: int} = Ccmpi [predicate=Cne] %b_285, 1
+    condbr %t1, b6, b7
+b4:
+    br b2
+b6:
+    br b1
+b7:
+    br b2
+b9:
+    br b10
+b10:
+    %t2 {mach_type: val} = phi [b9: %c_286], [b1: 3]
+    ret %t2
+}

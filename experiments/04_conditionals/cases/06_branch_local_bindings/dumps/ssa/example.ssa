@@ -1,0 +1,30 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Caddi %x_269, %y_270
+    %t1 {mach_type: int} = Caddi %t0, -1
+    %t2 {mach_type: int} = Ccmpi [predicate=Cge] %x_269, %y_270
+    condbr %t2, b1, b2
+b1:
+    %t3 {mach_type: int} = Casr %x_269, 1
+    %t4 {mach_type: int} = Caddi %t1, -1
+    %t5 {mach_type: int} = Cmuli %t4, %t3
+    %t6 {mach_type: int} = Caddi %t5, 1
+    %t7 {mach_type: int} = Casr %t6, 1
+    %t8 {mach_type: int} = Caddi %t6, -1
+    %t9 {mach_type: int} = Cmuli %t8, %t7
+    %t10 {mach_type: int} = Caddi %t9, 1
+    br b3
+b2:
+    %t11 {mach_type: int} = Casr %y_270, 1
+    %t12 {mach_type: int} = Caddi %t1, -1
+    %t13 {mach_type: int} = Cmuli %t12, %t11
+    %t14 {mach_type: int} = Caddi %t13, 1
+    %t15 {mach_type: int} = Casr %t14, 1
+    %t16 {mach_type: int} = Caddi %t14, -1
+    %t17 {mach_type: int} = Cmuli %t16, %t15
+    %t18 {mach_type: int} = Caddi %t17, 1
+    br b3
+b3:
+    %t19 {mach_type: int} = phi [b1: %t10], [b2: %t18]
+    ret %t19
+}

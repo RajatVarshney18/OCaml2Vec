@@ -1,0 +1,19 @@
+define @camlExample__compare_or_331(%x_333 {mach_type: val}, %y_334 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_333, %y_334
+    condbr %t0, b2, b3
+b1:
+    br b5
+b2:
+    br b1
+b3:
+    %t1 {mach_type: int} = Ccmpi [predicate=Cgt] %y_334, 1
+    %t2 {mach_type: int} = Clsl %t1, 1
+    %t3 {mach_type: int} = Caddi %t2, 1
+    br b4
+b4:
+    br b5
+b5:
+    %t4 {mach_type: int} = phi [b4: %t3], [b1: 3]
+    ret %t4
+}

@@ -1,0 +1,17 @@
+define @camlExample__bound_287(%a_289 {mach_type: val}, %b_290 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cne] %a_289, 1
+    condbr %t0, b2, b3
+b1:
+    br b5
+b2:
+    br b4
+b3:
+    br b1
+b4:
+    br b5
+b5:
+    %t1 {mach_type: val} = phi [b4: %b_290], [b1: 1]
+    %t2 {mach_type: int} = Csubi 4, %t1
+    ret %t2
+}

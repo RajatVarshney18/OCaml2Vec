@@ -1,0 +1,7 @@
+define @camlExample__nested_286(%x_288 {mach_type: val}, %y_289 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 2048, %y_289, %x_288
+    %t1 {mach_type: val} = Calloc 2048, %x_288, %y_289
+    %t2 {mach_type: val} = Calloc 2048, %t1, %t0
+    ret %t2
+}

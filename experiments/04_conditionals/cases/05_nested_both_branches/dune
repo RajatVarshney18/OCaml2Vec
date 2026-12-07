@@ -1,0 +1,3 @@
+(library
+ (name conditional_05_nested_both_branches)
+ (modules example))

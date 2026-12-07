@@ -1,0 +1,1 @@
+PASS 05_single_field: 1100 native/Cmm/SSA structural results and execution traces; complete opcode/attribute/literal/debug paths; 1 total allocations per run including input; immutable input/fresh update checks; 4 malformed-header rejections.

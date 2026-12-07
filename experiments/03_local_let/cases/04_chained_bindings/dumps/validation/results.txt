@@ -1,0 +1,2 @@
+04_chained_bindings: native compute 2 3 = 30; tagged Cmm = SSA = 61
+PASS 04_chained_bindings: 2 Clet, 0 Csequence, 0 discarded void, 8 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

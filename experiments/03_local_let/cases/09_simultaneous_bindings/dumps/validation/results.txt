@@ -1,0 +1,2 @@
+09_simultaneous_bindings: native compute 2 3 = 61; tagged Cmm = SSA = 123
+PASS 09_simultaneous_bindings: 2 Clet, 0 Csequence, 0 discarded void, 14 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

@@ -1,0 +1,11 @@
+val pair : 'a -> 'b -> 'a * 'b
+val first : 'a * 'b -> 'a
+val second : 'a * 'b -> 'b
+val sum : int * int -> int
+val triple : int -> int -> int * int * int
+val nested : 'a -> 'b -> ('a * 'b) * ('b * 'a)
+val mixed : int -> int -> int * bool
+val swap : 'a * 'b -> 'b * 'a
+val bound : int -> int -> int
+val choose : int -> int -> int * int
+val eliminated : int -> int -> int

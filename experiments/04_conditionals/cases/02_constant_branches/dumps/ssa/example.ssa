@@ -1,0 +1,12 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Ceq] %x_269, %y_270
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    br b3
+b3:
+    %t1 {mach_type: int} = phi [b1: 15], [b2: 23]
+    ret %t1
+}

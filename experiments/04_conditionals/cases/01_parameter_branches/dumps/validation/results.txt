@@ -1,0 +1,2 @@
+01_parameter_branches: native result (2,3) = 2; tagged Cmm = SSA = 5
+PASS 01_parameter_branches: 1 Cifthenelse, 4 blocks, 1 phi, 1 operations; stock Cmm equality, deterministic SSA, complete operation/predicate/debug trace, both edges of every branch; 1100 native/Cmm/SSA results and execution traces.

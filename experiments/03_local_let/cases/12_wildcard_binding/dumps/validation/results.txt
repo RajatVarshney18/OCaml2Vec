@@ -1,0 +1,2 @@
+12_wildcard_binding: native compute 2 3 = 5; tagged Cmm = SSA = 11
+PASS 12_wildcard_binding: 0 Clet, 2 Csequence, 1 discarded void, 6 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

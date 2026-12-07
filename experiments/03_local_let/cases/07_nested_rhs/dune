@@ -1,0 +1,3 @@
+(library
+ (name let_case_07_nested_rhs)
+ (modules example))

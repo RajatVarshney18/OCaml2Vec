@@ -1,0 +1,11 @@
+define @camlExample__product_of_sums_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}, %z_271 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Caddi %y_270, %z_271
+    %t1 {mach_type: int} = Caddi %t0, -1
+    %t2 {mach_type: int} = Casr %t1, 1
+    %t3 {mach_type: int} = Caddi %x_269, %y_270
+    %t4 {mach_type: int} = Caddi %t3, -2
+    %t5 {mach_type: int} = Cmuli %t4, %t2
+    %t6 {mach_type: int} = Caddi %t5, 1
+    ret %t6
+}

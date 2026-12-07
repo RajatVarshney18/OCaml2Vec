@@ -1,0 +1,25 @@
+Cifthenelse (
+  Cop (Ccmpi Cne,
+    [Cvar n/268; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cop (Caddi,
+    [Cop (Cmuli,
+       [Cop (Caddi,
+          [Cvar n/268; Cconst_int (-1, dbg)],
+          dbg);
+        Cop (Casr,
+          [Cop (Capply val,
+             [Cconst_symbol ("camlExample__factorial_267", dbg);
+              Cop (Caddi,
+                [Cvar n/268; Cconst_int (-2, dbg)],
+                dbg)],
+             dbg);
+           Cconst_int (1, dbg)],
+          dbg)],
+       dbg);
+     Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cconst_int (3, dbg),
+  dbg)

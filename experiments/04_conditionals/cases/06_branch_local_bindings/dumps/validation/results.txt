@@ -1,0 +1,2 @@
+06_branch_local_bindings: native result (2,3) = 225; tagged Cmm = SSA = 451
+PASS 06_branch_local_bindings: 1 Cifthenelse, 4 blocks, 1 phi, 19 operations; stock Cmm equality, deterministic SSA, complete operation/predicate/debug trace, both edges of every branch; 1100 native/Cmm/SSA results and execution traces.

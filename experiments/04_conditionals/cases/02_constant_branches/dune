@@ -1,0 +1,3 @@
+(library
+ (name conditional_02_constant_branches)
+ (modules example))

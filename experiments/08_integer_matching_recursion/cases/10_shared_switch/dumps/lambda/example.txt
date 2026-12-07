@@ -1,0 +1,18 @@
+(seq
+  (let
+    (compute/267 =
+       (function n/269[int] : int
+         (catch
+           (catch
+             (if (isout 5 n/269) (+ n/269 9)
+               (switch* n/269
+                case int 0: (exit 1)
+                case int 1: (exit 2)
+                case int 2: (exit 1)
+                case int 3: (exit 2)
+                case int 4: (+ n/269 7)
+                case int 5: (* n/269 11)))
+            with (1) (+ n/269 1))
+          with (2) (* n/269 n/269))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

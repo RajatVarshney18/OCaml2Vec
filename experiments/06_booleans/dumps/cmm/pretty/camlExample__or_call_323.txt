@@ -1,0 +1,16 @@
+Ccatch (Nonrecursive,
+  [(7, [],
+    Cconst_int (3, dbg),
+    dbg)],
+  Cifthenelse (
+    Cop (Ccmpi Cne,
+      [Cvar a/325; Cconst_int (1, dbg)],
+      dbg),
+    dbg,
+    Cexit (7, []),
+    dbg,
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__positive_316", dbg);
+       Cvar x/326],
+      dbg),
+    dbg))

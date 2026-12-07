@@ -1,0 +1,16 @@
+(seq
+  (letrec
+    (even/267
+       (function n/269[int] : int
+         (if (!= n/269 0) (apply odd/268 (- n/269 1)) 1))
+      odd/268
+        (function n/271[int] : int
+          (if (!= n/271 0) (apply even/267 (- n/271 1)) 0)))
+    (seq (setfield_ptr(root-init) 0 (global Example!) even/267)
+      (setfield_ptr(root-init) 1 (global Example!) odd/268)))
+  (let
+    (compute/273 =
+       (function n/275[int] : int
+         (if (apply (field 0 (global Example!)) n/275) 1 0)))
+    (setfield_ptr(root-init) 2 (global Example!) compute/273))
+  0)

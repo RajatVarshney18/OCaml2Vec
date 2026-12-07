@@ -1,0 +1,2 @@
+08_conditional_operands: native result (2,3) = 8; tagged Cmm = SSA = 17
+PASS 08_conditional_operands: 2 Cifthenelse, 7 blocks, 2 phi, 10 operations; stock Cmm equality, deterministic SSA, complete operation/predicate/debug trace, both edges of every branch; 1100 native/Cmm/SSA results and execution traces.

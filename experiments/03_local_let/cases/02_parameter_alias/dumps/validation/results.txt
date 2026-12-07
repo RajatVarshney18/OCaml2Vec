@@ -1,0 +1,2 @@
+02_parameter_alias: native compute 2 3 = 2; tagged Cmm = SSA = 5
+PASS 02_parameter_alias: 0 Clet, 0 Csequence, 0 discarded void, 0 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

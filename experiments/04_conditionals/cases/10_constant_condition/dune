@@ -1,0 +1,3 @@
+(library
+ (name conditional_10_constant_condition)
+ (modules example))

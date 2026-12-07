@@ -1,0 +1,5 @@
+define @camlExample__compute_271(%n_273 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__loop_267, %n_273, 1
+    ret %t0
+}

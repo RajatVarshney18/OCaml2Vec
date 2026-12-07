@@ -1,0 +1,40 @@
+Typedtree module Example (inspection only)
+Tstr_value Recursive
+  Tpat_var even_267 : int -> bool
+    Texp_function parameter n_269 : int -> bool
+      Tpat_var n_269 : int
+      Texp_match : bool
+        Texp_ident n : int
+        Tpat_constant 0
+        Texp_construct true : bool
+        Tpat_var n_270 : int
+        Texp_apply : bool
+          Texp_ident odd : int -> bool
+          Texp_apply : int
+            Texp_ident Stdlib.- : int -> int -> int
+            Texp_ident n : int
+            Texp_constant 1 : int
+  Tpat_var odd_268 : int -> bool
+    Texp_function parameter n_271 : int -> bool
+      Tpat_var n_271 : int
+      Texp_match : bool
+        Texp_ident n : int
+        Tpat_constant 0
+        Texp_construct false : bool
+        Tpat_var n_272 : int
+        Texp_apply : bool
+          Texp_ident even : int -> bool
+          Texp_apply : int
+            Texp_ident Stdlib.- : int -> int -> int
+            Texp_ident n : int
+            Texp_constant 1 : int
+Tstr_value Nonrecursive
+  Tpat_var compute_273 : int -> int
+    Texp_function parameter n_275 : int -> int
+      Tpat_var n_275 : int
+      Texp_ifthenelse : int
+        Texp_apply : bool
+          Texp_ident even : int -> bool
+          Texp_ident n : int
+        Texp_constant 1 : int
+        Texp_constant 0 : int

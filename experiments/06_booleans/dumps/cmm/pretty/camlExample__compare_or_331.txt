@@ -1,0 +1,21 @@
+Ccatch (Nonrecursive,
+  [(5, [],
+    Cconst_int (3, dbg),
+    dbg)],
+  Cifthenelse (
+    Cop (Ccmpi Clt,
+      [Cvar x/333; Cvar y/334],
+      dbg),
+    dbg,
+    Cexit (5, []),
+    dbg,
+    Cop (Caddi,
+      [Cop (Clsl,
+         [Cop (Ccmpi Cgt,
+            [Cvar y/334; Cconst_int (1, dbg)],
+            dbg);
+          Cconst_int (1, dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg),
+    dbg))

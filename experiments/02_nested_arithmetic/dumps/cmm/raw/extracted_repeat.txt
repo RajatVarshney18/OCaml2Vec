@@ -1,0 +1,25 @@
+
+cmm:
+(data)
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry3"
+ int 216172782113783815
+ addr "camlExample__product_of_sums_267")
+(data int 1792 global "camlExample" "camlExample": int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,20-45} camlExample__product_of_sums_267
+     (x/269: val y/270: val z/271: val)
+ (+ (* (+ (+ x/269 y/270) -2) (>>s (+ (+ y/270 z/271) -1) 1)) 1))
+
+(function camlExample__entry ()
+ (let product_of_sums/267 "camlExample__1"
+   (store val(root-init) "camlExample" product_of_sums/267))
+ 1)
+
+(data)

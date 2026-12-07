@@ -1,0 +1,176 @@
+exception Error of string
+
+let lower (f : Cmm.fundecl) =
+  let fail path message =
+    raise (Error (Printf.sprintf "%s: %s: %s"
+                    f.fun_name (Cmm_names.path path) message)) in
+  let parameters = List.map (fun (binding, machine_type) ->
+    if machine_type <> Cmm.typ_val && machine_type <> Cmm.typ_int then
+      fail [] "unsupported parameter machine type (expected scalar val or int)";
+    Ssa.{ binding; machine_type }) f.fun_args in
+  let env = List.fold_left (fun env (p : Ssa.parameter) ->
+    let v = Backend_var.With_provenance.var p.binding in
+    if Backend_var.Map.mem v env then fail [] "duplicate parameter identity";
+    Backend_var.Map.add v (Ssa.Value (Ssa.Parameter v), p.machine_type) env)
+      Backend_var.Map.empty parameters in
+  let builder = Ssa_builder.create f.fun_dbg in
+  (* An exit terminates the current path and supplies no value. This local
+     control signal propagates through operands/bindings until a CFG join. *)
+  let exception No_fallthrough in
+  let handlers = ref [] in
+  let arm merge lower =
+    try
+      let value = lower () in
+      let predecessor = Ssa_builder.label builder in
+      Ssa_builder.terminate builder (Ssa.Br merge);
+      Some (predecessor, value)
+    with No_fallthrough -> None in
+  let join path debug merge results =
+    match List.filter_map Fun.id results with
+    | [] -> Ssa_builder.remove_empty builder merge; raise No_fallthrough
+    | incoming ->
+        Ssa_builder.switch builder merge;
+        let machine_type = List.fold_left (fun ty (_, (_, other)) ->
+          match Cmm_subset.join ty other with
+          | Ok ty -> ty | Error message -> fail path message)
+          (snd (snd (List.hd incoming))) (List.tl incoming) in
+        (match incoming with
+         | [_, (value, _)] -> value, machine_type
+         | _ -> Ssa_builder.phi builder
+             ~incoming:(List.map (fun (label,(value,_)) -> label,value) incoming)
+             ~machine_type ~debug ~cmm_path:path, machine_type) in
+  let rec expression env path = function
+    | Cmm.Cconst_natint (n,dbg) -> Ssa.Native_constant(n,dbg), Cmm.typ_int
+    | Cmm.Cconst_int (n, dbg) -> Ssa.Constant (n, dbg), Cmm.typ_int
+    | Cvar v -> (match Backend_var.Map.find_opt v env with
+        | Some operand -> operand
+        | None -> fail path ("unbound Cvar " ^ Backend_var.unique_name v))
+    | Clet (binding, definition, body) ->
+        let body_env = bind env path binding definition in
+        expression body_env (path @ [1]) body
+    | Csequence (first, second) ->
+        discard env (path @ [0]) first;
+        expression env (path @ [1]) second
+    | Cifthenelse (condition, then_dbg, ifso, else_dbg, ifnot, dbg) ->
+        let merge, else_block = branch env path condition then_dbg else_dbg dbg in
+        let then_result = arm merge (fun () -> expression env (path @ [1]) ifso) in
+        Ssa_builder.switch builder else_block;
+        let else_result = arm merge (fun () -> expression env (path @ [2]) ifnot) in
+        join path dbg merge [then_result; else_result]
+    | Cswitch (selector, index, cases, dbg) ->
+        if Array.length index = 0 || Array.length cases = 0 then fail path "empty Cswitch";
+        Array.iter (fun n -> if n < 0 || n >= Array.length cases then
+          fail path "invalid Cswitch case index") index;
+        Array.iteri (fun n _ -> if not (Array.mem n index) then
+          fail path "unreferenced Cswitch case is unsupported") cases;
+        let selector, ty = expression env (path @ [0]) selector in
+        if ty <> Cmm.typ_int then fail path "switch selector requires machine int";
+        let labels = Array.map (fun (_,debug) -> Ssa_builder.new_block builder debug) cases in
+        let merge = Ssa_builder.new_block builder dbg in
+        Ssa_builder.terminate builder (Ssa.Switch {selector;
+          targets = Array.map (Array.get labels) index; debug=dbg; cmm_path=path});
+        let results = Array.mapi (fun n (body,_) ->
+          Ssa_builder.switch builder labels.(n);
+          arm merge (fun () -> expression env (path @ [n+1]) body)) cases in
+        join path dbg merge (Array.to_list results)
+    | Ccatch (_, [], body) -> expression env (path @ [0]) body
+    | Ccatch (Nonrecursive, [(id, [], handler, dbg)], body) ->
+        if List.mem_assoc id !handlers then fail path "duplicate static handler identity";
+        let target = Ssa_builder.new_block builder dbg in
+        let used = ref false in
+        let outer = !handlers in
+        handlers := (id,(target,used)) :: outer;
+        let body_result = Fun.protect ~finally:(fun () -> handlers := outer)
+          (fun () -> try Some (expression env (path @ [0]) body)
+                     with No_fallthrough -> None) in
+        if not !used then fail path "unreferenced static handler is unsupported";
+        let merge = Ssa_builder.new_block builder dbg in
+        let body_result = match body_result with
+          | None -> None | Some value -> arm merge (fun () -> value) in
+        (* Nonrecursive handlers see the enclosing handler environment and the
+           Ccatch's lexical bindings, not bindings created inside its body. *)
+        Ssa_builder.switch builder target;
+        let handler_result = arm merge (fun () -> expression env (path @ [1]) handler) in
+        join path dbg merge [body_result; handler_result]
+    | Ccatch _ -> fail path "only single nonrecursive argument-free Ccatch is supported"
+    | Cexit (id, []) ->
+        (match List.assoc_opt id !handlers with
+         | None -> fail path "unbound or recursive static exit"
+         | Some (target,used) ->
+             used := true; Ssa_builder.terminate builder (Ssa.Br target);
+             raise No_fallthrough)
+    | Cexit _ -> fail path "static exit arguments are unsupported"
+    | Cop (Capply _, Cconst_symbol _ :: _, _) as call -> lower_operation env path call
+    | Cop (Capply _, _, _) -> fail path "indirect Capply is unsupported"
+    | Cop (opcode, _, _) as op when Cmm_subset.is_supported opcode ->
+        lower_operation env path op
+    | Cop (op, _, _) -> fail path ("unsupported operation " ^ Cmm_names.operation op)
+    | expr -> fail path ("unsupported expression " ^ Cmm_names.expression expr)
+  and lower_operation env path = function
+    | Cmm.Cop (opcode, args, dbg) when Cmm_subset.is_supported opcode ->
+        (* Lower the tail first, then cons the current operand: explicit
+           right-to-left evaluation without reversing operand positions.
+           See selectgen.ml emit_parts_list/emit_tuple_not_flattened. *)
+        let rec lower_args index = function
+          | [] -> []
+          | arg :: rest ->
+              let rest = lower_args (index + 1) rest in
+              let operand = match opcode, index, arg with
+                | Cmm.Capply _, 0, Cmm.Cconst_symbol (name, dbg) -> Ssa.Symbol (name,dbg)
+                | _ -> fst (expression env (path @ [index]) arg) in
+              operand :: rest in
+        let operands = lower_args 0 args in
+        let machine_type = match Cmm_subset.check_operands opcode operands with
+          | Ok ty -> ty | Error message -> fail path message in
+        let operand = Ssa_builder.emit builder ~opcode
+            ~operands ~machine_type
+            ~debug:dbg ~cmm_path:path in
+        operand, machine_type
+    | Cop (op, _, _) -> fail path ("unsupported operation " ^ Cmm_names.operation op)
+    | expr -> fail path ("unsupported expression " ^ Cmm_names.expression expr)
+  and branch env path condition then_dbg else_dbg dbg =
+    (* Lower the condition first: it may itself end in a newly created merge.
+       Both arms inherit the same lexical environment. *)
+    let condition, ty = expression env (path @ [0]) condition in
+    if ty <> Cmm.typ_int then fail path "condition requires machine type int";
+    let ifso = Ssa_builder.new_block builder then_dbg in
+    let ifnot = Ssa_builder.new_block builder else_dbg in
+    let merge = Ssa_builder.new_block builder dbg in
+    Ssa_builder.terminate builder (Ssa.Condbr {condition; ifso; ifnot;
+      debug = dbg; cmm_path = path});
+    Ssa_builder.switch builder ifso;
+    merge, ifnot
+  and bind env path binding definition =
+    let v = Backend_var.With_provenance.var binding in
+    if Backend_var.Map.mem v env then fail path "duplicate local binding identity";
+    (* The definition sees the enclosing environment; the body receives a
+       persistent extension. Child 0 = definition, child 1 = body. *)
+    let value = expression env (path @ [0]) definition in
+    Backend_var.Map.add v value env
+  and discard env path = function
+    (* Empty Ctuple is a zero-component machine value, not a heap tuple.
+       It is accepted only when discarded; no fictitious word is emitted. *)
+    | Cmm.Ctuple [] -> ()
+    | Cifthenelse (condition, then_dbg, ifso, else_dbg, ifnot, dbg) ->
+        let merge, else_block = branch env path condition then_dbg else_dbg dbg in
+        let then_result = arm merge (fun () -> discard env (path @ [1]) ifso) in
+        Ssa_builder.switch builder else_block;
+        let else_result = arm merge (fun () -> discard env (path @ [2]) ifnot) in
+        if then_result = None && else_result = None then begin
+          Ssa_builder.remove_empty builder merge; raise No_fallthrough
+        end;
+        Ssa_builder.switch builder merge
+    | Csequence (first, second) ->
+        discard env (path @ [0]) first;
+        discard env (path @ [1]) second
+    | Clet (binding, definition, body) ->
+        let body_env = bind env path binding definition in
+        discard body_env (path @ [1]) body
+    | expr -> ignore (expression env path expr)
+  in
+  let operand, result_type =
+    try expression env [] f.fun_body with No_fallthrough -> fail [] "function has no returning path" in
+  if result_type = Cmm.typ_addr then fail [] "returning derived heap addresses is unsupported";
+  let entry, blocks = Ssa_builder.finish builder operand in
+  Ssa.{ symbol = f.fun_name; parameters; result_type;
+        entry; blocks; debug = f.fun_dbg }

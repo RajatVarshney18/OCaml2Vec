@@ -1,0 +1,3 @@
+(library
+ (name conditional_12_identical_branches)
+ (modules example))

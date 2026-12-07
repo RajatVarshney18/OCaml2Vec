@@ -1,0 +1,2 @@
+type box = { value : int; } [@@unboxed]
+val compute : int -> int -> box

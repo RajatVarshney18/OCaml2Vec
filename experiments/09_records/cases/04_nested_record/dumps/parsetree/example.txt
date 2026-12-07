@@ -1,0 +1,106 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+33])
+    Pstr_type Rec
+    [
+      type_declaration "point" (example.ml[1,0+5]..[1,0+10]) (example.ml[1,0+0]..[1,0+33])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ptype_record
+            [
+              (example.ml[1,0+15]..[1,0+23])
+                Immutable
+                "x" (example.ml[1,0+15]..[1,0+16])                core_type (example.ml[1,0+19]..[1,0+22])
+                  Ptyp_constr "int" (example.ml[1,0+19]..[1,0+22])
+                  []
+              (example.ml[1,0+24]..[1,0+31])
+                Immutable
+                "y" (example.ml[1,0+24]..[1,0+25])                core_type (example.ml[1,0+28]..[1,0+31])
+                  Ptyp_constr "int" (example.ml[1,0+28]..[1,0+31])
+                  []
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[2,34+0]..[2,34+43])
+    Pstr_type Rec
+    [
+      type_declaration "box" (example.ml[2,34+5]..[2,34+8]) (example.ml[2,34+0]..[2,34+43])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ptype_record
+            [
+              (example.ml[2,34+13]..[2,34+27])
+                Immutable
+                "point" (example.ml[2,34+13]..[2,34+18])                core_type (example.ml[2,34+21]..[2,34+26])
+                  Ptyp_constr "point" (example.ml[2,34+21]..[2,34+26])
+                  []
+              (example.ml[2,34+28]..[2,34+41])
+                Immutable
+                "active" (example.ml[2,34+28]..[2,34+34])                core_type (example.ml[2,34+37]..[2,34+41])
+                  Ptyp_constr "bool" (example.ml[2,34+37]..[2,34+41])
+                  []
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[3,78+0]..[3,78+54])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[3,78+4]..[3,78+11])
+          Ppat_var "compute" (example.ml[3,78+4]..[3,78+11])
+        expression (example.ml[3,78+12]..[3,78+54]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[3,78+12]..[3,78+13])
+            Ppat_var "x" (example.ml[3,78+12]..[3,78+13])
+          expression (example.ml[3,78+14]..[3,78+54]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[3,78+14]..[3,78+15])
+              Ppat_var "y" (example.ml[3,78+14]..[3,78+15])
+            expression (example.ml[3,78+18]..[3,78+54])
+              Pexp_record
+              [
+                "point" (example.ml[3,78+20]..[3,78+25])
+                  expression (example.ml[3,78+28]..[3,78+36])
+                    Pexp_record
+                    [
+                      "x" (example.ml[3,78+30]..[3,78+31]) ghost
+                        expression (example.ml[3,78+30]..[3,78+31])
+                          Pexp_ident "x" (example.ml[3,78+30]..[3,78+31])
+                      "y" (example.ml[3,78+33]..[3,78+34]) ghost
+                        expression (example.ml[3,78+33]..[3,78+34])
+                          Pexp_ident "y" (example.ml[3,78+33]..[3,78+34])
+                    ]
+                    None
+                "active" (example.ml[3,78+38]..[3,78+44])
+                  expression (example.ml[3,78+47]..[3,78+52])
+                    Pexp_apply
+                    expression (example.ml[3,78+49]..[3,78+50])
+                      Pexp_ident "<" (example.ml[3,78+49]..[3,78+50])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[3,78+47]..[3,78+48])
+                          Pexp_ident "x" (example.ml[3,78+47]..[3,78+48])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[3,78+51]..[3,78+52])
+                          Pexp_ident "y" (example.ml[3,78+51]..[3,78+52])
+                    ]
+              ]
+              None
+    ]
+]
+

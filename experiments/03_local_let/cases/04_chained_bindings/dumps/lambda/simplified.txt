@@ -1,0 +1,10 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] y/270[int] : int
+         (let
+           (sum/271 =[int] (+ x/269 y/270)
+            square/272 =[int] (* sum/271 sum/271))
+           (+ square/272 sum/271))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

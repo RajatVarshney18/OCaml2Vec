@@ -1,0 +1,75 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[1,0+38])
+    Tstr_type Rec
+    [
+      type_declaration box/267 (example.ml[1,0+0]..example.ml[1,0+38])
+        attribute "unboxed"
+          []
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ttype_record
+            [
+              (example.ml[1,0+13]..example.ml[1,0+24])
+                Immutable
+                value/268                core_type (example.ml[1,0+21]..example.ml[1,0+24])
+                  Ttyp_poly
+                  core_type (example.ml[1,0+21]..example.ml[1,0+24])
+                    Ttyp_constr "int/1!"
+                    []
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[2,39+0]..example.ml[2,39+35])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[2,39+4]..example.ml[2,39+11])
+          Tpat_var "compute/269"
+        expression (example.ml[2,39+12]..example.ml[2,39+35]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[2,39+12]..example.ml[2,39+13])
+                Tpat_var "x/271"
+              expression (example.ml[2,39+14]..example.ml[2,39+35]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[2,39+14]..example.ml[2,39+15])
+                      Tpat_var "y/272"
+                    expression (example.ml[2,39+18]..example.ml[2,39+35])
+                      Texp_record
+                        fields =
+                          [
+                            "value"
+                              expression (example.ml[2,39+28]..example.ml[2,39+33])
+                                Texp_apply
+                                expression (example.ml[2,39+30]..example.ml[2,39+31])
+                                  Texp_ident "Stdlib!.+"
+                                [
+                                  <arg>
+                                    Nolabel
+                                    expression (example.ml[2,39+28]..example.ml[2,39+29])
+                                      Texp_ident "x/271"
+                                  <arg>
+                                    Nolabel
+                                    expression (example.ml[2,39+32]..example.ml[2,39+33])
+                                      Texp_ident "y/272"
+                                ]
+                          ]
+                        representation =
+                          Record_unboxed false
+                        extended_expression =
+                          None
+                ]
+          ]
+    ]
+]
+

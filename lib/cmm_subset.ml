@@ -1,0 +1,49 @@
+(* Supported machine operations, including dynamic tag-0 block allocation and loads. Shared by lowering and validation
+   so their accepted arity, result type and shift domain cannot diverge.
+   Result types follow OCaml 4.14.2 asmcomp/selectgen.ml:oper_result_type. *)
+let is_supported = function
+  | Cmm.Calloc | Cload (Word_val, _) | Cadda -> true
+  | Cmm.Caddi | Csubi | Clsl | Cmuli | Casr | Ccmpi _ | Ccmpa _ | Capply _ -> true
+  | _ -> false
+
+let check_operands opcode operands =
+  let name = Cmm_names.operation opcode in
+  if not (is_supported opcode) then Error ("unsupported operation " ^ name)
+  else match opcode, operands with
+    | Cmm.Calloc, ((Ssa.Constant _ | Ssa.Native_constant _) as operand) :: fields ->
+        let header = match operand with
+          | Ssa.Constant (n,_) -> Nativeint.of_int n
+          | Native_constant(n,_) -> n | _ -> assert false in
+        if List.length fields >= 1 && header = Nativeint.shift_left (Nativeint.of_int (List.length fields)) 10 &&
+           not (List.exists (function Ssa.Symbol _ -> true | _ -> false) fields)
+        then Ok Cmm.typ_val else Error "Calloc requires a tag-0 block header matching its fields"
+    | Calloc, _ -> Error "Calloc requires a literal tag-0 block header"
+    | Cload (Word_val, _), [_] -> Ok Cmm.typ_val
+    | Cload _, _ -> Error "Cload requires one address"
+    | Cadda, [_; Ssa.Constant (offset,_)] when offset >= 0 && offset mod 8 = 0 -> Ok Cmm.typ_addr
+    | Cadda, _ -> Error "Cadda requires a literal nonnegative word-aligned offset"
+    | Cmm.Capply ty, Ssa.Symbol _ :: args ->
+        if ty <> Cmm.typ_int && ty <> Cmm.typ_val then Error "Capply requires scalar int/val result; void calls are unsupported"
+        else if List.exists (function Ssa.Symbol _ -> true | _ -> false) args then
+          Error "symbol arguments are unsupported"
+        else Ok ty
+    | Capply _, _ -> Error "Capply requires a direct symbol callee"
+    | _, operands when List.exists (function Ssa.Symbol _ -> true | _ -> false) operands ->
+        Error "symbol is only allowed as a direct callee"
+    | _, operands -> match operands with
+    | [_; right] ->
+        (match opcode, right with
+         | (Cmm.Casr | Clsl), Ssa.Constant (count, _) when count >= 0 && count < 64 ->
+             Ok Cmm.typ_int
+         | (Casr | Clsl), _ ->
+             Error (name ^ " requires a literal shift count in 0..63 on this target")
+         | _ -> Ok Cmm.typ_int)
+    | _ -> Error (name ^ " requires exactly two operands")
+
+(* selectgen.ml:join uses Cmm.lub_component. For our scalar register subset,
+   Int < Val. This is a machine-type join, not a source type inference. *)
+let join left right =
+  let scalar ty = ty = Cmm.typ_int || ty = Cmm.typ_val in
+  if scalar left && scalar right then
+    Ok [| Cmm.lub_component left.(0) right.(0) |]
+  else Error "conditional branches require scalar int/val machine types"

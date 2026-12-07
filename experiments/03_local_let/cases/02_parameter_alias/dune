@@ -1,0 +1,3 @@
+(library
+ (name let_case_02_parameter_alias)
+ (modules example))

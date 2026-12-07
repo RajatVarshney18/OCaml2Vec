@@ -1,0 +1,3 @@
+(library
+ (name conditional_09_discarded_conditional)
+ (modules example))

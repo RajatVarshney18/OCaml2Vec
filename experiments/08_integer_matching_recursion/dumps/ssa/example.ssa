@@ -1,0 +1,18 @@
+define @camlExample__factorial_267(%n_268 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cne] %n_268, 1
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: int} = Caddi %n_268, -2
+    %t2 {mach_type: val} = Capply @camlExample__factorial_267, %t1
+    %t3 {mach_type: int} = Casr %t2, 1
+    %t4 {mach_type: int} = Caddi %n_268, -1
+    %t5 {mach_type: int} = Cmuli %t4, %t3
+    %t6 {mach_type: int} = Caddi %t5, 1
+    br b3
+b2:
+    br b3
+b3:
+    %t7 {mach_type: int} = phi [b1: %t6], [b2: 3]
+    ret %t7
+}

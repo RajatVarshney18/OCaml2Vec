@@ -1,0 +1,18 @@
+
+clambda:
+(seq
+  (let
+    (clos/277
+       (closure 
+         (fun camlExample__loop_267:int 2  n/268[int] acc/269[int]
+           (if (!= n/268 0)
+             (apply* camlExample__loop_267  (- n/268 1) (+ acc/269 n/268))
+             acc/269)) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/277 0)))
+  (let
+    (compute/271
+       (closure 
+         (fun camlExample__compute_271:int 1  n/273[int]
+           (apply* camlExample__loop_267  n/273 0)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/271))
+  0)

@@ -1,0 +1,2 @@
+06_local_shadowing: native compute 2 3 = 628; tagged Cmm = SSA = 1257
+PASS 06_local_shadowing: 2 Clet, 0 Csequence, 0 discarded void, 10 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

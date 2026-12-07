@@ -1,0 +1,164 @@
+*** Linearized code
+camlExample__pair_267: {example.ml:1,24-36}
+  prologue {example.ml:1,30-36}
+  L100: {example.ml:1,30-36}
+  {x/29[%rax]* y/30[%rbx]*}
+  V/31[%rdi] := alloc 24 {example.ml:1,30-36}
+  [V/31[%rdi] + -8] := 2048 (init)
+  val[V/31[%rdi]] := x/29[%rax] (init)
+  val[V/31[%rdi] + 8] := y/30[%rbx] (init)
+  R/0[%rax] := V/31[%rdi]
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__first_271: {example.ml:2,10-19}
+  L104: {example.ml:2,14-19}
+  V/30[%rax] := val mut[p/29[%rax]] {example.ml:2,14-19}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__second_274: {example.ml:3,11-20}
+  L105: {example.ml:3,15-20}
+  V/30[%rax] := val mut[p/29[%rax] + 8] {example.ml:3,15-20}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__sum_277: {example.ml:4,8-22}
+  L106: {example.ml:4,17-22}
+  I/31[%rax] := param/29[%rax] + param/30[%rbx] + -1 {example.ml:4,17-22}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__triple_282: {example.ml:5,11-30}
+  prologue {example.ml:5,17-30}
+  L107: {example.ml:5,17-30}
+  {x/29[%rax]* y/30[%rbx]*}
+  V/31[%rdi] := alloc 32 {example.ml:5,17-30}
+  [V/31[%rdi] + -8] := 3072 (init)
+  val[V/31[%rdi]] := x/29[%rax] (init)
+  val[V/31[%rdi] + 8] := y/30[%rbx] (init)
+  I/32[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:5,24-29}
+  val[V/31[%rdi] + 16] := I/32[%rax] (init)
+  R/0[%rax] := V/31[%rdi]
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__nested_286: {example.ml:6,11-33}
+  prologue {example.ml:6,26-32}
+  L111: {example.ml:6,26-32}
+  {x/29[%rax]* y/30[%rbx]*}
+  V/31[%rdi] := alloc 72 {example.ml:6,26-32}
+  V/31[%rdi] := V/31[%rdi] + 48 {example.ml:6,26-32}
+  [V/31[%rdi] + -8] := 2048 (init)
+  val[V/31[%rdi]] := y/30[%rbx] (init)
+  val[V/31[%rdi] + 8] := x/29[%rax] (init)
+  V/32[%rsi] := V/31[%rdi] + -24 {example.ml:6,18-24}
+  [V/32[%rsi] + -8] := 2048 (init)
+  val[V/32[%rsi]] := x/29[%rax] (init)
+  val[V/32[%rsi] + 8] := y/30[%rbx] (init)
+  V/33[%rax] := V/32[%rsi] + -24 {example.ml:6,17-33}
+  [V/33[%rax] + -8] := 2048 (init)
+  val[V/33[%rax]] := V/32[%rsi] (init)
+  val[V/33[%rax] + 8] := V/31[%rdi] (init)
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__mixed_290: {example.ml:7,10-42}
+  prologue {example.ml:7,32-42}
+  L115: {example.ml:7,32-42}
+  {x/29[%rax]* y/30[%rbx]*}
+  V/31[%rdi] := alloc 24 {example.ml:7,32-42}
+  [V/31[%rdi] + -8] := 2048 (init)
+  val[V/31[%rdi]] := x/29[%rax] (init)
+  I/32[%rax] := x/29[%rax] <s y/30[%rbx] {example.ml:7,36-41}
+  I/33[%rax] := I/32[%rax]  * 2 + 1 {example.ml:7,36-41}
+  val[V/31[%rdi] + 8] := I/33[%rax] (init)
+  R/0[%rax] := V/31[%rdi]
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__swap_294: {example.ml:8,9-24}
+  prologue {example.ml:8,18-24}
+  L119: {example.ml:8,18-24}
+  {param/29[%rax]* param/30[%rbx]*}
+  V/31[%rdi] := alloc 24 {example.ml:8,18-24}
+  [V/31[%rdi] + -8] := 2048 (init)
+  val[V/31[%rdi]] := param/30[%rbx] (init)
+  val[V/31[%rdi] + 8] := param/29[%rax] (init)
+  R/0[%rax] := V/31[%rdi]
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__bound_299: {example.ml:9,10-49}
+  prologue {example.ml:9,24-32}
+  L123: {example.ml:9,24-32}
+  {}
+  R/0[%rax] := call "camlExample__pair_267" R/0[%rax] R/1[%rbx] {example.ml:9,24-32}
+  V/32[%rbx] := val mut[p/31[%rax] + 8] {example.ml:9,44-49}
+  V/33[%rax] := val mut[p/31[%rax]] {example.ml:9,36-41}
+  I/34[%rax] := V/33[%rax] + V/32[%rbx] + -1 {example.ml:9,36-49}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__choose_304: {example.ml:10,11-63}
+  prologue
+  L126:
+  x/29[%rdi] := R/0[%rax]
+  if x/29[%rdi] >=s y/30[%rbx] goto L125
+  {x/29[%rdi]* y/30[%rbx]*}
+  V/32[%rax] := alloc 24 {example.ml:10,47-52}
+  [V/32[%rax] + -8] := 2048 (init)
+  val[V/32[%rax]] := x/29[%rdi] (init)
+  val[V/32[%rax] + 8] := y/30[%rbx] (init)
+  reload retaddr
+  return R/0[%rax]
+  L125:
+  {x/29[%rdi]* y/30[%rbx]*}
+  V/31[%rax] := alloc 24 {example.ml:10,58-63}
+  [V/31[%rax] + -8] := 2048 (init)
+  val[V/31[%rax]] := y/30[%rbx] (init)
+  val[V/31[%rax] + 8] := x/29[%rdi] (init)
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__eliminated_308: {example.ml:11,15-45}
+  L133: {example.ml:11,42-45}
+  I/31[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:11,42-45}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L134:
+  pair/29[%rax] := "camlExample__11"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := pair/29[%rax] (init)
+  first/31[%rax] := "camlExample__10"
+  val[I/32[%rbx] + 8] := first/31[%rax] (init)
+  second/33[%rax] := "camlExample__9"
+  val[I/34[%rbx] + 16] := second/33[%rax] (init)
+  sum/35[%rax] := "camlExample__8"
+  val[I/36[%rbx] + 24] := sum/35[%rax] (init)
+  triple/37[%rax] := "camlExample__7"
+  val[I/38[%rbx] + 32] := triple/37[%rax] (init)
+  nested/39[%rax] := "camlExample__6"
+  val[I/40[%rbx] + 40] := nested/39[%rax] (init)
+  mixed/41[%rax] := "camlExample__5"
+  val[I/42[%rbx] + 48] := mixed/41[%rax] (init)
+  swap/43[%rax] := "camlExample__4"
+  val[I/44[%rbx] + 56] := swap/43[%rax] (init)
+  bound/45[%rax] := "camlExample__3"
+  val[I/46[%rbx] + 64] := bound/45[%rax] (init)
+  choose/47[%rax] := "camlExample__2"
+  val[I/48[%rbx] + 72] := choose/47[%rax] (init)
+  eliminated/49[%rax] := "camlExample__1"
+  val[I/50[%rbx] + 80] := eliminated/49[%rax] (init)
+  I/51[%rax] := 1
+  return R/0[%rax]
+  

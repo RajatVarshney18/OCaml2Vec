@@ -1,0 +1,51 @@
+(seq
+  (let
+    (add/267 =
+       (function x/269[int] y/270[int] never_inline : int (+ x/269 y/270)))
+    (setfield_ptr(root-init) 0 (global Example!) add/267))
+  (let
+    (square/271 = (function x/273[int] never_inline : int (* x/273 x/273)))
+    (setfield_ptr(root-init) 1 (global Example!) square/271))
+  (let
+    (direct/274 =
+       (function x/276[int] y/277[int] : int
+         (apply (field 0 (global Example!)) x/276 y/277)))
+    (setfield_ptr(root-init) 2 (global Example!) direct/274))
+  (let
+    (nested/278 =
+       (function x/280[int] y/281[int] : int
+         (apply (field 1 (global Example!))
+           (apply (field 0 (global Example!)) x/280 y/281))))
+    (setfield_ptr(root-init) 3 (global Example!) nested/278))
+  (let
+    (bound/282 =
+       (function x/284[int] y/285[int] : int
+         (let (n/286 =[int] (apply (field 0 (global Example!)) x/284 y/285))
+           (* n/286 n/286))))
+    (setfield_ptr(root-init) 4 (global Example!) bound/282))
+  (let
+    (branches/287 =
+       (function x/289[int] y/290[int] : int
+         (if (< x/289 y/290) (apply (field 0 (global Example!)) x/289 y/290)
+           (apply (field 1 (global Example!)) x/289))))
+    (setfield_ptr(root-init) 5 (global Example!) branches/287))
+  (let
+    (operands/291 =
+       (function x/293[int] y/294[int] : int
+         (apply (field 0 (global Example!))
+           (apply (field 1 (global Example!)) x/293)
+           (apply (field 1 (global Example!)) y/294))))
+    (setfield_ptr(root-init) 6 (global Example!) operands/291))
+  (let
+    (discarded/295 =
+       (function x/297[int] y/298[int] : int
+         (seq (apply (field 1 (global Example!)) x/297)
+           (apply (field 0 (global Example!)) x/297 y/298))))
+    (setfield_ptr(root-init) 7 (global Example!) discarded/295))
+  (let
+    (constants/299 =
+       (function x/301[int] y/302[int] : int
+         (apply (field 0 (global Example!))
+           (apply (field 0 (global Example!)) x/301 7) y/302)))
+    (setfield_ptr(root-init) 8 (global Example!) constants/299))
+  0)

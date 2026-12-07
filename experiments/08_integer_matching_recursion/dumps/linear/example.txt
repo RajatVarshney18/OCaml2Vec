@@ -1,0 +1,31 @@
+*** Linearized code
+camlExample__factorial_267: {example.ml:1,18-78}
+  prologue
+  L101:
+  if n/29[%rax] ==s 1 goto L100
+  spilled-n/37[s0] := n/29[%rax] (spill)
+  I/31[%rax] := I/31[%rax] + -2 {example.ml:4,23-30}
+  {spilled-n/37[s0]*}
+  R/0[%rax] := call "camlExample__factorial_267" R/0[%rax] {example.ml:4,13-30}
+  I/33[%rbx] := V/32[%rax]
+  I/33[%rbx] := I/33[%rbx] >>s 1 {example.ml:4,9-30}
+  n/38[%rax] := spilled-n/37[s0] (reload)
+  I/34[%rax] := I/34[%rax] + -1 {example.ml:4,9-30}
+  I/35[%rax] := I/35[%rax] * I/33[%rbx] {example.ml:4,9-30}
+  I/36[%rax] := I/36[%rax] + 1 {example.ml:4,9-30}
+  reload retaddr
+  return R/0[%rax]
+  L100:
+  I/30[%rax] := 3
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L103:
+  clos/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := clos/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

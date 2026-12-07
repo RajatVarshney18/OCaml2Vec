@@ -1,0 +1,1 @@
+PASS 02_negative_guard: 105 native/Cmm/SSA comparisons; 5155 evaluated SSA frames; 0 Cswitch; stock Cmm, complete opcode/debug paths, switch table/sharing, recursive traces and closed-call validation.

@@ -1,0 +1,40 @@
+Clet (a/271,
+  Cop (Caddi,
+    [Cop (Caddi,
+       [Cvar x/269; Cvar y/270],
+       dbg);
+     Cconst_int (-1, dbg)],
+    dbg),
+  Clet (b/272,
+    Cop (Caddi,
+      [Cop (Cmuli,
+         [Cop (Caddi,
+            [Cvar x/269; Cconst_int (-1, dbg)],
+            dbg);
+          Cop (Casr,
+            [Cvar y/270; Cconst_int (1, dbg)],
+            dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg),
+    Cop (Caddi,
+      [Cop (Caddi,
+         [Cop (Cmuli,
+            [Cop (Caddi,
+               [Cvar a/271; Cconst_int (-1, dbg)],
+               dbg);
+             Cop (Casr,
+               [Cvar a/271; Cconst_int (1, dbg)],
+               dbg)],
+            dbg);
+          Cop (Cmuli,
+            [Cop (Caddi,
+               [Cvar b/272; Cconst_int (-1, dbg)],
+               dbg);
+             Cop (Casr,
+               [Cvar b/272; Cconst_int (1, dbg)],
+               dbg)],
+            dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg)))

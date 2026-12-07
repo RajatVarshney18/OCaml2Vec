@@ -1,0 +1,14 @@
+define @camlExample__choose_304(%x_306 {mach_type: val}, %y_307 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_306, %y_307
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: val} = Calloc 2048, %x_306, %y_307
+    br b3
+b2:
+    %t2 {mach_type: val} = Calloc 2048, %y_307, %x_306
+    br b3
+b3:
+    %t3 {mach_type: val} = phi [b1: %t1], [b2: %t2]
+    ret %t3
+}

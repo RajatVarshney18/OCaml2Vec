@@ -1,0 +1,5 @@
+define @camlExample__pair_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 2048, %x_269, %y_270
+    ret %t0
+}

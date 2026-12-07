@@ -1,0 +1,8 @@
+define @camlExample__square_271(%x_273 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Casr %x_273, 1
+    %t1 {mach_type: int} = Caddi %x_273, -1
+    %t2 {mach_type: int} = Cmuli %t1, %t0
+    %t3 {mach_type: int} = Caddi %t2, 1
+    ret %t3
+}

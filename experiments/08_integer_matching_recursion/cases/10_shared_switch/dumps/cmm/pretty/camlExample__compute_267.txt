@@ -1,0 +1,51 @@
+Ccatch (Nonrecursive,
+  [(2, [],
+    Cop (Caddi,
+      [Cop (Cmuli,
+         [Cop (Caddi,
+            [Cvar n/269; Cconst_int (-1, dbg)],
+            dbg);
+          Cop (Casr,
+            [Cvar n/269; Cconst_int (1, dbg)],
+            dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg),
+    dbg)],
+  Ccatch (Nonrecursive,
+    [(1, [],
+      Cop (Caddi,
+        [Cvar n/269; Cconst_int (2, dbg)],
+        dbg),
+      dbg)],
+    Cifthenelse (
+      Cop (Ccmpa Clt,
+        [Cconst_int (11, dbg); Cvar n/269],
+        dbg),
+      dbg,
+      Cop (Caddi,
+        [Cvar n/269; Cconst_int (18, dbg)],
+        dbg),
+      dbg,
+      Cswitch (
+        Cop (Casr,
+          [Cvar n/269; Cconst_int (1, dbg)],
+          dbg),
+        [|0; 1; 0; 1; 2; 3|],
+        [|(Cexit (1, []),
+            dbg);
+        (Cexit (2, []),
+          dbg);
+        (Cop (Caddi,
+           [Cvar n/269; Cconst_int (14, dbg)],
+           dbg),
+          dbg);
+        (Cop (Caddi,
+           [Cop (Cmuli,
+              [Cvar n/269; Cconst_int (11, dbg)],
+              dbg);
+            Cconst_int (-10, dbg)],
+           dbg),
+          dbg)|],
+        dbg),
+      dbg)))

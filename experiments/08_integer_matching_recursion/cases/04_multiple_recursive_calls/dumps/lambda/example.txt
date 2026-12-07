@@ -1,0 +1,10 @@
+(seq
+  (letrec
+    (compute/267
+       (function n/268[int] : int
+         (if (isout 1 n/268)
+           (+ (apply compute/267 (- n/268 1))
+             (apply compute/267 (- n/268 2)))
+           n/268)))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

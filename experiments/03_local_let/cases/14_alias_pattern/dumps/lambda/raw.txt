@@ -1,0 +1,8 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] y/270[int] : int
+         (let (alias/272 = (+ x/269 y/270) value/271 =a alias/272)
+           (* value/271 alias/272))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

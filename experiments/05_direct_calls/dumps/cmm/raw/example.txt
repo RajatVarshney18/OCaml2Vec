@@ -1,0 +1,134 @@
+
+cmm:
+(data)
+(data
+ int 4087
+ "camlExample__9":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__add_267")
+(data
+ int 3063
+ "camlExample__8":
+ addr "camlExample__square_271"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__7":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__direct_274")
+(data
+ int 4087
+ "camlExample__6":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__nested_278")
+(data
+ int 4087
+ "camlExample__5":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__bound_282")
+(data
+ int 4087
+ "camlExample__4":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__branches_287")
+(data
+ int 4087
+ "camlExample__3":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__operands_291")
+(data
+ int 4087
+ "camlExample__2":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__discarded_295")
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__constants_299")
+(data
+ int 9984
+ global "camlExample"
+ "camlExample":
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1
+ int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,23-34} camlExample__add_267 (x/269: val y/270: val)
+ (+ (+ x/269 y/270) -1))
+
+(function{example.ml:2,26-35} camlExample__square_271 (x/273: val)
+ (+ (* (+ x/273 -1) (>>s x/273 1)) 1))
+
+(function{example.ml:3,11-24} camlExample__direct_274 (x/276: val y/277: val)
+ (app{example.ml:3,17-24} "camlExample__add_267" x/276 y/277 val))
+
+(function{example.ml:4,11-33} camlExample__nested_278 (x/280: val y/281: val)
+ (app{example.ml:4,17-33} "camlExample__square_271"
+   (app{example.ml:4,24-33} "camlExample__add_267" x/280 y/281 val) val))
+
+(function{example.ml:5,10-40} camlExample__bound_282 (x/284: val y/285: val)
+ (let n/286 (app{example.ml:5,24-31} "camlExample__add_267" x/284 y/285 val)
+   (+ (* (+ n/286 -1) (>>s n/286 1)) 1)))
+
+(function{example.ml:6,13-54} camlExample__branches_287
+     (x/289: val y/290: val)
+ (if (< x/289 y/290)
+   (app{example.ml:6,33-40} "camlExample__add_267" x/289 y/290 val)
+   (app{example.ml:6,46-54} "camlExample__square_271" x/289 val)))
+
+(function{example.ml:7,13-44} camlExample__operands_291
+     (x/293: val y/294: val)
+ (app{example.ml:7,19-44} "camlExample__add_267"
+   (app{example.ml:7,23-33} "camlExample__square_271" x/293 val)
+   (app{example.ml:7,34-44} "camlExample__square_271" y/294 val) val))
+
+(function{example.ml:8,14-47} camlExample__discarded_295
+     (x/297: val y/298: val)
+ (app{example.ml:8,28-36} "camlExample__square_271" x/297 unit)
+ (app{example.ml:8,40-47} "camlExample__add_267" x/297 y/298 val))
+
+(function{example.ml:9,14-35} camlExample__constants_299
+     (x/301: val y/302: val)
+ (app{example.ml:9,20-35} "camlExample__add_267"
+   (app{example.ml:9,24-33} "camlExample__add_267" x/301 15 val) y/302 val))
+
+(function camlExample__entry ()
+ (let add/267 "camlExample__9" (store val(root-init) "camlExample" add/267))
+ (let square/271 "camlExample__8"
+   (store val(root-init) (+a "camlExample" 8) square/271))
+ (let direct/274 "camlExample__7"
+   (store val(root-init) (+a "camlExample" 16) direct/274))
+ (let nested/278 "camlExample__6"
+   (store val(root-init) (+a "camlExample" 24) nested/278))
+ (let bound/282 "camlExample__5"
+   (store val(root-init) (+a "camlExample" 32) bound/282))
+ (let branches/287 "camlExample__4"
+   (store val(root-init) (+a "camlExample" 40) branches/287))
+ (let operands/291 "camlExample__3"
+   (store val(root-init) (+a "camlExample" 48) operands/291))
+ (let discarded/295 "camlExample__2"
+   (store val(root-init) (+a "camlExample" 56) discarded/295))
+ (let constants/299 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 64) constants/299))
+ 1)
+
+(data)

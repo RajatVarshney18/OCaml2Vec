@@ -1,0 +1,2 @@
+type 'a box = { value : 'a; count : int; }
+val compute : int -> int -> (int * int) box

@@ -1,0 +1,9 @@
+Cop (Calloc,
+  [Cconst_natint (2048n, dbg);
+   Cop (Caddi,
+     [Cvar y/273; Cconst_int (4, dbg)],
+     dbg);
+   Cop (Caddi,
+     [Cvar x/272; Cconst_int (2, dbg)],
+     dbg)],
+  dbg)

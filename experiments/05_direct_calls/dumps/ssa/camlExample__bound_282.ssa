@@ -1,0 +1,9 @@
+define @camlExample__bound_282(%x_284 {mach_type: val}, %y_285 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__add_267, %x_284, %y_285
+    %t1 {mach_type: int} = Casr %t0, 1
+    %t2 {mach_type: int} = Caddi %t0, -1
+    %t3 {mach_type: int} = Cmuli %t2, %t1
+    %t4 {mach_type: int} = Caddi %t3, 1
+    ret %t4
+}

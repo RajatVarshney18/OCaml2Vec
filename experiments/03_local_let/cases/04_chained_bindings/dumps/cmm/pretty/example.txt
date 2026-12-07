@@ -1,0 +1,49 @@
+Cdata (0 items; omitted from SSA)
+(data)
+Cdata (5 items; omitted from SSA)
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_267")
+Cdata (4 items; omitted from SSA)
+(data int 1792 global "camlExample" "camlExample": int 1)
+Cdata (4 items; omitted from SSA)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+Cfunction camlExample__compute_267 (selected for SSA)
+  parameter x/269: val
+  parameter y/270: val
+  body: Clet sum/271 (arg0 = definition, arg1 = body)
+    body.arg0: Cop Caddi example.ml:2,12--17
+      body.arg0.arg0: Cop Caddi example.ml:2,12--17
+        body.arg0.arg0.arg0: Cvar x/269
+        body.arg0.arg0.arg1: Cvar y/270
+      body.arg0.arg1: Cconst_int -1
+    body.arg1: Clet square/272 (arg0 = definition, arg1 = body)
+      body.arg1.arg0: Cop Caddi example.ml:3,15--24
+        body.arg1.arg0.arg0: Cop Cmuli example.ml:3,15--24
+          body.arg1.arg0.arg0.arg0: Cop Caddi example.ml:3,15--24
+            body.arg1.arg0.arg0.arg0.arg0: Cvar sum/271
+            body.arg1.arg0.arg0.arg0.arg1: Cconst_int -1
+          body.arg1.arg0.arg0.arg1: Cop Casr example.ml:3,15--24
+            body.arg1.arg0.arg0.arg1.arg0: Cvar sum/271
+            body.arg1.arg0.arg0.arg1.arg1: Cconst_int 1
+        body.arg1.arg0.arg1: Cconst_int 1
+      body.arg1.arg1: Cop Caddi example.ml:4,2--14
+        body.arg1.arg1.arg0: Cop Caddi example.ml:4,2--14
+          body.arg1.arg1.arg0.arg0: Cvar square/272
+          body.arg1.arg1.arg0.arg1: Cvar sum/271
+        body.arg1.arg1.arg1: Cconst_int -1
+Cfunction camlExample__entry (omitted from SSA)
+(function camlExample__entry ()
+ (let compute/267 "camlExample__1"
+   (store val(root-init) "camlExample" compute/267))
+ 1)
+
+Cdata (0 items; omitted from SSA)
+(data)

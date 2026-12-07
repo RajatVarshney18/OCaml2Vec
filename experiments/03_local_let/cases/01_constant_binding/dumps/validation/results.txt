@@ -1,0 +1,2 @@
+01_constant_binding: native compute 2 3 = 12; tagged Cmm = SSA = 25
+PASS 01_constant_binding: 0 Clet, 0 Csequence, 0 discarded void, 2 SSA instructions; stock Cmm equality, deterministic SSA, complete operation trace; 1100 native/Cmm/SSA comparisons.

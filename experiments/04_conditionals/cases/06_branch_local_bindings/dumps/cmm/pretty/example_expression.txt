@@ -1,0 +1,60 @@
+Clet (sum/271,
+  Cop (Caddi,
+    [Cop (Caddi,
+       [Cvar x/269; Cvar y/270],
+       dbg);
+     Cconst_int (-1, dbg)],
+    dbg),
+  Cifthenelse (
+    Cop (Ccmpi Cge,
+      [Cvar x/269; Cvar y/270],
+      dbg),
+    dbg,
+    Clet (sum/272,
+      Cop (Caddi,
+        [Cop (Cmuli,
+           [Cop (Caddi,
+              [Cvar sum/271; Cconst_int (-1, dbg)],
+              dbg);
+            Cop (Casr,
+              [Cvar x/269; Cconst_int (1, dbg)],
+              dbg)],
+           dbg);
+         Cconst_int (1, dbg)],
+        dbg),
+      Cop (Caddi,
+        [Cop (Cmuli,
+           [Cop (Caddi,
+              [Cvar sum/272; Cconst_int (-1, dbg)],
+              dbg);
+            Cop (Casr,
+              [Cvar sum/272; Cconst_int (1, dbg)],
+              dbg)],
+           dbg);
+         Cconst_int (1, dbg)],
+        dbg)),
+    dbg,
+    Clet (sum/273,
+      Cop (Caddi,
+        [Cop (Cmuli,
+           [Cop (Caddi,
+              [Cvar sum/271; Cconst_int (-1, dbg)],
+              dbg);
+            Cop (Casr,
+              [Cvar y/270; Cconst_int (1, dbg)],
+              dbg)],
+           dbg);
+         Cconst_int (1, dbg)],
+        dbg),
+      Cop (Caddi,
+        [Cop (Cmuli,
+           [Cop (Caddi,
+              [Cvar sum/273; Cconst_int (-1, dbg)],
+              dbg);
+            Cop (Casr,
+              [Cvar sum/273; Cconst_int (1, dbg)],
+              dbg)],
+           dbg);
+         Cconst_int (1, dbg)],
+        dbg)),
+    dbg))

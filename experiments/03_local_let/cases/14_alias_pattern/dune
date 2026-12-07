@@ -1,0 +1,3 @@
+(library
+ (name let_case_14_alias_pattern)
+ (modules example))

@@ -1,0 +1,122 @@
+
+clambda:
+(seq
+  (let
+    (conjunction/267
+       (closure 
+         (fun camlExample__conjunction_267:int 2  a/269[int] b/270[int]
+           (&& a/269 b/270)) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) conjunction/267))
+  (let
+    (disjunction/271
+       (closure 
+         (fun camlExample__disjunction_271:int 2  a/273[int] b/274[int]
+           (|| a/273 b/274)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) disjunction/271))
+  (let
+    (negate/275
+       (closure 
+         (fun camlExample__negate_275:int 1  a/277[int] (not a/277)) ))
+    (setfield_ptr(root-init) 2 (read_symbol camlExample) negate/275))
+  (let
+    (choose/278
+       (closure 
+         (fun camlExample__choose_278:int 2  a/280[int] b/281[int]
+           (if a/280 b/281 (not b/281))) ))
+    (setfield_ptr(root-init) 3 (read_symbol camlExample) choose/278))
+  (let
+    (nested/282
+       (closure 
+         (fun camlExample__nested_282:int 3  a/284[int] b/285[int] c/286[int]
+           (|| (&& a/284 b/285) c/286)) ))
+    (setfield_ptr(root-init) 4 (read_symbol camlExample) nested/282))
+  (let
+    (bound/287
+       (closure 
+         (fun camlExample__bound_287:int 2  a/289[int] b/290[int]
+           (let (both/291:int (&& a/289 b/290)) (not both/291))) ))
+    (setfield_ptr(root-init) 5 (read_symbol camlExample) bound/287))
+  (let
+    (equal/292
+       (closure 
+         (fun camlExample__equal_292:int 2  x/294[int] y/295[int]
+           (== x/294 y/295)) ))
+    (setfield_ptr(root-init) 6 (read_symbol camlExample) equal/292))
+  (let
+    (unequal/296
+       (closure 
+         (fun camlExample__unequal_296:int 2  x/298[int] y/299[int]
+           (!= x/298 y/299)) ))
+    (setfield_ptr(root-init) 7 (read_symbol camlExample) unequal/296))
+  (let
+    (less/300
+       (closure 
+         (fun camlExample__less_300:int 2  x/302[int] y/303[int]
+           (< x/302 y/303)) ))
+    (setfield_ptr(root-init) 8 (read_symbol camlExample) less/300))
+  (let
+    (less_equal/304
+       (closure 
+         (fun camlExample__less_equal_304:int 2  x/306[int] y/307[int]
+           (<= x/306 y/307)) ))
+    (setfield_ptr(root-init) 9 (read_symbol camlExample) less_equal/304))
+  (let
+    (greater/308
+       (closure 
+         (fun camlExample__greater_308:int 2  x/310[int] y/311[int]
+           (> x/310 y/311)) ))
+    (setfield_ptr(root-init) 10 (read_symbol camlExample) greater/308))
+  (let
+    (greater_equal/312
+       (closure 
+         (fun camlExample__greater_equal_312:int 2  x/314[int] y/315[int]
+           (>= x/314 y/315)) ))
+    (setfield_ptr(root-init) 11 (read_symbol camlExample) greater_equal/312))
+  (let
+    (positive/316
+       (closure 
+         (fun camlExample__positive_316:int 1  x/318[int] (> x/318 0)) ))
+    (setfield_ptr(root-init) 12 (read_symbol camlExample) positive/316))
+  (let
+    (and_call/319
+       (closure 
+         (fun camlExample__and_call_319:int 2  a/321[int] x/322[int]
+           (&& a/321 (apply* camlExample__positive_316  x/322))) ))
+    (setfield_ptr(root-init) 13 (read_symbol camlExample) and_call/319))
+  (let
+    (or_call/323
+       (closure 
+         (fun camlExample__or_call_323:int 2  a/325[int] x/326[int]
+           (|| a/325 (apply* camlExample__positive_316  x/326))) ))
+    (setfield_ptr(root-init) 14 (read_symbol camlExample) or_call/323))
+  (let
+    (compare_and/327
+       (closure 
+         (fun camlExample__compare_and_327:int 2  x/329[int] y/330[int]
+           (&& (< x/329 y/330) (> x/329 0))) ))
+    (setfield_ptr(root-init) 15 (read_symbol camlExample) compare_and/327))
+  (let
+    (compare_or/331
+       (closure 
+         (fun camlExample__compare_or_331:int 2  x/333[int] y/334[int]
+           (|| (< x/333 y/334) (> y/334 0))) ))
+    (setfield_ptr(root-init) 16 (read_symbol camlExample) compare_or/331))
+  (let
+    (constant_false/335
+       (closure 
+         (fun camlExample__constant_false_335:int 1  a/337[int] (&& 0 a/337)) ))
+    (setfield_ptr(root-init) 17 (read_symbol camlExample) constant_false/335))
+  (let
+    (constant_true/338
+       (closure 
+         (fun camlExample__constant_true_338:int 1  a/340[int] (|| 1 a/340)) ))
+    (setfield_ptr(root-init) 18 (read_symbol camlExample) constant_true/338))
+  (let
+    (boolean_condition/341
+       (closure 
+         (fun camlExample__boolean_condition_341:int 2  x/343[int] y/344[int]
+           (if (if (< x/343 y/344) (== x/343 0) (== y/344 0)) (+ x/343 y/344)
+             (* x/343 y/344))) ))
+    (setfield_ptr(root-init) 19 (read_symbol camlExample)
+      boolean_condition/341))
+  0)

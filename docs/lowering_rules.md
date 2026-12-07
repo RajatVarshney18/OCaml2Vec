@@ -1,0 +1,282 @@
+# Lowering rules — Experiments 01–04
+
+| Input | Action |
+|---|---|
+| Selected `Cfunction` | Preserve symbol and parameter identities/types; create an entry block; lower body; terminate with `ret`. |
+| `Cconst_int (n, dbg)` | Return a literal operand with exactly `n` and `dbg`; emit no instruction. It is already a machine value, so do not tag it. |
+| `Cvar v` | Look up the exact original `Backend_var.t`; fail for an unbound identity. |
+| `Clet (v, definition, body)` | Lower `definition` once in the current environment. Bind the original identity to its result operand and machine type in a new map, then lower `body` there. Return the body's result; emit no binding instruction. |
+| `Csequence (first, second)` | Lower first in discarded context, then second in the surrounding requested context. No environment from first escapes into second. Emit no sequencing opcode. |
+| `Ctuple []` in discarded context | Accept the zero-component machine value and emit nothing. Reject it in value/return position. Nonempty `Ctuple` remains unsupported. |
+| `Cop (op, args, dbg)` for supported `op` | Recursively lower the argument list right-to-left while retaining positions; check the shared operation rules; emit one fresh definition with the unchanged opcode, machine type `int`, debug information and tree path. |
+| `Cifthenelse (condition, then_dbg, ifso, else_dbg, ifnot, dbg)` in value context | Lower condition, emit `condbr`, lower arms in separate blocks, emit `br` to merge; return a fresh `phi` with each arm's actual final block and result. |
+| `Cifthenelse` in discarded context | Same conditional control flow; recursively discard arms; join control without a phi. |
+| Any other operation/expression | Fail with function symbol, child path and constructor name. Mutable bindings (`Clet_mut`), assignment (`Cassign`), static handlers/exits, loops, switches and calls remain unsupported. |
+
+`ret`, `br`, `condbr` and `phi` are structural vocabulary introduced by SSA. `Csequence`, `Ctuple`, `Clet`, `Cop`, `Cvar`, `Cconst_int`,
+`Cifthenelse` and `Cfunction` are not computational opcodes. Computational opcodes are
+`Caddi` (Experiment 01), `Cmuli` and `Casr` (Experiment 02), and `Ccmpi` (Experiment 04). They retain the
+original constructor names. All have arity two and result type `Int`.
+`Casr` currently requires a constant count from 0 through 63; dynamic,
+negative and oversized counts fail explicitly.
+
+Right-to-left traversal is explicit OCaml sequencing rather than an assumption
+about function-argument evaluation. It follows `Selectgen.emit_parts_list` and
+`emit_tuple_not_flattened` in 4.14.2. Instruction selection may defer/reorder
+pure expressions; these experiments implement only pure scalar arithmetic and conditional control flow. Supporting
+effects later requires revisiting those rules and testing them explicitly.
+`Clet` always lowers its defining expression before its body. Right-to-left
+ordering applies between `Cop` operands; it does not reverse a binding's
+definition/body order.
+The same is true of `Csequence`: first is lowered before second. A discarded
+context can contain a nested let or sequence; only an empty `Ctuple` produces
+no machine component. Discarding an unsupported computation still fails.
+
+For Experiment 01, the right outer operand is constant `-1` and emits no
+instruction. The inner `Caddi` is emitted as `%t0`; the outer as `%t1`. The
+translator does no constant folding, reassociation, untagging or arithmetic
+normalization.
+
+For Experiment 02, the compiler emits:
+
+```text
+Caddi (Cmuli (Caddi (Caddi x y) -2)
+             (Casr (Caddi (Caddi y z) -1) 1)) 1
+```
+
+This is abbreviated tree notation; the actual input is structured `Cop` nodes.
+The right subtree emits two `Caddi` instructions and a `Casr` before the left
+subtree emits two `Caddi` instructions. `Cmuli` follows both, and the final
+`Caddi` restores the tag. The `-2` was produced by the compiler's Cmm helpers;
+our translator neither invents nor splits it.
+
+For Experiment 03, the compiler retains `Clet sum/271`. The defining addition
+emits `%t0` and `%t1`; the body resolves both `Cvar sum/271` occurrences to the
+same `%t1`. Its arithmetic shift, decrement, multiplication and increment emit
+four further instructions. The new input constructor adds no opcode vocabulary.
+Binding types come from the defining expression: an alias of a `Val` parameter
+remains `Val`, while this example's `Caddi` result is machine `Int`.
+
+Nested and shadowed local bindings use persistent environments keyed by compiler
+identity. A self-reference in a fresh binding's definition is unbound; an inner
+binding's name may match an outer binding without sharing its identity. A
+binding created inside a definition or sibling operand is not in scope in the
+enclosing body. Duplicate active binding identities fail explicitly.
+
+The broader 14-case suite demonstrates compiler-eliminated constants/aliases,
+retained dependent/shadowed/nested bindings, simultaneous `let ... and ...`,
+unused names, wildcard bindings, annotations and alias patterns. Lowering
+follows the resulting Cmm, not the source keyword count. Simultaneous source
+bindings have an unspecified RHS evaluation order and enclosing-scope RHS
+lookup; compiler variable identities and the actual Cmm structure determine
+our translation. No general effectful ordering claim is made.
+
+## Experiment 04: structured control flow
+
+`Ccmpi` preserves its predicate (`Ceq`, `Cne`, `Clt`, `Cgt`, `Cle`, `Cge`)
+as an operation attribute. It compares signed machine words, yielding raw 0/1
+of machine type `Int`. The current `condbr` rule requires a scalar `Int`
+condition: zero selects else, any nonzero word selects then. It does not test
+for the tagged source boolean values 1/3.
+
+For each `Cifthenelse`, the condition is lowered before allocating its arm and
+merge blocks; the condition itself may create a CFG. Each arm starts with the
+same persistent lexical environment. Lowering an arm can end in an inner merge,
+so phi incoming labels are captured **after** recursively lowering each arm.
+Both arm exits emit `br merge`. In value context the merge gets one phi; in
+discarded context it gets none. Constants and parameters can be phi inputs
+without copies. There is no phi simplification or branch optimization pass.
+
+Phi machine types follow the pinned compiler's `Cmm.lub_component`:
+Int/Int → Int, Val/Val → Val, Int/Val → Val. This is a machine-type join and
+emits no conversion. Unsupported components and value-producing void fail.
+The source-level type of a phi is not inferred or annotated.
+
+Cifthenelse child paths are 0 = condition, 1 = then, 2 = else. The conditional
+terminator preserves the final debug field; the then/else entry blocks preserve
+their respective debug fields; the merge block and phi preserve the final field.
+Blocks are printed in deterministic allocation order, not execution order.
+An incoming block or definition may print later while still dominating its use
+on the appropriate path. Straight-line outputs use the same explicit machine metadata as CFG outputs.
+
+Conditional expressions inside `Cop` operands use the existing right-to-left
+traversal. This serializes their CFGs before the containing operation, preserving
+operand positions. General effectful instruction-selection scheduling remains
+outside the supported subset. The compiler may also encode source conditionals
+using `Ccatch`/`Cexit`; those forms are explicitly rejected, with a real boundary
+fixture saved under Experiment 04.
+
+## Explicit machine-type notation
+
+SSA prints each definition's existing Cmm machine type as `{mach_type: int}`
+or `{mach_type: val}`, including parameters, phi results and function result
+annotations. This is a presentation rule; it changes neither type derivation
+nor operations. A `Ccmpi` result therefore has `{mach_type: int}` even though
+the source comparison is boolean. No `semantic_type` field is generated yet.
+
+## Validation
+
+Parameters must have distinct compiler identities. Temporaries must have one
+definition; each ordinary use must be dominated by its definition, and local uses must follow it. Every supported operation has two scalar
+integer-register operands (`Val` or `Int`) and an `Int` result. The returned
+operand must exist and match the derived result type. Each block has exactly one `ret`, `br` or `condbr` terminator in its ADT.
+Targets must exist, all blocks must be reachable, and entry has no predecessor.
+Phi incoming labels must cover the predecessor set exactly once; values must
+be available at those predecessor exits and their joined type must equal the
+phi type. Conditions must have machine type `Int`. Dominance is checked by a
+fixed-point computation, without a general SSA-reconstruction algorithm.
+There is no nullable terminator or instruction position after it. Invalid/unsupported SSA fails before rendering.
+
+The tests independently evaluate the input Cmm and output SSA with `Int64.add`,
+`Int64.mul` and signed `Int64.shift_right`. Arithmetic wraps modulo 2^64;
+`Casr` sign-extends and does not perform logical right shift. They compare both
+against a harness linked with the stock native compilation of `example.ml`.
+Using OCaml `int` for the machine-word interpreter would incorrectly lose the
+64th bit, so only source inputs and native results use OCaml `int`.
+
+The algebra explains all tagged inputs: for `T(n) = 2n + 1`,
+`T(x) + T(y) - 1 = 2(x+y) + 1 (mod 2^64)`. OCaml source addition wraps modulo
+2^63; tagging maps that wraparound to the same 64-bit word. The concrete test
+suite supplements this argument with boundary cases and seeded samples; it is
+not an exhaustive enumeration or a whole-module proof.
+
+For Experiment 03, let `s` be the source-width wrapped sum `x+y`. The definition
+produces `T(s)` once. The body computes `(T(s)-1) * Casr(T(s),1) + 1`, hence
+`2s*s+1 (mod 2^64)`: exactly the tagged, source-width wrapped square. Reusing the
+result preserves the explicit sharing in Cmm. Direct lexical tests also check
+constant/parameter aliases and preservation of an unused defining computation.
+
+For Experiment 02, let `a` and `b` be the source-width wrapped sums `x+y` and
+`y+z`. The left factor is `T(a)-1 = 2a (mod 2^64)`, constructed directly as
+`T(x)+T(y)-2`. The right factor is `Casr(T(b),1) = b`, interpreted as a signed
+word. The final machine result is `2ab+1 (mod 2^64)`, which equals the tag of
+the native 63-bit wrapped product. Tests cover overflow in both sums and the
+product, as well as negatives and zeros.
+
+An arithmetic-vs-logical shift mistake could be masked in this expression:
+the alternative results differ by 2^63 for a negative input shifted by one,
+and multiplying by the even left factor removes that difference modulo 2^64.
+Therefore the suite checks signed shifts independently, including literal
+counts 0, 1 and 63, as well as the original `Casr` constructor and operand order.
+
+For Experiment 04, tests record executed `Cop` paths and conditional decisions
+in both interpreters. Matching these traces checks evaluation order and absence
+of speculation into untaken branches, beyond result equality. Every retained
+conditional edge is exercised. All six signed comparison predicates and mixed
+Val/Int joins are covered by actual source examples. See the
+[experiment report](../experiments/04_conditionals/README.md) for counts,
+worked examples and the explicit `Ccatch` boundary.
+
+## Experiment 05 — direct scalar calls
+
+`Capply` is now supported with its original result-machtype payload (`Int` or
+`Val`) and a leading direct `Cconst_symbol` operand. SSA stores that callee as
+`Symbol (name, debug)` and prints `@name`; it is not a source type or an opcode.
+Arguments are lowered right to left with positions preserved. The resulting
+instruction retains `Capply`, call debug/path and result type. Calls compose
+with existing bindings, operations and phi joins; tail-position calls emit
+`Capply` plus `ret`. No new control-flow opcode is needed.
+
+Symbols are rejected outside callee position. Indirect calls and void/float/
+multi-component results remain unsupported. Symbol resolution and cross-function
+arity validation are not part of the single-function SSA validator. See the
+[Experiment 05 report](../experiments/05_direct_calls/README.md) for actual
+source, artifacts, rules, validation and the discarded-call boundary. Earlier
+sections describe the supported subset before this extension.
+
+## Experiment 06 — boolean values and static exits
+
+Current additions: `Csubi` (64-bit modular subtraction) and `Clsl` (left shift,
+literal counts 0..63), both returning machine `Int`. Source false/true are
+machine 1/3, while comparison conditions use 0/1. Preserve all tagging and
+false-value comparisons in actual Cmm; do not infer source boolean annotations.
+
+Support `Ccatch (Nonrecursive, [(id, [], handler, dbg)], body)` and argument-free
+`Cexit`. Ccatch scopes an original handler identity over the body; Cexit emits
+`br` to its handler and supplies no value or fallthrough. Nonrecursive handlers
+see the outer static-handler environment and the catch's lexical environment.
+Paths use catch body=0 and handler=1. Empty handler lists delegate to their body.
+Multiple/recursive/parameterized/unreferenced handlers remain explicitly rejected.
+
+Conditional/catch joins now collect only returning predecessors. Two returning
+paths merge with phi, one returns its operand through the merge, and zero
+returning paths remove only the untouched reserved merge and propagate the
+no-fallthrough signal. No computations are discarded. Existing returning-only
+conditional behavior and machine-type joins are preserved. Static jumps reuse
+existing structural SSA operations; no new arbitrary computation names appear.
+
+See [Experiment 06](../experiments/06_booleans/README.md) for actual Cmm/SSA,
+source references, coverage and limits. Earlier blanket rejections of Ccatch/
+Cexit describe the previous milestones; the explicit subset above supersedes
+them. Runtime exception handlers remain unsupported.
+
+## Experiment 07 — dynamic tuples
+
+Supported additions: `Cconst_natint` becomes a native-width constant operand;
+`Calloc` preserves a literal tag-0 header and at least two fields, producing Val;
+`Cadda` preserves word-aligned nonnegative literal offsets, producing Addr;
+`Cload (Word_val, mutability)` preserves its attributes and produces Val.
+Calloc initialization is atomic at this research-IR level; no new stores are
+invented. Source heap tuples are not nonempty Cmm Ctuple expressions.
+
+Addr is now admitted for intermediate address definitions and load/address
+operands, with operation-specific checks. It is rejected in ordinary arithmetic,
+call arguments, tuple fields and joins; lowering rejects derived-address returns.
+Cconst_natint preserves nativeint/debug internally and renders a decimal literal.
+The test-only abstract heap models successful allocation and reads, not GC or
+mutation. Static tuple constants still require unsupported data-symbol resolution.
+See [Experiment 07](../experiments/07_tuples/README.md) for source-grounded rules,
+examples, native validation and explicit limitations. Earlier subset descriptions
+are superseded only by these additions.
+
+## Experiment 08 — integer matching and recursion (revised order)
+
+Recursive and mutually recursive functions use unchanged direct Capply symbols.
+`Ssa_program.check_closed` adds an optional group check: register all functions,
+reject duplicate/unresolved symbols and check argument counts. It admits cycles;
+it neither unrolls functions nor infers source/ABI types. Single-function lowering
+remains available. Tail calls use ordinary Capply/control flow; constant-stack
+execution is not guaranteed by this research IR/interpreter.
+
+Ccmpa is now supported with its original predicate and unsigned machine-word
+comparison semantics, returning Int. It is needed for integer-match range checks;
+replacing it with signed Ccmpi would mishandle negative inputs.
+
+Cswitch lowers its selector once, creates one block per case-array entry and a
+merge, and emits structural Switch with targets[k] = case_label[index[k]].
+Repeated entries share blocks. Only returning case exits become phi predecessors;
+static exits continue through existing handlers. Selector path=0, case N path=N+1.
+Switch/case debug metadata is retained. Cmm has no default switch arm; retain the
+surrounding bounds-check decision tree. Validators check nonempty tables, valid
+indices/targets, selector Int, reachability, dominance and phi predecessors.
+Unreferenced case entries and unsupported void-case forms remain outside the
+validated lowering subset. Selector range is checked dynamically in test
+interpreters, not proven by the SSA validator.
+
+See [the main factorial report](../experiments/08_integer_matching_recursion/README.md)
+and its ten separate case folders. Earlier statements deferring all switches or
+recursive calls are superseded by this explicit subset. Nonexhaustive-match
+exceptions, captured recursive closures and ADT/list matching remain deferred.
+
+## Experiment 09 — regular records (deferred roadmap feature)
+
+Regular boxed records reuse tag-0 Calloc, Cadda and Cload Word_val. The allocation
+subset now accepts one or more fields, not just the two-or-more required for
+tuples. The literal native-width header must exactly equal field_count << 10;
+zero fields and nonzero tags remain rejected. Existing result/operand machine
+types, address restrictions, call handling and CFG joins are unchanged.
+
+Record projection and destructuring follow actual field offsets/loads. Small
+functional updates in the fixture create fresh allocations and preserve the
+old record. Source field names and record type names are not invented as Cmm
+attributes or SSA opcodes. An explicit unboxed single-field record lowers to
+its payload with no allocation. Mutable assignment, float-only representation,
+static constants and large update paths requiring copies/stores remain outside
+the validated subset. The human-only Typedtree inspector displays declarations,
+record construction, access and patterns; no semantic annotations are added.
+
+See [Experiment 09](../experiments/09_records/README.md) and its eleven separate
+cases, including actual Cmm/SSA and native validation. The tuple test heap is
+shared by both suites through aggregate_heap_support; production translation
+uses no interpreter heap. Existing descriptions of the two-field minimum are
+historical and superseded by the nonempty tag-0 block rule above.

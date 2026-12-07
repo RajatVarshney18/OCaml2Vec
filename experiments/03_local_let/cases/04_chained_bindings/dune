@@ -1,0 +1,3 @@
+(library
+ (name let_case_04_chained_bindings)
+ (modules example))
