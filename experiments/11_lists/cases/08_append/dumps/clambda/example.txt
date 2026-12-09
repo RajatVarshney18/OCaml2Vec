@@ -1,0 +1,18 @@
+
+clambda:
+(seq
+  (let
+    (clos/279
+       (closure 
+         (fun camlExample__append_267 2  left/268 right/269
+           (if (isint left/268) right/269
+             (makeblock 0 (field 0 left/268)
+               (apply* camlExample__append_267  (field 1 left/268) right/269)))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/279 0)))
+  (let
+    (compute/272
+       (closure 
+         (fun camlExample__compute_272 2  _x/274 xs/275
+           (apply* camlExample__append_267  xs/275 xs/275)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/272))
+  0)

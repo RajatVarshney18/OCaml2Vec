@@ -1,0 +1,29 @@
+
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__3":
+ addr "camlExample__compute_267"
+ int 72057594037927941)
+(data int 1792 global "camlExample" "camlExample": int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:2,12-50} camlExample__compute_267 (xs/269: val)
+ (if (and xs/269 1)
+   (raise_notrace{example.ml:2,17-50}
+     (alloc{example.ml:2,17-50} 2048 "caml_exn_Match_failure"
+       "camlExample__2"))
+   (load_mut val xs/269)))
+
+(data int 3840 "camlExample__2": addr "camlExample__1" int 5 int 35)
+(data int 3068 "camlExample__1": string "example.ml" skip 5 byte 5)
+(function camlExample__entry ()
+ (let compute/267 "camlExample__3"
+   (store val(root-init) "camlExample" compute/267))
+ 1)
+
+(data)

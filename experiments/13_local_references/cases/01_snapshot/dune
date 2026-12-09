@@ -1,0 +1,1 @@
+(library (name local_ref_01_snapshot) (modules example))

@@ -1,0 +1,18 @@
+
+clambda:
+(seq
+  (let
+    (clos/279
+       (closure 
+         (fun camlExample__contains_267:int 2  x/268[int] param/271
+           (if (isint param/271) 0
+             (|| (== (field 0 param/271) x/268)
+               (apply* camlExample__contains_267  x/268 (field 1 param/271))))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/279 0)))
+  (let
+    (compute/272
+       (closure 
+         (fun camlExample__compute_272:int 2  x/274[int] xs/275
+           (apply* camlExample__contains_267  x/274 xs/275)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/272))
+  0)

@@ -55,9 +55,9 @@ let () =
   bad "reserved runtime tag" (Cop(Calloc,[c 2294;c 1;c 3],d));
   bad "static tuple symbol" (Cconst_symbol("constant_tuple",d));
   bad "misaligned offset" (Cop(Cadda,[c 1;c 3],d));
-  bad "unsupported load chunk" (Cop(Cload(Word_int,Mutable),[c 1],d));
+  bad "unsupported load chunk" (Cop(Cload(Byte_signed,Mutable),[c 1],d));
   let ir=List.find(fun f->String.starts_with ~prefix:"camlExample__second_" f.Ssa.symbol) irs in
   let address=List.hd ir.entry.instructions in
   reject "derived address in arithmetic" (fun()->Ssa_validate.check {ir with entry={ir.entry with instructions=ir.entry.instructions @
-    [Ssa.{result=999;opcode=Caddi;operands=[Value(Temporary address.result);Constant(1,d)];machine_type=Cmm.typ_int;debug=d;cmm_path=[]}]}});
+    [Ssa.{result=Some 999;opcode=Caddi;operands=[Value(Temporary (Option.get address.result));Constant(1,d)];machine_type=Cmm.typ_int;debug=d;cmm_path=[]}]}});
   Printf.printf "PASS: 12100 native/Cmm/SSA structural-value comparisons; full operation/debug paths and execution order; allocation counts; 6 rejection checks.\n"

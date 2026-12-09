@@ -25,6 +25,7 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
   let env = List.fold_left2 (fun env (v, _) n ->
     Backend_var.Map.add (Backend_var.With_provenance.var v) n env)
       Backend_var.Map.empty f.fun_args values in
+  let locals = ref Backend_var.Map.empty in
   let rec eval env path = function
     | Cmm.Ccatch (Nonrecursive, [(id, params, handler, _)], body) ->
         (try eval env (path @ [0]) body with Static_exit (target, values) when target = id ->
@@ -40,7 +41,13 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
         raise (Static_exit (id, arguments 0 args))
     | Cmm.Cconst_natint (n,_) -> Int64.of_nativeint n
     | Cmm.Cconst_int (n, _) -> Int64.of_int n
-    | Cvar v -> Backend_var.Map.find v env
+    | Cvar v -> (match Backend_var.Map.find_opt v !locals with Some cell -> !cell | None -> Backend_var.Map.find v env)
+    | Clet_mut (binding,_,definition,body) ->
+        let value=eval env (path@[0]) definition in
+        let v=Backend_var.With_provenance.var binding in
+        locals := Backend_var.Map.add v (ref value) !locals;
+        Fun.protect ~finally:(fun()->locals:=Backend_var.Map.remove v !locals)
+          (fun()->eval env (path@[1]) body)
     | Clet (binding, definition, body) ->
         let value = eval env (path @ [0]) definition in
         let v = Backend_var.With_provenance.var binding in
@@ -94,6 +101,22 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
         on_operation path; result
     | _ -> failwith "test Cmm evaluator: unsupported constructor"
   and discard env path = function
+    | Cmm.Cswitch(selector,index,cases,_) ->
+        let word=eval env (path@[0]) selector in
+        require(word>=0L && word<Int64.of_int(Array.length index)) "discarded switch selector outside table";
+        let n=index.(Int64.to_int word) in discard env (path@[n+1]) (fst cases.(n))
+    | Cmm.Cassign(v,rhs) -> let value=eval env (path@[0]) rhs in
+        (Backend_var.Map.find v !locals) := value
+    | Clet_mut(binding,_,definition,body) ->
+        let value=eval env (path@[0]) definition in
+        let v=Backend_var.With_provenance.var binding in
+        locals := Backend_var.Map.add v (ref value) !locals;
+        Fun.protect ~finally:(fun()->locals:=Backend_var.Map.remove v !locals)
+          (fun()->discard env (path@[1]) body)
+    | Cmm.Cop ((Cstore _ as op), [address;value], _) ->
+        let value=eval env (path@[1]) value in
+        let address=eval env (path@[0]) address in
+        ignore(memory op [address;value]); on_operation path
     | Cmm.Ctuple [] -> ()
     | Csequence (first, second) ->
         discard env (path @ [0]) first; discard env (path @ [1]) second
@@ -128,7 +151,7 @@ let ssa_eval ?(memory = fun _ _ -> failwith "no SSA memory model") ?(call = fun 
     List.iter (fun (id, value) -> Hashtbl.replace temps id value) phi_values;
     List.iter (fun (i : Ssa.instruction) ->
       let result = match i.opcode, i.operands with
-        | (Cmm.Calloc | Cadda | Cload _) as op, args -> memory op (List.map operand args)
+        | (Cmm.Calloc | Cadda | Cload _ | Cstore _) as op, args -> memory op (List.map operand args)
         | Cmm.Capply _, Symbol (name,_) :: args -> call name (List.map operand args)
         | Cmm.Cand, [a; b] -> Int64.logand (operand a) (operand b)
         | Cmm.Csubi, [a; b] -> Int64.sub (operand a) (operand b)
@@ -145,7 +168,7 @@ let ssa_eval ?(memory = fun _ _ -> failwith "no SSA memory model") ?(call = fun 
               | Cgt -> cmp > 0 | Cle -> cmp <= 0 | Cge -> cmp >= 0 in
             if truth then 1L else 0L
         | _ -> failwith "test SSA evaluator: unsupported opcode" in
-      Hashtbl.replace temps i.result result;
+      Option.iter (fun id -> Hashtbl.replace temps id result) i.result;
       on_operation i.cmm_path) block.instructions;
     let goto target = execute (steps + 1) block.label
         (List.find (fun (b : Ssa.block) -> b.label = target) (Ssa.all_blocks f)) in

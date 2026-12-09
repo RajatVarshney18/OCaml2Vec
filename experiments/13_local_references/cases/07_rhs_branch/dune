@@ -1,0 +1,1 @@
+(library (name local_ref_07_rhs_branch) (modules example))

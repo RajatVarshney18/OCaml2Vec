@@ -1,0 +1,32 @@
+Typedtree module Example (inspection only)
+Tstr_value Recursive
+  Tpat_var contains_267 : int -> int list -> bool
+    Texp_function parameter x_268 : int -> int list -> bool
+      Tpat_alias x_268 : int
+        Tpat_any : int
+      Texp_function parameter param_271 : int list -> bool
+        Tpat_construct []
+        Texp_construct false : bool
+        Tpat_construct ::
+          Tpat_var head_269 : int
+          Tpat_var tail_270 : int list
+        Texp_apply : bool
+          Texp_ident Stdlib.|| : bool -> bool -> bool
+          Texp_apply : bool
+            Texp_ident Stdlib.= : int -> int -> bool
+            Texp_ident head : int
+            Texp_ident x : int
+          Texp_apply : bool
+            Texp_ident contains : int -> int list -> bool
+            Texp_ident x : int
+            Texp_ident tail : int list
+Tstr_value Nonrecursive
+  Tpat_var compute_272 : int -> int list -> bool
+    Texp_function parameter x_274 : int -> int list -> bool
+      Tpat_var x_274 : int
+      Texp_function parameter xs_275 : int list -> bool
+        Tpat_var xs_275 : int list
+        Texp_apply : bool
+          Texp_ident contains : int -> int list -> bool
+          Texp_ident x : int
+          Texp_ident xs : int list

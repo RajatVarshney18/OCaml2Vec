@@ -1,0 +1,2 @@
+val length : 'a list -> int
+val compute : 'a -> 'b list -> int

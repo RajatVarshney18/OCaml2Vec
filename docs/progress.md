@@ -290,3 +290,28 @@ fixtures reject explicitly. Dune build/runtest pass; 121 earlier saved SSA files
 remain byte-identical. Full artifacts and explanations are under
 experiments/10_algebraic_data_types. No semantic enrichment or embeddings.
 Stopped for review; subsequent features are not implemented.
+
+## 2026-12-09 — Experiment 11 completed: lists
+
+Added the next approved milestone after variants: a minimal prepend source and
+11 separate cases for literals, head/tail, length, sum, map-by-addition, reverse,
+append, filtering, nested patterns and short-circuit search. Existing production
+lowering already handles all observed Cmm; no new opcode or semantic annotation.
+Added list-specific test heap traversal, allocation/freshness/sharing checks,
+native sharing assertions and reproducible artifact generation. All 13,200 new
+native/Cmm/SSA comparisons pass (113,654 overall), including lists of length 0..128
+and tagged integer boundaries. Two real unsupported fixtures reject explicitly.
+Dune build/runtest pass. 146 earlier saved SSA files remain byte-identical.
+Stopped for review; mutable references and subsequent features remain deferred.
+
+## 2026-12-09 — Experiment 12 completed: heap-backed integer references
+
+Implemented a minimal update function and 11 separate cases. Added result-free
+ordered effects, Cstore Word_val/Word_int Assignment, Cload Word_int and discarded
+void direct Capply. Kept original opcode attributes and explicit machine types.
+13,200 new native/Cmm/SSA result/final-state comparisons pass (126,854 overall),
+including aliases, stores in branches/operands, unit returns and effectful calls.
+177 earlier saved SSA files remain unchanged. Two real boundaries reject local
+reference promotion and caml_modify. Former record-store/discarded-call fixtures
+are now supported and have additional Cmm/SSA checks. Dune build/runtest pass.
+Stopped for review; remaining reference forms and closures are deferred.

@@ -17,7 +17,7 @@ let () =
     | [a; b] -> a, b | _ -> failwith "expected exactly two instructions" in
   require (i0.opcode = Cmm.Caddi && i1.opcode = Cmm.Caddi
            && i0.cmm_path = [0] && i1.cmm_path = []
-           && i0.result = 0 && i1.result = 1)
+           && i0.result = Some 0 && i1.result = Some 1)
     "opcode, tree path or deterministic ID mismatch";
   let x, y = match f.fun_args with
     | [(x, _); (y, _)] -> Backend_var.With_provenance.var x, Backend_var.With_provenance.var y

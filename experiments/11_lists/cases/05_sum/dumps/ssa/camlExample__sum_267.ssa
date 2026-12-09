@@ -1,0 +1,18 @@
+define @camlExample__sum_267(%param_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Cand %param_270, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: addr} = Cadda %param_270, 8
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: val} = Capply @camlExample__sum_267, %t2
+    %t4 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_270
+    %t5 {mach_type: int} = Caddi %t4, %t3
+    %t6 {mach_type: int} = Caddi %t5, -1
+    br b3
+b3:
+    %t7 {mach_type: int} = phi [b1: 1], [b2: %t6]
+    ret %t7
+}

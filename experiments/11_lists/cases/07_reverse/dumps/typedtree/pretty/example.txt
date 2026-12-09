@@ -1,0 +1,27 @@
+Typedtree module Example (inspection only)
+Tstr_value Recursive
+  Tpat_var reverse_into_267 : 'a list -> 'a list -> 'a list
+    Texp_function parameter acc_268 : 'a list -> 'a list -> 'a list
+      Tpat_var acc_268 : 'a list
+      Texp_function parameter param_271 : 'a list -> 'a list
+        Tpat_construct []
+        Texp_ident acc : 'a list
+        Tpat_construct ::
+          Tpat_var head_269 : 'a
+          Tpat_var tail_270 : 'a list
+        Texp_apply : 'a list
+          Texp_ident reverse_into : 'a list -> 'a list -> 'a list
+          Texp_construct :: : 'a list
+            Texp_ident head : 'a
+            Texp_ident acc : 'a list
+          Texp_ident tail : 'a list
+Tstr_value Nonrecursive
+  Tpat_var compute_272 : 'a -> 'b list -> 'b list
+    Texp_function parameter _x_274 : 'a -> 'b list -> 'b list
+      Tpat_var _x_274 : 'a
+      Texp_function parameter xs_275 : 'a list -> 'a list
+        Tpat_var xs_275 : 'a list
+        Texp_apply : 'a list
+          Texp_ident reverse_into : 'a list -> 'a list -> 'a list
+          Texp_construct [] : 'a list
+          Texp_ident xs : 'a list

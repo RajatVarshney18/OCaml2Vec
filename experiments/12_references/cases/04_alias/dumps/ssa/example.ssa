@@ -1,0 +1,6 @@
+define @camlExample__compute_267(%r_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    Cstore [chunk=Word_val, mode=Assignment] %r_269, %y_270
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %r_269
+    ret %t0
+}

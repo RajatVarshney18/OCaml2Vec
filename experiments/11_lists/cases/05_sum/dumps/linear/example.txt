@@ -1,0 +1,38 @@
+*** Linearized code
+camlExample__sum_267: {example.ml:1,14-64}
+  prologue
+  L101:
+  if param/29[%rax] & 1 == 0 goto L100
+  I/35[%rax] := 1
+  reload retaddr
+  return R/0[%rax]
+  L100:
+  spilled-param/36[s0] := param/29[%rax] (spill)
+  V/30[%rax] := val mut[param/29[%rax] + 8] {example.ml:1,33-45}
+  {spilled-param/36[s0]*}
+  R/0[%rax] := call "camlExample__sum_267" R/0[%rax] {example.ml:1,56-64}
+  V/31[%rbx] := R/0[%rax]
+  param/37[%rax] := spilled-param/36[s0] (reload)
+  V/32[%rax] := val mut[param/37[%rax]] {example.ml:1,33-45}
+  I/33[%rax] := I/33[%rax] + V/31[%rbx] {example.ml:1,49-64}
+  I/34[%rax] := I/34[%rax] + -1 {example.ml:1,49-64}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_271: {example.ml:2,12-26}
+  L103:
+  xs/30[%rax] := R/1[%rbx]
+  tailcall "camlExample__sum_267" R/0[%rax] {example.ml:2,20-26}
+  
+*** Linearized code
+camlExample__entry:
+  L104:
+  clos/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := clos/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

@@ -1,0 +1,17 @@
+(seq
+  (letrec
+    (positives/267
+       (function param/270
+         (if (isint param/270) 0
+           (let
+             (tail/269 =a (field 1 param/270)
+              head/268 =a (field 0 param/270))
+             (if (> head/268 0)
+               (makeblock 0 (int,*) head/268 (apply positives/267 tail/269))
+               (apply positives/267 tail/269))))))
+    (setfield_ptr(root-init) 0 (global Example!) positives/267))
+  (let
+    (compute/271 =
+       (function _x/273 xs/274 (apply (field 0 (global Example!)) xs/274)))
+    (setfield_ptr(root-init) 1 (global Example!) compute/271))
+  0)

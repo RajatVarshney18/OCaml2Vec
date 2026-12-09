@@ -1,0 +1,55 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[1,0+72])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..example.ml[1,0+11])
+          Tpat_var "compute/267"
+        expression (example.ml[1,0+12]..example.ml[1,0+72]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[1,0+12]..example.ml[1,0+19])
+                Tpat_var "default/269"
+              expression (example.ml[1,0+20]..example.ml[1,0+72]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[1,0+20]..example.ml[1,0+22])
+                      Tpat_var "xs/270"
+                    expression (example.ml[1,0+25]..example.ml[1,0+72])
+                      Texp_match
+                      expression (example.ml[1,0+31]..example.ml[1,0+33])
+                        Texp_ident "xs/270"
+                      [
+                        <case>
+                          pattern (example.ml[1,0+39]..example.ml[1,0+41])
+                            Tpat_value
+                            pattern (example.ml[1,0+39]..example.ml[1,0+41])
+                              Tpat_construct "[]"
+                              []
+                              None
+                          expression (example.ml[1,0+45]..example.ml[1,0+52])
+                            Texp_ident "default/269"
+                        <case>
+                          pattern (example.ml[1,0+55]..example.ml[1,0+64])
+                            Tpat_value
+                            pattern (example.ml[1,0+55]..example.ml[1,0+64])
+                              Tpat_construct "::"
+                              [
+                                pattern (example.ml[1,0+55]..example.ml[1,0+59])
+                                  Tpat_var "head/271"
+                                pattern (example.ml[1,0+63]..example.ml[1,0+64])
+                                  Tpat_any
+                              ]
+                              None
+                          expression (example.ml[1,0+68]..example.ml[1,0+72])
+                            Texp_ident "head/271"
+                      ]
+                ]
+          ]
+    ]
+]
+

@@ -1,0 +1,1 @@
+PASS 09_fresh_escape: 1100 native/Cmm/SSA results and final cell states; operation/branch/write traces; allocation/store counts; exact opcode attributes and paths; void stores have no result.

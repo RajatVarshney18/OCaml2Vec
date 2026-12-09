@@ -1,0 +1,10 @@
+(seq
+  (let (make/267 = (function x/269 never_inline (makemutable 0 x/269)))
+    (setfield_ptr(root-init) 0 (global Example!) make/267))
+  (let
+    (compute/270 =
+       (function x/272[int] y/273[int]
+         (let (r/274 = (apply (field 0 (global Example!)) x/272))
+           (seq (setfield_imm 0 r/274 (+ (field 0 r/274) y/273)) r/274))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/270))
+  0)

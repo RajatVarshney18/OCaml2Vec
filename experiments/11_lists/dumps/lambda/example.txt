@@ -1,0 +1,4 @@
+(seq
+  (let (make/267 = (function x/269 xs/270 (makeblock 0 x/269 xs/270)))
+    (setfield_ptr(root-init) 0 (global Example!) make/267))
+  0)

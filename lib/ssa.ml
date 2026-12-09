@@ -8,7 +8,7 @@ type parameter = {
   machine_type : Cmm.machtype;
 }
 type instruction = {
-  result : int;
+  result : int option; (* None for zero-component effect instructions. *)
   opcode : Cmm.operation;
   operands : operand list;
   machine_type : Cmm.machtype;

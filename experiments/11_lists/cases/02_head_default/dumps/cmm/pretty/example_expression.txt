@@ -1,0 +1,11 @@
+Cifthenelse (
+  Cop (Cand,
+    [Cvar xs/270; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cvar default/269,
+  dbg,
+  Cop (Cload (Word_val, Mutable),
+    [Cvar xs/270],
+    dbg),
+  dbg)

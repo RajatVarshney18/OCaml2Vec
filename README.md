@@ -1,6 +1,6 @@
 # OCaml2Vec
 
-Experiments 01–10 are implemented and validated using the existing **OCaml 4.14.2,
+Experiments 01–12 are implemented and validated using the existing **OCaml 4.14.2,
 non-Flambda, amd64** compiler. [OCaml2Vec_PROJECT.md](docs/OCaml2Vec_PROJECT.md)
 is the authoritative specification; it has not been changed.
 
@@ -51,7 +51,7 @@ See the
 [opcode vocabulary](docs/opcode_vocabulary.md), and
 [pinned compiler references](docs/compiler_sources.md).
 
-The current milestone stops after Experiment 10 (ordinary algebraic data types). Further features, semantic type enrichment and
+The current milestone stops after Experiment 12 (heap-backed integer references). Further features, semantic type enrichment and
 embeddings require further researcher approval.
 
 For a compact nested-constructor view of each selected Cmm body, open
@@ -103,3 +103,16 @@ with a small main example and [nine separate cases](experiments/10_algebraic_dat
 It adds Cand and generalizes constructor allocation tags, unsigned header-byte
 loads and static-handler arguments. All 11,000 new native comparisons pass
 (100,454 overall); 121 earlier saved SSA files remain unchanged. Stop for review.
+
+Experiment 11 implements [lists](experiments/11_lists/README.md) using the existing
+variant, field-access and recursive-call rules. A minimal prepend example and
+[eleven separate cases](experiments/11_lists/cases/WALKTHROUGH.md) cover traversal,
+rebuilding, tail sharing and short circuiting. All 13,200 new native comparisons
+pass (113,654 overall); 146 earlier saved SSA files remain unchanged. Stop for review.
+
+Experiment 12 adds [heap-backed integer references](experiments/12_references/README.md)
+with ordered result-free Cstore/void Capply instructions and Word_int loads for
+incr. [Eleven separate cases](experiments/12_references/cases/WALKTHROUGH.md) cover
+aliasing, control flow, calls and mutations. All 13,200 new native comparisons
+pass (126,854 overall); 177 earlier saved SSA files remain unchanged. Local
+reference promotion and pointer write barriers remain explicit boundaries.

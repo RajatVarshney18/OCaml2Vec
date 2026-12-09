@@ -55,7 +55,9 @@ let check (f : Ssa.func) =
     Hashtbl.add definitions result (label, position, ty) in
   List.iter (fun (b : Ssa.block) ->
     List.iter (fun (p : Ssa.phi) -> define b.label (-1) p.result p.machine_type) b.phis;
-    List.iteri (fun n (i : Ssa.instruction) -> define b.label n i.result i.machine_type)
+    List.iteri (fun n (i : Ssa.instruction) -> match i.result with
+      | Some result -> define b.label n result i.machine_type
+      | None -> if i.machine_type <> Cmm.typ_void then fail "missing result on value instruction")
       b.instructions) blocks;
   let operand_type label position = function
     | Ssa.Symbol _ -> fail "symbol used as a scalar value"
@@ -90,7 +92,9 @@ let check (f : Ssa.func) =
         | Cmm.Capply _, Ssa.Symbol _ :: args -> args | _ -> i.operands in
       let types = List.map (operand_type b.label n) values in
       let valid = match i.opcode, types with
-        | Cmm.Cload ((Word_val | Byte_unsigned),_), [address] -> address = Cmm.typ_val || address = Cmm.typ_addr
+        | Cmm.Cload ((Word_val | Word_int | Byte_unsigned),_), [address] -> address = Cmm.typ_val || address = Cmm.typ_addr
+        | Cstore ((Word_val | Word_int), _), [address; value] ->
+            (address = Cmm.typ_val || address = Cmm.typ_addr) && scalar value
         | Cadda, [base; offset] -> (base = Cmm.typ_val || base = Cmm.typ_addr) && offset = Cmm.typ_int
         | _ -> List.for_all scalar types in
       if not valid then fail "operation operand machine type mismatch";

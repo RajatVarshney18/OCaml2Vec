@@ -52,7 +52,7 @@ let () =
   require (List.length ssa.entry.instructions = expected_ops) "missing or duplicated computation";
   let seen = Hashtbl.create 16 in
   List.iteri (fun n (i : Ssa.instruction) ->
-    require (i.result = n && not (Hashtbl.mem seen i.cmm_path)) "duplicate/noncanonical definition";
+    require (i.result = Some n && not (Hashtbl.mem seen i.cmm_path)) "duplicate/noncanonical definition";
     Hashtbl.add seen i.cmm_path ();
     match Hashtbl.find nodes i.cmm_path with
     | Cmm.Cop (op, args, dbg) ->

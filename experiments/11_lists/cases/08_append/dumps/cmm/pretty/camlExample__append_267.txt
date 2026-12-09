@@ -1,0 +1,23 @@
+Cifthenelse (
+  Cop (Cand,
+    [Cvar left/268; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cvar right/269,
+  dbg,
+  Cop (Calloc,
+    [Cconst_natint (2048n, dbg);
+     Cop (Cload (Word_val, Mutable),
+       [Cvar left/268],
+       dbg);
+     Cop (Capply val,
+       [Cconst_symbol ("camlExample__append_267", dbg);
+        Cop (Cload (Word_val, Mutable),
+          [Cop (Cadda,
+             [Cvar left/268; Cconst_int (8, dbg)],
+             dbg)],
+          dbg);
+        Cvar right/269],
+       dbg)],
+    dbg),
+  dbg)

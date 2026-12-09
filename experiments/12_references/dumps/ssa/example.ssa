@@ -1,0 +1,9 @@
+define @camlExample__update_267(%r_269 {mach_type: val}, %delta_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %r_269
+    %t1 {mach_type: int} = Caddi %t0, %delta_270
+    %t2 {mach_type: int} = Caddi %t1, -1
+    Cstore [chunk=Word_val, mode=Assignment] %r_269, %t2
+    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %r_269
+    ret %t3
+}

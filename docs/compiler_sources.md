@@ -146,3 +146,45 @@ Inspected the locally installed upstream 4.14.2 sources under
 
 Actual stock Cmm fixtures cover immediate/block tests, tag switches, payload
 loads, shared handler arguments, inline-record layouts and explicit unboxing.
+
+## Experiment 11 — source audit for lists
+
+Verified the existing compiler with ocamlopt -version/-config: upstream 4.14.2,
+non-Flambda, amd64 Linux, 64-bit words and 63-bit integers. Inspected the pinned
+local sources under ~/.opam/4.14.2/.opam-switch/sources/ocaml-base-compiler.4.14.2/:
+
+- typing/predef.ml:216–220 declares list as the variant with [] (no arguments)
+  and :: (element, recursive list) constructors.
+- lambda/translcore.ml:328–352 lowers constant constructors to integers and block
+  constructors to static constants or Pmakeblock; lists use this same path.
+- asmcomp/cmmgen.ml:460–462 handles Pmakeblock, using the actual constructor tag
+  and ordered payload operands. No separate list-specific Cmm opcode is involved.
+- asmcomp/cmm_helpers.ml:622–628 maps field zero to the base pointer and field n
+  to base+n*size_addr, then Cload Word_val. On this target tail offset is 8.
+- The existing selectgen operand-order and direct-call rules apply unchanged.
+  Actual fixtures confirm Cand for empty checks, recursive Capply and Calloc
+  placement before/after recursion as appropriate.
+
+The static-list boundary confirms returned Cconst_symbol; the partial-match
+boundary confirms Craise. Neither is silently replaced by a supported operation.
+
+## Experiment 12 — pinned source audit for reference effects
+
+The existing OCaml 4.14.2 non-Flambda amd64 setup is retained. Source files under
+~/.opam/4.14.2/.opam-switch/sources/ocaml-base-compiler.4.14.2/ were inspected:
+
+- asmcomp/cmm.mli: Cstore carries memory_chunk and initialization_or_assignment;
+  Clet_mut/Cassign are separate expression constructors.
+- lambda/lambda.mli: Assignment, Heap_initialization and Root_initialization
+  are distinct; this milestone accepts Assignment stores only.
+- asmcomp/selectgen.ml: oper_result_type maps Cstore to typ_void, Word_int loads
+  to Int, Word_val loads to Val and Capply to its original result payload.
+- asmcomp/cmm_helpers.ml:630–631 set_field emits Cstore; 2130–2137 offsetref
+  uses Word_int load/store and twice the source increment; 2189–2209 assignment_kind
+  and setfield distinguish immediate stores from caml_modify/caml_initialize.
+- lambda/simplif.ml:27 onward eliminate_ref converts suitable local references
+  to mutable variables/assignments. The actual promoted-local fixture contains
+  Clet_mut and Cassign; it remains unsupported rather than reconstructed as a cell.
+
+Actual reference fixtures ground void direct-call support: the set body returns
+unit (machine 1), but its discarded call uses a zero-component Capply result.

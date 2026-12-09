@@ -13,6 +13,10 @@ let rec expression indent path expr =
       line "Csequence (arg0 = discarded first, arg1 = second)";
       expression (indent + 2) (path @ [0]) first;
       expression (indent + 2) (path @ [1]) second
+  | Clet_mut(binding,ty,definition,body) ->
+      line "Clet_mut %a: %a" Backend_var.With_provenance.print binding Printcmm.machtype ty;
+      expression (indent+2) (path@[0]) definition; expression (indent+2) (path@[1]) body
+  | Cassign(v,rhs) -> line "Cassign %a" Backend_var.print v; expression (indent+2) (path@[0]) rhs
   | Clet (binding, definition, body) ->
       line "Clet %a (arg0 = definition, arg1 = body)"
         Backend_var.With_provenance.print binding;

@@ -1,0 +1,18 @@
+
+clambda:
+(seq
+  (let
+    (clos/278
+       (closure 
+         (fun camlExample__sum_267:int 1  param/270
+           (if (isint param/270) 0
+             (+ (field 0 param/270)
+               (apply* camlExample__sum_267  (field 1 param/270))))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/278 0)))
+  (let
+    (compute/271
+       (closure 
+         (fun camlExample__compute_271:int 2  _x/273 xs/274
+           (apply* camlExample__sum_267  xs/274)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/271))
+  0)

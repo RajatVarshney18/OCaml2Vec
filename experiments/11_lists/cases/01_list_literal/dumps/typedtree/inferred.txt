@@ -1,0 +1,1 @@
+val compute : int -> 'a -> int list

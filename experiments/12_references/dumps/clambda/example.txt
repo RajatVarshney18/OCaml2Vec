@@ -1,0 +1,11 @@
+
+clambda:
+(seq
+  (let
+    (update/267
+       (closure 
+         (fun camlExample__update_267:int 2  r/269 delta/270[int]
+           (seq (setfield_imm 0 r/269 (+ (field 0 r/269) delta/270))
+             (field 0 r/269))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) update/267))
+  0)

@@ -354,3 +354,42 @@ recursive handlers remain unsupported. Existing argument-free behavior is unchan
 See [Experiment 10](../experiments/10_algebraic_data_types/README.md) and its nine
 separate cases for memory layouts, tag-sensitive validation and explicit limits.
 Semantic enrichment, embeddings and subsequent features remain deferred.
+
+## Experiment 11 — lists
+
+Lists reuse the existing ordinary-variant and recursive-call rules; production
+lowering and the opcode vocabulary are unchanged. On the pinned target, [] is
+immediate 1, while a cons cell is Calloc with header 2048 and head/tail fields.
+Cand xs,1 distinguishes the two constructors for valid list inputs. Head is
+Cload Word_val at offset 0; tail is Cload Word_val at offset 8 via Cadda.
+No tag-byte read is needed for the sole block constructor. Source element/list
+types are not inferred from these operations or machine Val annotations.
+
+Existing right-to-left operand evaluation, conditionals/phis, Capply recursion
+and static exits handle traversal, reconstruction and short circuiting. Tests
+add a list view over the abstract heap, check fresh rebuilt spines and shared
+tails, and compare native/Cmm/SSA results and traces. Source tail recursion still
+does not promise constant-stack execution in the custom SSA interpreter.
+See [Experiment 11](../experiments/11_lists/README.md) and its eleven separate cases.
+Static list constants and nonexhaustive-match exceptions are explicit boundaries;
+higher-order callbacks and later roadmap features remain deferred.
+
+## Experiment 12 — heap-backed integer references and ordered effects
+
+Cstore Word_val/Word_int Assignment is supported in discarded effect context.
+Its original address/value order and right-to-left evaluation are preserved;
+result type is Cmm.typ_void. Ssa.instruction.result is now an optional ID, with
+None for stores and void direct Capply. Effects remain in the ordered block
+instruction list, consume no temporary IDs, and cannot be scalar operands.
+The validator enforces result presence/type, arity, address type and dominance.
+Scalar calls keep their prior text; void calls print without a result definition.
+Cload Word_int is added (Int result) for incr; its load/store chunks and mode
+are preserved. Csequence and discarded conditionals compose these effects.
+
+This is ordinary value SSA with ordered memory effects, not Memory SSA or an
+alias-aware optimization pass. No load/store reordering or elimination is done.
+The old record assignment and discarded-call boundaries are now supported by
+these rules. Clet_mut/Cassign promotion and Cextcall caml_modify write barriers
+remain explicit limits, as do initialization stores and general void functions.
+See [Experiment 12](../experiments/12_references/README.md) and its eleven cases.
+No semantic annotations or embeddings were added; stop for researcher review.

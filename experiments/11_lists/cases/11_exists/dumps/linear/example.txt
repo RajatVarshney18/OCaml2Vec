@@ -1,0 +1,36 @@
+*** Linearized code
+camlExample__contains_267: {example.ml:1,17-101}
+  prologue {example.ml:1,17-101}
+  L102: {example.ml:1,17-101}
+  {x/29[%rax]* param/30[%rbx]*}
+  poll call {example.ml:1,17-101}
+  if param/30[%rbx] & 1 == 0 goto L101
+  I/34[%rax] := 1
+  reload retaddr
+  return R/0[%rax]
+  L101:
+  V/31[%rdi] := val mut[param/30[%rbx]] {example.ml:3,4-16}
+  if V/31[%rdi] ==s x/29[%rax] goto L100
+  V/32[%rbx] := val mut[param/30[%rbx] + 8] {example.ml:3,4-16}
+  tailcall "camlExample__contains_267" R/0[%rax] R/1[%rbx] {example.ml:3,32-47}
+  L100:
+  I/33[%rax] := 3
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_272: {example.ml:4,12-32}
+  L106: {example.ml:4,19-32}
+  tailcall "camlExample__contains_267" R/0[%rax] R/1[%rbx] {example.ml:4,19-32}
+  
+*** Linearized code
+camlExample__entry:
+  L107:
+  clos/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := clos/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

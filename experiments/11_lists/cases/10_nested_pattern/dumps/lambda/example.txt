@@ -1,0 +1,11 @@
+(seq
+  (let
+    (compute/267 =
+       (function default/269[int] xs/270 : int
+         (if (isint xs/270) default/269
+           (let
+             (*match*/275 =a (field 1 xs/270) only/271 =a (field 0 xs/270))
+             (if (isint *match*/275) only/271
+               (+ only/271 (field 0 *match*/275)))))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

@@ -1,0 +1,17 @@
+define @camlExample__append_267(%left_268 {mach_type: val}, %right_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Cand %left_268, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: addr} = Cadda %left_268, 8
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: val} = Capply @camlExample__append_267, %t2, %right_269
+    %t4 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %left_268
+    %t5 {mach_type: val} = Calloc 2048, %t4, %t3
+    br b3
+b3:
+    %t6 {mach_type: val} = phi [b1: %right_269], [b2: %t5]
+    ret %t6
+}

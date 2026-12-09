@@ -20,9 +20,13 @@ let open_block t =
 let emit t ~opcode ~operands ~machine_type ~debug ~cmm_path =
   open_block t;
   let result = fresh t in
-  t.current.instructions <- Ssa.{result; opcode; operands; machine_type; debug; cmm_path}
+  t.current.instructions <- Ssa.{result=Some result; opcode; operands; machine_type; debug; cmm_path}
     :: t.current.instructions;
   Ssa.Value (Ssa.Temporary result)
+let emit_effect t ~opcode ~operands ~debug ~cmm_path =
+  open_block t;
+  t.current.instructions <- Ssa.{result=None; opcode; operands;
+    machine_type=Cmm.typ_void; debug; cmm_path} :: t.current.instructions
 let label t = t.current.label
 let new_block t debug =
   let b = pending t.next_block debug in

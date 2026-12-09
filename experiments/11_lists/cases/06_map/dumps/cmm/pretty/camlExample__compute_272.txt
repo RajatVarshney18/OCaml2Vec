@@ -1,0 +1,5 @@
+Cop (Capply val,
+  [Cconst_symbol ("camlExample__add_each_267", dbg);
+   Cvar x/274;
+   Cvar xs/275],
+  dbg)

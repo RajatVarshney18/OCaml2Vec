@@ -1,0 +1,24 @@
+Csequence (
+  Cifthenelse (
+    Cop (Ccmpi Cgt,
+      [Cvar y/270; Cconst_int (1, dbg)],
+      dbg),
+    dbg,
+    Cop (Cstore (Word_val, Assignment),
+      [Cvar r/269;
+       Cop (Caddi,
+         [Cop (Caddi,
+            [Cop (Cload (Word_val, Mutable),
+               [Cvar r/269],
+               dbg);
+             Cvar y/270],
+            dbg);
+          Cconst_int (-1, dbg)],
+         dbg)],
+      dbg),
+    dbg,
+    Ctuple [],
+    dbg),
+  Cop (Cload (Word_val, Mutable),
+    [Cvar r/269],
+    dbg))

@@ -1,0 +1,44 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+29])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..[1,0+11])
+          Ppat_var "compute" (example.ml[1,0+4]..[1,0+11])
+        expression (example.ml[1,0+12]..[1,0+29]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+12]..[1,0+13])
+            Ppat_var "x" (example.ml[1,0+12]..[1,0+13])
+          expression (example.ml[1,0+14]..[1,0+29]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[1,0+14]..[1,0+15])
+              Ppat_var "y" (example.ml[1,0+14]..[1,0+15])
+            expression (example.ml[1,0+18]..[1,0+29])
+              Pexp_apply
+              expression (example.ml[1,0+18]..[1,0+21])
+                Pexp_ident "ref" (example.ml[1,0+18]..[1,0+21])
+              [
+                <arg>
+                Nolabel
+                  expression (example.ml[1,0+22]..[1,0+29])
+                    Pexp_apply
+                    expression (example.ml[1,0+25]..[1,0+26])
+                      Pexp_ident "+" (example.ml[1,0+25]..[1,0+26])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[1,0+23]..[1,0+24])
+                          Pexp_ident "x" (example.ml[1,0+23]..[1,0+24])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[1,0+27]..[1,0+28])
+                          Pexp_ident "y" (example.ml[1,0+27]..[1,0+28])
+                    ]
+              ]
+    ]
+]
+

@@ -1,0 +1,12 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] y/270[int] : int
+         (let (a/271 =mut[int] x/269 b/272 =mut[int] y/270)
+           (seq
+             (if (< x/269 y/270)
+               (seq (assign a/271 y/270) (assign b/272 x/269))
+               (assign a/271 (+ x/269 y/270)))
+             (- *a/271 *b/272)))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

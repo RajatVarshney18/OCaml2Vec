@@ -1,0 +1,10 @@
+Clet_mut (r/275, int,
+  Cvar x/273,
+  Csequence (
+    Cassign (r/275,
+      Cop (Capply val,
+        [Cconst_symbol ("camlExample__add_267", dbg);
+         Cvar r/275;
+         Cvar y/274],
+        dbg)),
+    Cvar r/275))

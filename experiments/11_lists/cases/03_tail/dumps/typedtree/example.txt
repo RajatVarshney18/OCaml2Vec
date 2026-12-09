@@ -1,0 +1,56 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[1,0+62])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..example.ml[1,0+11])
+          Tpat_var "compute/267"
+        expression (example.ml[1,0+12]..example.ml[1,0+62]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[1,0+12]..example.ml[1,0+14])
+                Tpat_var "_x/269"
+              expression (example.ml[1,0+15]..example.ml[1,0+62]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[1,0+15]..example.ml[1,0+17])
+                      Tpat_var "xs/270"
+                    expression (example.ml[1,0+20]..example.ml[1,0+62])
+                      Texp_match
+                      expression (example.ml[1,0+26]..example.ml[1,0+28])
+                        Texp_ident "xs/270"
+                      [
+                        <case>
+                          pattern (example.ml[1,0+34]..example.ml[1,0+36])
+                            Tpat_value
+                            pattern (example.ml[1,0+34]..example.ml[1,0+36])
+                              Tpat_construct "[]"
+                              []
+                              None
+                          expression (example.ml[1,0+40]..example.ml[1,0+42])
+                            Texp_construct "[]"
+                            []
+                        <case>
+                          pattern (example.ml[1,0+45]..example.ml[1,0+54])
+                            Tpat_value
+                            pattern (example.ml[1,0+45]..example.ml[1,0+54])
+                              Tpat_construct "::"
+                              [
+                                pattern (example.ml[1,0+45]..example.ml[1,0+46])
+                                  Tpat_any
+                                pattern (example.ml[1,0+50]..example.ml[1,0+54])
+                                  Tpat_var "tail/271"
+                              ]
+                              None
+                          expression (example.ml[1,0+58]..example.ml[1,0+62])
+                            Texp_ident "tail/271"
+                      ]
+                ]
+          ]
+    ]
+]
+

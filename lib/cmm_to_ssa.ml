@@ -18,10 +18,31 @@ let lower (f : Cmm.fundecl) =
      control signal propagates through operands/bindings until a CFG join. *)
   let exception No_fallthrough in
   let handlers = ref [] in
+  (* Only Clet_mut identities live here. Immutable bindings remain lexical.
+     Persistent snapshots are attached to CFG edges before any scope unwinding. *)
+  let mutable_values = ref Backend_var.Map.empty in
+  let edge_states = Hashtbl.create 16 in
+  let save_edge label = Hashtbl.replace edge_states label !mutable_values in
+  let scalar ty = ty=Cmm.typ_int || ty=Cmm.typ_val in
+  let merge_state path debug predecessors =
+    mutable_values := Backend_var.Map.mapi (fun v _ ->
+      let incoming=List.map (fun pred ->
+        let state=Hashtbl.find edge_states pred in
+        match Backend_var.Map.find_opt v state with
+        | Some value -> pred,value
+        | None -> fail path "mutable binding missing on incoming edge") predecessors in
+      let first=snd(List.hd incoming) in
+      if List.for_all (fun (_,value)->value=first) incoming then first
+      else
+        let ty=List.fold_left(fun ty (_,(_,other))->match Cmm_subset.join ty other with
+          | Ok ty->ty | Error message->fail path message) (snd first) (List.tl incoming) in
+        Ssa_builder.phi builder ~incoming:(List.map(fun(pred,(value,_))->pred,value) incoming)
+          ~machine_type:ty ~debug ~cmm_path:path,ty) !mutable_values in
   let arm merge lower =
     try
       let value = lower () in
       let predecessor = Ssa_builder.label builder in
+      save_edge predecessor;
       Ssa_builder.terminate builder (Ssa.Br merge);
       Some (predecessor, value)
     with No_fallthrough -> None in
@@ -30,6 +51,7 @@ let lower (f : Cmm.fundecl) =
     | [] -> Ssa_builder.remove_empty builder merge; raise No_fallthrough
     | incoming ->
         Ssa_builder.switch builder merge;
+        merge_state path debug (List.map fst incoming);
         let machine_type = List.fold_left (fun ty (_, (_, other)) ->
           match Cmm_subset.join ty other with
           | Ok ty -> ty | Error message -> fail path message)
@@ -39,12 +61,46 @@ let lower (f : Cmm.fundecl) =
          | _ -> Ssa_builder.phi builder
              ~incoming:(List.map (fun (label,(value,_)) -> label,value) incoming)
              ~machine_type ~debug ~cmm_path:path, machine_type) in
+  let switch_cases path index cases dbg lower_selector lower_case =
+        if Array.length index = 0 || Array.length cases = 0 then fail path "empty Cswitch";
+        Array.iter (fun n -> if n < 0 || n >= Array.length cases then
+          fail path "invalid Cswitch case index") index;
+        Array.iteri (fun n _ -> if not (Array.mem n index) then
+          fail path "unreferenced Cswitch case is unsupported") cases;
+        let selector, ty = lower_selector () in
+        if ty <> Cmm.typ_int then fail path "switch selector requires machine int";
+        let labels = Array.map (fun (_,debug) -> Ssa_builder.new_block builder debug) cases in
+        let merge = Ssa_builder.new_block builder dbg in
+        Ssa_builder.terminate builder (Ssa.Switch {selector;
+          targets = Array.map (Array.get labels) index; debug=dbg; cmm_path=path});
+        let before = !mutable_values in
+        let results = Array.mapi (fun n (body,_) ->
+          mutable_values := before;
+          Ssa_builder.switch builder labels.(n);
+          arm merge (fun () -> lower_case (path @ [n+1]) body)) cases in
+        merge,Array.to_list results in
+  let mutable_binding env path binding ty lower_definition body =
+    let v=Backend_var.With_provenance.var binding in
+    if not(scalar ty) then fail path "mutable local requires scalar int/val machine type";
+    if Backend_var.Map.mem v env || Backend_var.Map.mem v !mutable_values then
+      fail path "duplicate mutable binding identity";
+    let value=lower_definition () in
+    if not(scalar(snd value)) then fail path "mutable initializer requires scalar int/val";
+    (* A declared Int local may be initialized from a Val parameter in real Cmm.
+       Retain actual SSA operand types; joining Int/Val uses Cmm.lub_component. *)
+    mutable_values := Backend_var.Map.add v value !mutable_values;
+    Fun.protect ~finally:(fun()->mutable_values := Backend_var.Map.remove v !mutable_values) body in
   let rec expression env path = function
     | Cmm.Cconst_natint (n,dbg) -> Ssa.Native_constant(n,dbg), Cmm.typ_int
     | Cmm.Cconst_int (n, dbg) -> Ssa.Constant (n, dbg), Cmm.typ_int
-    | Cvar v -> (match Backend_var.Map.find_opt v env with
+    | Cvar v -> (match Backend_var.Map.find_opt v !mutable_values with
+        | Some value -> value
+        | None -> match Backend_var.Map.find_opt v env with
         | Some operand -> operand
         | None -> fail path ("unbound Cvar " ^ Backend_var.unique_name v))
+    | Clet_mut (binding, ty, definition, body) ->
+        mutable_binding env path binding ty (fun () -> expression env (path@[0]) definition) (fun () -> expression env (path@[1]) body)
+    | Cassign _ -> fail path "Cassign has no scalar result; expected effect context"
     | Clet (binding, definition, body) ->
         let body_env = bind env path binding definition in
         expression body_env (path @ [1]) body
@@ -53,29 +109,20 @@ let lower (f : Cmm.fundecl) =
         expression env (path @ [1]) second
     | Cifthenelse (condition, then_dbg, ifso, else_dbg, ifnot, dbg) ->
         let merge, else_block = branch env path condition then_dbg else_dbg dbg in
+        let before = !mutable_values in
         let then_result = arm merge (fun () -> expression env (path @ [1]) ifso) in
+        mutable_values := before;
         Ssa_builder.switch builder else_block;
         let else_result = arm merge (fun () -> expression env (path @ [2]) ifnot) in
         join path dbg merge [then_result; else_result]
     | Cswitch (selector, index, cases, dbg) ->
-        if Array.length index = 0 || Array.length cases = 0 then fail path "empty Cswitch";
-        Array.iter (fun n -> if n < 0 || n >= Array.length cases then
-          fail path "invalid Cswitch case index") index;
-        Array.iteri (fun n _ -> if not (Array.mem n index) then
-          fail path "unreferenced Cswitch case is unsupported") cases;
-        let selector, ty = expression env (path @ [0]) selector in
-        if ty <> Cmm.typ_int then fail path "switch selector requires machine int";
-        let labels = Array.map (fun (_,debug) -> Ssa_builder.new_block builder debug) cases in
-        let merge = Ssa_builder.new_block builder dbg in
-        Ssa_builder.terminate builder (Ssa.Switch {selector;
-          targets = Array.map (Array.get labels) index; debug=dbg; cmm_path=path});
-        let results = Array.mapi (fun n (body,_) ->
-          Ssa_builder.switch builder labels.(n);
-          arm merge (fun () -> expression env (path @ [n+1]) body)) cases in
-        join path dbg merge (Array.to_list results)
+        let merge,results = switch_cases path index cases dbg (fun () -> expression env (path@[0]) selector)
+          (fun path body -> expression env path body) in
+        join path dbg merge results
     | Ccatch (_, [], body) -> expression env (path @ [0]) body
     | Ccatch (Nonrecursive, [(id, params, handler, dbg)], body) ->
         if List.mem_assoc id !handlers then fail path "duplicate static handler identity";
+        let catch_scope = !mutable_values in
         let target = Ssa_builder.new_block builder dbg in
         List.iter (fun (_,ty) -> if ty <> Cmm.typ_int && ty <> Cmm.typ_val then
           fail path "static handler requires scalar int/val parameters") params;
@@ -92,6 +139,8 @@ let lower (f : Cmm.fundecl) =
         (* Nonrecursive handlers see the enclosing handler environment and the
            Ccatch's lexical bindings, not bindings created inside its body. *)
         Ssa_builder.switch builder target;
+        mutable_values := catch_scope;
+        merge_state (path@[1]) dbg (List.map fst !incoming);
         (* Exit arguments become incoming values on the handler block. The
            declared Cmm types constrain arguments; SSA phis retain the actual
            incoming machine-type join (which may be narrower than Val). *)
@@ -124,9 +173,12 @@ let lower (f : Cmm.fundecl) =
              List.iter2 (fun (_,expected) (_,actual) ->
                if actual <> expected && not (expected=Cmm.typ_val && actual=Cmm.typ_int)
                then fail path "static exit machine type mismatch") params values;
+             save_edge (Ssa_builder.label builder);
              incoming := (Ssa_builder.label builder,values) :: !incoming;
              Ssa_builder.terminate builder (Ssa.Br target);
              raise No_fallthrough)
+    | Cop (Cstore _, _, _) -> fail path "Cstore has no scalar result; expected effect context"
+    | Cop (Capply ty, _, _) when ty=Cmm.typ_void -> fail path "void Capply has no scalar result; expected effect context"
     | Cop (Capply _, Cconst_symbol _ :: _, _) as call -> lower_operation env path call
     | Cop (Capply _, _, _) -> fail path "indirect Capply is unsupported"
     | Cop (opcode, _, _) as op when Cmm_subset.is_supported opcode ->
@@ -175,18 +227,49 @@ let lower (f : Cmm.fundecl) =
     let value = expression env (path @ [0]) definition in
     Backend_var.Map.add v value env
   and discard env path = function
+    | Cmm.Cswitch(selector,index,cases,dbg) ->
+        let merge,results=switch_cases path index cases dbg (fun () -> expression env (path@[0]) selector)
+          (fun path body -> discard env path body) in
+        let predecessors=List.filter_map (Option.map fst) results in
+        if predecessors=[] then begin Ssa_builder.remove_empty builder merge; raise No_fallthrough end;
+        Ssa_builder.switch builder merge;
+        merge_state path dbg predecessors
+    | Cmm.Clet_mut (binding,ty,definition,body) ->
+        mutable_binding env path binding ty (fun () -> expression env (path@[0]) definition) (fun () -> discard env (path@[1]) body)
+    | Cassign (v,rhs) ->
+        if not(Backend_var.Map.mem v !mutable_values) then fail path "assignment requires an in-scope mutable binding";
+        let value=expression env (path@[0]) rhs in
+        if not(scalar(snd value)) then fail path "mutable assignment requires scalar int/val";
+        mutable_values := Backend_var.Map.add v value !mutable_values
     (* Empty Ctuple is a zero-component machine value, not a heap tuple.
        It is accepted only when discarded; no fictitious word is emitted. *)
+    | Cmm.Cop (opcode, args, dbg) when (match opcode with
+        | Cstore _ -> true | Capply ty -> ty=Cmm.typ_void | _ -> false) ->
+        let rec lower_args n = function
+          | [] -> []
+          | arg::rest -> let rest=lower_args (n+1) rest in
+              let value=match opcode,n,arg with
+                | Cmm.Capply _,0,Cmm.Cconst_symbol(name,dbg) -> Ssa.Symbol(name,dbg)
+                | _ -> fst (expression env (path@[n]) arg) in value::rest in
+        let operands=lower_args 0 args in
+        (match Cmm_subset.check_operands opcode operands with
+         | Ok ty when ty=Cmm.typ_void ->
+             Ssa_builder.emit_effect builder ~opcode ~operands ~debug:dbg ~cmm_path:path
+         | Ok _ -> fail path "expected void effect"
+         | Error message -> fail path message)
     | Cmm.Ctuple [] -> ()
     | Cifthenelse (condition, then_dbg, ifso, else_dbg, ifnot, dbg) ->
         let merge, else_block = branch env path condition then_dbg else_dbg dbg in
+        let before = !mutable_values in
         let then_result = arm merge (fun () -> discard env (path @ [1]) ifso) in
+        mutable_values := before;
         Ssa_builder.switch builder else_block;
         let else_result = arm merge (fun () -> discard env (path @ [2]) ifnot) in
         if then_result = None && else_result = None then begin
           Ssa_builder.remove_empty builder merge; raise No_fallthrough
         end;
-        Ssa_builder.switch builder merge
+        Ssa_builder.switch builder merge;
+        merge_state path dbg (List.filter_map (Option.map fst) [then_result;else_result])
     | Csequence (first, second) ->
         discard env (path @ [0]) first;
         discard env (path @ [1]) second

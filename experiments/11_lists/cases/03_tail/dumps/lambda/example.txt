@@ -1,0 +1,6 @@
+(seq
+  (let
+    (compute/267 =
+       (function _x/269 xs/270 (if (isint xs/270) 0 (field 1 xs/270))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

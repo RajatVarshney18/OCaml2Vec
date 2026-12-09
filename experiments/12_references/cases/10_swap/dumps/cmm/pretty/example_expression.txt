@@ -1,0 +1,16 @@
+Clet (old/271,
+  Cop (Cload (Word_val, Mutable),
+    [Cvar r/269],
+    dbg),
+  Csequence (
+    Cop (Cstore (Word_val, Assignment),
+      [Cvar r/269;
+       Cop (Cload (Word_val, Mutable),
+         [Cvar s/270],
+         dbg)],
+      dbg),
+    Csequence (
+      Cop (Cstore (Word_val, Assignment),
+        [Cvar s/270; Cvar old/271],
+        dbg),
+      Cconst_int (1, dbg))))

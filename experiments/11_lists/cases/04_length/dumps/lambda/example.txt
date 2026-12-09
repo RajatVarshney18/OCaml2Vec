@@ -1,0 +1,13 @@
+(seq
+  (letrec
+    (length/267
+       (function param/269 : int
+         (if (isint param/269) 0
+           (+ 1 (apply length/267 (field 1 param/269))))))
+    (setfield_ptr(root-init) 0 (global Example!) length/267))
+  (let
+    (compute/270 =
+       (function _x/272 xs/273 : int
+         (apply (field 0 (global Example!)) xs/273)))
+    (setfield_ptr(root-init) 1 (global Example!) compute/270))
+  0)

@@ -24,8 +24,9 @@ let block ppf (b : Ssa.block) =
     let opcode = match i.opcode with
       | Cmm.Capply _ -> Cmm_names.operation i.opcode
       | _ -> Cmm_names.operation_with_attributes i.opcode in
-    Format.fprintf ppf "    %%t%d %a = %s " i.result machine_type
-      i.machine_type opcode;
+    (match i.result with
+     | Some result -> Format.fprintf ppf "    %%t%d %a = %s " result machine_type i.machine_type opcode
+     | None -> Format.fprintf ppf "    %s " opcode);
     List.iteri (fun n op ->
       if n > 0 then Format.fprintf ppf ", "; operand ppf op) i.operands;
     Format.fprintf ppf "\n") b.instructions;

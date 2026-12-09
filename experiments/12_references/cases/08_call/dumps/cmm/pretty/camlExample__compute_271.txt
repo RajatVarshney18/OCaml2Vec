@@ -1,0 +1,9 @@
+Csequence (
+  Cop (Capply unit,
+    [Cconst_symbol ("camlExample__set_267", dbg);
+     Cvar r/273;
+     Cvar y/274],
+    dbg),
+  Cop (Cload (Word_val, Mutable),
+    [Cvar r/273],
+    dbg))

@@ -1,0 +1,87 @@
+[
+  structure_item (example.ml[1,0+0]..[4,76+42])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..[1,0+11])
+          Ppat_var "compute" (example.ml[1,0+4]..[1,0+11])
+        expression (example.ml[1,0+12]..[4,76+42]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+12]..[1,0+19])
+            Ppat_var "default" (example.ml[1,0+12]..[1,0+19])
+          expression (example.ml[1,0+20]..[4,76+42]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[1,0+20]..[1,0+22])
+              Ppat_var "xs" (example.ml[1,0+20]..[1,0+22])
+            expression (example.ml[1,0+25]..[4,76+42])
+              Pexp_match
+              expression (example.ml[1,0+31]..[1,0+33])
+                Pexp_ident "xs" (example.ml[1,0+31]..[1,0+33])
+              [
+                <case>
+                  pattern (example.ml[2,39+4]..[2,39+6])
+                    Ppat_construct "[]" (example.ml[2,39+4]..[2,39+6])
+                    None
+                  expression (example.ml[2,39+10]..[2,39+17])
+                    Pexp_ident "default" (example.ml[2,39+10]..[2,39+17])
+                <case>
+                  pattern (example.ml[3,57+4]..[3,57+10])
+                    Ppat_construct "::" (example.ml[3,57+5]..[3,57+10]) ghost
+                    Some
+                      []
+                      pattern (example.ml[3,57+5]..[3,57+10]) ghost
+                        Ppat_tuple
+                        [
+                          pattern (example.ml[3,57+5]..[3,57+9])
+                            Ppat_var "only" (example.ml[3,57+5]..[3,57+9])
+                          pattern (example.ml[3,57+9]..[3,57+10]) ghost
+                            Ppat_construct "[]" (example.ml[3,57+9]..[3,57+10]) ghost
+                            None
+                        ]
+                  expression (example.ml[3,57+14]..[3,57+18])
+                    Pexp_ident "only" (example.ml[3,57+14]..[3,57+18])
+                <case>
+                  pattern (example.ml[4,76+4]..[4,76+24])
+                    Ppat_construct "::" (example.ml[4,76+10]..[4,76+12])
+                    Some
+                      []
+                      pattern (example.ml[4,76+4]..[4,76+24]) ghost
+                        Ppat_tuple
+                        [
+                          pattern (example.ml[4,76+4]..[4,76+9])
+                            Ppat_var "first" (example.ml[4,76+4]..[4,76+9])
+                          pattern (example.ml[4,76+13]..[4,76+24])
+                            Ppat_construct "::" (example.ml[4,76+20]..[4,76+22])
+                            Some
+                              []
+                              pattern (example.ml[4,76+13]..[4,76+24]) ghost
+                                Ppat_tuple
+                                [
+                                  pattern (example.ml[4,76+13]..[4,76+19])
+                                    Ppat_var "second" (example.ml[4,76+13]..[4,76+19])
+                                  pattern (example.ml[4,76+23]..[4,76+24])
+                                    Ppat_any
+                                ]
+                        ]
+                  expression (example.ml[4,76+28]..[4,76+42])
+                    Pexp_apply
+                    expression (example.ml[4,76+34]..[4,76+35])
+                      Pexp_ident "+" (example.ml[4,76+34]..[4,76+35])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[4,76+28]..[4,76+33])
+                          Pexp_ident "first" (example.ml[4,76+28]..[4,76+33])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[4,76+36]..[4,76+42])
+                          Pexp_ident "second" (example.ml[4,76+36]..[4,76+42])
+                    ]
+              ]
+    ]
+]
+

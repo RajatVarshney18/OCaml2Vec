@@ -1,0 +1,7 @@
+Csequence (
+  Cop (Cstore (Word_val, Assignment),
+    [Cvar r/269; Cvar y/270],
+    dbg),
+  Cop (Cload (Word_val, Mutable),
+    [Cvar r/269],
+    dbg))

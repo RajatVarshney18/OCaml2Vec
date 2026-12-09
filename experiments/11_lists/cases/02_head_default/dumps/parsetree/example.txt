@@ -1,0 +1,49 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+72])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..[1,0+11])
+          Ppat_var "compute" (example.ml[1,0+4]..[1,0+11])
+        expression (example.ml[1,0+12]..[1,0+72]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+12]..[1,0+19])
+            Ppat_var "default" (example.ml[1,0+12]..[1,0+19])
+          expression (example.ml[1,0+20]..[1,0+72]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[1,0+20]..[1,0+22])
+              Ppat_var "xs" (example.ml[1,0+20]..[1,0+22])
+            expression (example.ml[1,0+25]..[1,0+72])
+              Pexp_match
+              expression (example.ml[1,0+31]..[1,0+33])
+                Pexp_ident "xs" (example.ml[1,0+31]..[1,0+33])
+              [
+                <case>
+                  pattern (example.ml[1,0+39]..[1,0+41])
+                    Ppat_construct "[]" (example.ml[1,0+39]..[1,0+41])
+                    None
+                  expression (example.ml[1,0+45]..[1,0+52])
+                    Pexp_ident "default" (example.ml[1,0+45]..[1,0+52])
+                <case>
+                  pattern (example.ml[1,0+55]..[1,0+64])
+                    Ppat_construct "::" (example.ml[1,0+60]..[1,0+62])
+                    Some
+                      []
+                      pattern (example.ml[1,0+55]..[1,0+64]) ghost
+                        Ppat_tuple
+                        [
+                          pattern (example.ml[1,0+55]..[1,0+59])
+                            Ppat_var "head" (example.ml[1,0+55]..[1,0+59])
+                          pattern (example.ml[1,0+63]..[1,0+64])
+                            Ppat_any
+                        ]
+                  expression (example.ml[1,0+68]..[1,0+72])
+                    Pexp_ident "head" (example.ml[1,0+68]..[1,0+72])
+              ]
+    ]
+]
+

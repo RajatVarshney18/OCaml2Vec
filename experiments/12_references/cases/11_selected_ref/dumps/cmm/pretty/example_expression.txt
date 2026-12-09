@@ -1,0 +1,34 @@
+Clet (selected/271,
+  Cifthenelse (
+    Cop (Ccmpi Cgt,
+      [Cvar y/270; Cconst_int (1, dbg)],
+      dbg),
+    dbg,
+    Cvar r/269,
+    dbg,
+    Cop (Calloc,
+      [Cconst_natint (1024n, dbg);
+       Cvar y/270],
+      dbg),
+    dbg),
+  Csequence (
+    Cop (Cstore (Word_val, Assignment),
+      [Cvar selected/271;
+       Cop (Caddi,
+         [Cop (Cload (Word_val, Mutable),
+            [Cvar selected/271],
+            dbg);
+          Cconst_int (2, dbg)],
+         dbg)],
+      dbg),
+    Cop (Caddi,
+      [Cop (Caddi,
+         [Cop (Cload (Word_val, Mutable),
+            [Cvar r/269],
+            dbg);
+          Cop (Cload (Word_val, Mutable),
+            [Cvar selected/271],
+            dbg)],
+         dbg);
+       Cconst_int (-1, dbg)],
+      dbg)))

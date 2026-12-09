@@ -1,0 +1,10 @@
+
+clambda:
+(seq
+  (let
+    (compute/267
+       (closure 
+         (fun camlExample__compute_267 2  _x/269 xs/270
+           (if (isint xs/270) 0 (field 1 xs/270))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) compute/267))
+  0)

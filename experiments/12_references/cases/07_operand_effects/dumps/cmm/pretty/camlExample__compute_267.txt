@@ -1,0 +1,25 @@
+Cop (Caddi,
+  [Cop (Caddi,
+     [Csequence (
+        Cop (Cstore (Word_val, Assignment),
+          [Cvar r/269; Cvar y/270],
+          dbg),
+        Cop (Cload (Word_val, Mutable),
+          [Cvar r/269],
+          dbg));
+      Csequence (
+        Cop (Cstore (Word_val, Assignment),
+          [Cvar r/269;
+           Cop (Caddi,
+             [Cop (Cload (Word_val, Mutable),
+                [Cvar r/269],
+                dbg);
+              Cconst_int (2, dbg)],
+             dbg)],
+          dbg),
+        Cop (Cload (Word_val, Mutable),
+          [Cvar r/269],
+          dbg))],
+     dbg);
+   Cconst_int (-1, dbg)],
+  dbg)

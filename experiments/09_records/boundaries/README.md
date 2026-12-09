@@ -15,3 +15,12 @@ support cannot be classified from the source keyword alone: lowering follows the
 actual Cmm. The mutation operation in this fixture is what remains unsupported.
 Likewise, the floating record requires a distinct representation and floating
 operations; it must not be treated as the tested ordinary tag-0 value-field layout.
+
+## Update in Experiment 12
+
+The mutable integer assignment is now supported by the Cstore Assignment rule.
+Its original diagnostic above is historical evidence from Experiment 09; the
+current generator saves [successful SSA](mutable_assignment/dumps/ssa/example.ssa)
+and [status](mutable_assignment/dumps/validation/results.txt). Dune tests check
+five boundary values against Cmm and SSA heaps. The other two boundaries remain
+rejected. This does not add pointer write barriers or floating stores.

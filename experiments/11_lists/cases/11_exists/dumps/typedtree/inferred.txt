@@ -1,0 +1,2 @@
+val contains : int -> int list -> bool
+val compute : int -> int list -> bool

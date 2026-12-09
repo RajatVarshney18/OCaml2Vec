@@ -1,0 +1,16 @@
+define @camlExample__length_267(%param_269 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Cand %param_269, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: addr} = Cadda %param_269, 8
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: val} = Capply @camlExample__length_267, %t2
+    %t4 {mach_type: int} = Caddi %t3, 2
+    br b3
+b3:
+    %t5 {mach_type: int} = phi [b1: 1], [b2: %t4]
+    ret %t5
+}

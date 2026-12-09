@@ -1,0 +1,7 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %_xs_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Caddi %x_269, 2
+    %t1 {mach_type: val} = Calloc 2048, %t0, 1
+    %t2 {mach_type: val} = Calloc 2048, %x_269, %t1
+    ret %t2
+}

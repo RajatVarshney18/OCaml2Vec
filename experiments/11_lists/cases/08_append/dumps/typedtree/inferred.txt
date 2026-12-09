@@ -1,0 +1,2 @@
+val append : 'a list -> 'a list -> 'a list
+val compute : 'a -> 'b list -> 'b list

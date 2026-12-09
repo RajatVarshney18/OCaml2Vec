@@ -48,7 +48,7 @@ let negative_checks f ssa =
     (replace {(block 2) with instructions = (List.hd (block 1).instructions) :: (block 2).instructions});
   let i = List.hd ssa.entry.instructions in
   check "forward self reference" {ssa with entry = {ssa.entry with
-    instructions = [{i with operands = [Value (Temporary i.result); Constant (1,Debuginfo.none)]}]}};
+    instructions = [{i with operands = [Value (Temporary (Option.get i.result)); Constant (1,Debuginfo.none)]}]}};
   let parameter = Ssa.Value (Parameter (Backend_var.With_provenance.var (List.hd ssa.parameters).binding)) in
   check "val condition" {ssa with entry = {ssa.entry with terminator =
     Condbr {condition = parameter; ifso = 1; ifnot = 2; debug = Debuginfo.none; cmm_path = []}}};

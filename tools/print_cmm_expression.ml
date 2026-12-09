@@ -16,6 +16,10 @@ let rec expression ppf = function
   | Csequence (first, second) ->
       Format.fprintf ppf "@[<v 2>Csequence (@,%a,@,%a)@]"
         expression first expression second
+  | Clet_mut (binding,ty,definition,body) ->
+      Format.fprintf ppf "@[<v 2>Clet_mut (%a, %a,@,%a,@,%a)@]"
+        Backend_var.With_provenance.print binding Printcmm.machtype ty expression definition expression body
+  | Cassign (v,rhs) -> Format.fprintf ppf "@[<v 2>Cassign (%a,@,%a)@]" Backend_var.print v expression rhs
   | Clet (binding, definition, body) ->
       Format.fprintf ppf "@[<v 2>Clet (%a,@,%a,@,%a)@]"
         Backend_var.print (Backend_var.With_provenance.var binding)
@@ -40,11 +44,16 @@ let rec expression ppf = function
       Format.fprintf ppf "@[<v 2>Cop (%s %s,@,%a,@,dbg)@]"
         (Cmm_names.operation op)
         (Cmm_names.comparison predicate) arguments args
+  | Cop (Cstore ((Word_val | Word_int) as chunk, mode), args, _) ->
+      Format.fprintf ppf "@[<v 2>Cop (Cstore (%s, %s),@,%a,@,dbg)@]"
+        (match chunk with Cmm.Word_val -> "Word_val" | _ -> "Word_int")
+        (match mode with Lambda.Assignment -> "Assignment" | Heap_initialization -> "Heap_initialization"
+         | Root_initialization -> "Root_initialization") arguments args
   | Cop (Capply ty, args, _) ->
       Format.fprintf ppf "@[<v 2>Cop (Capply %a,@,%a,@,dbg)@]" Printcmm.machtype ty arguments args
-  | Cop (Cload ((Word_val | Byte_unsigned) as chunk, mutability), args, _) ->
+  | Cop (Cload ((Word_val | Word_int | Byte_unsigned) as chunk, mutability), args, _) ->
       Format.fprintf ppf "@[<v 2>Cop (Cload (%s, %s),@,%a,@,dbg)@]"
-        (match chunk with Cmm.Word_val -> "Word_val" | _ -> "Byte_unsigned")
+        (match chunk with Cmm.Word_val -> "Word_val" | Word_int -> "Word_int" | _ -> "Byte_unsigned")
         (match mutability with Asttypes.Mutable -> "Mutable" | Immutable -> "Immutable") arguments args
   | Cop ((Calloc | Cadda | Cand | Caddi | Csubi | Clsl | Cmuli | Casr) as op, args, _) ->
       Format.fprintf ppf "@[<v 2>Cop (%s,@,%a,@,dbg)@]"

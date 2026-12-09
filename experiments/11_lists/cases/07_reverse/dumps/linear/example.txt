@@ -1,0 +1,35 @@
+*** Linearized code
+camlExample__reverse_into_267: {example.ml:1,21-101}
+  prologue
+  L101:
+  if param/30[%rbx] & 1 == 0 goto L100
+  reload retaddr
+  return R/0[%rax]
+  L100:
+  {acc/29[%rax]* param/30[%rbx]*}
+  V/31[%rdi] := alloc 24 {example.ml:3,33-46}
+  [V/31[%rdi] + -8] := 2048 (init)
+  V/32[%rsi] := val mut[param/30[%rbx]] {example.ml:3,4-16}
+  val[V/31[%rdi]] := V/32[%rsi] (init)
+  val[V/31[%rdi] + 8] := acc/29[%rax] (init)
+  V/33[%rbx] := val mut[param/30[%rbx] + 8] {example.ml:3,4-16}
+  R/0[%rax] := V/31[%rdi]
+  tailcall "camlExample__reverse_into_267" R/0[%rax] R/1[%rbx] {example.ml:3,20-51}
+  
+*** Linearized code
+camlExample__compute_272: {example.ml:4,12-38}
+  L105:
+  I/31[%rax] := 1
+  tailcall "camlExample__reverse_into_267" R/0[%rax] R/1[%rbx] {example.ml:4,20-38}
+  
+*** Linearized code
+camlExample__entry:
+  L106:
+  clos/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := clos/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

@@ -1,0 +1,1 @@
+PASS 10_short_circuit: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.

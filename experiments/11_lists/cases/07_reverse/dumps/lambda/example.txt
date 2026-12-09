@@ -1,0 +1,13 @@
+(seq
+  (letrec
+    (reverse_into/267
+       (function acc/268 param/271
+         (if (isint param/271) acc/268
+           (apply reverse_into/267 (makeblock 0 (field 0 param/271) acc/268)
+             (field 1 param/271)))))
+    (setfield_ptr(root-init) 0 (global Example!) reverse_into/267))
+  (let
+    (compute/272 =
+       (function _x/274 xs/275 (apply (field 0 (global Example!)) 0 xs/275)))
+    (setfield_ptr(root-init) 1 (global Example!) compute/272))
+  0)

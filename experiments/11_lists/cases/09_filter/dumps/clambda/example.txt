@@ -1,0 +1,21 @@
+
+clambda:
+(seq
+  (let
+    (clos/278
+       (closure 
+         (fun camlExample__positives_267 1  param/270
+           (if (isint param/270) 0
+             (let (tail/269 (field 1 param/270) head/268 (field 0 param/270))
+               (if (> head/268 0)
+                 (makeblock 0 (int,*) head/268
+                   (apply* camlExample__positives_267  tail/269))
+                 (apply* camlExample__positives_267  tail/269))))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/278 0)))
+  (let
+    (compute/271
+       (closure 
+         (fun camlExample__compute_271 2  _x/273 xs/274
+           (apply* camlExample__positives_267  xs/274)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/271))
+  0)

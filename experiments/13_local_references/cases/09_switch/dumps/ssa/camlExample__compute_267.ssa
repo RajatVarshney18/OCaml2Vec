@@ -1,0 +1,32 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpa [predicate=Clt] 9, %x_269
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: int} = Casr %x_269, 1
+    switch %t1 [0: b4, 1: b5, 2: b6, 3: b7, 4: b8]
+b3:
+    %t9 {mach_type: val} = phi [b1: %y_270], [b9: %t8]
+    ret %t9
+b4:
+    %t2 {mach_type: int} = Caddi %y_270, 2
+    br b9
+b5:
+    %t3 {mach_type: int} = Caddi %y_270, 6
+    br b9
+b6:
+    %t4 {mach_type: int} = Caddi %y_270, -4
+    br b9
+b7:
+    %t5 {mach_type: int} = Clsl %y_270, 1
+    %t6 {mach_type: int} = Caddi %t5, -1
+    br b9
+b8:
+    %t7 {mach_type: int} = Caddi %y_270, 14
+    br b9
+b9:
+    %t8 {mach_type: int} = phi [b4: %t2], [b5: %t3], [b6: %t4], [b7: %t6], [b8: %t7]
+    br b3
+}

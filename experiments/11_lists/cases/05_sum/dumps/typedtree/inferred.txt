@@ -1,0 +1,2 @@
+val sum : int list -> int
+val compute : 'a -> int list -> int

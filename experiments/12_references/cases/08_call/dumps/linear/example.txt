@@ -1,0 +1,30 @@
+*** Linearized code
+camlExample__set_267: {example.ml:1,23-47}
+  L100: {example.ml:1,41-47}
+  val[r/29[%rax]] := y/30[%rbx] (assign) {example.ml:1,41-47}
+  I/31[%rax] := 1
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_271: {example.ml:2,12-29}
+  prologue
+  L101:
+  spilled-r/32[s0] := r/29[%rax] (spill)
+  {spilled-r/32[s0]*}
+  call "camlExample__set_267" R/0[%rax] R/1[%rbx] {example.ml:2,18-25}
+  r/33[%rax] := spilled-r/32[s0] (reload)
+  V/31[%rax] := val mut[r/33[%rax]] {example.ml:2,27-29}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L103:
+  set/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := set/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

@@ -25,6 +25,8 @@ let rec expression indent (e : Typedtree.expression) =
         computation_pattern (indent+2) c.c_lhs;
         Option.iter (expression (indent+2)) c.c_guard;
         expression (indent+2) c.c_rhs) cases
+  | Texp_sequence (first, second) ->
+      line "Texp_sequence"; expression (indent+2) first; expression (indent+2) second
   | Texp_ifthenelse (condition, ifso, ifnot) ->
       line "Texp_ifthenelse";
       expression (indent + 2) condition;

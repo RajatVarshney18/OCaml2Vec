@@ -1,0 +1,32 @@
+Cifthenelse (
+  Cop (Cand,
+    [Cvar param/271; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cconst_int (1, dbg),
+  dbg,
+  Ccatch (Nonrecursive,
+    [(1, [],
+      Cconst_int (3, dbg),
+      dbg)],
+    Cifthenelse (
+      Cop (Ccmpi Ceq,
+        [Cop (Cload (Word_val, Mutable),
+           [Cvar param/271],
+           dbg);
+         Cvar x/268],
+        dbg),
+      dbg,
+      Cexit (1, []),
+      dbg,
+      Cop (Capply val,
+        [Cconst_symbol ("camlExample__contains_267", dbg);
+         Cvar x/268;
+         Cop (Cload (Word_val, Mutable),
+           [Cop (Cadda,
+              [Cvar param/271; Cconst_int (8, dbg)],
+              dbg)],
+           dbg)],
+        dbg),
+      dbg)),
+  dbg)

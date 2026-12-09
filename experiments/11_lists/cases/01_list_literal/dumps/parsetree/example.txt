@@ -1,0 +1,55 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+30])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..[1,0+11])
+          Ppat_var "compute" (example.ml[1,0+4]..[1,0+11])
+        expression (example.ml[1,0+12]..[1,0+30]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+12]..[1,0+13])
+            Ppat_var "x" (example.ml[1,0+12]..[1,0+13])
+          expression (example.ml[1,0+14]..[1,0+30]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[1,0+14]..[1,0+17])
+              Ppat_var "_xs" (example.ml[1,0+14]..[1,0+17])
+            expression (example.ml[1,0+20]..[1,0+30])
+              Pexp_construct "::" (example.ml[1,0+21]..[1,0+30]) ghost
+              Some
+                expression (example.ml[1,0+21]..[1,0+30]) ghost
+                  Pexp_tuple
+                  [
+                    expression (example.ml[1,0+21]..[1,0+22])
+                      Pexp_ident "x" (example.ml[1,0+21]..[1,0+22])
+                    expression (example.ml[1,0+24]..[1,0+30]) ghost
+                      Pexp_construct "::" (example.ml[1,0+24]..[1,0+30]) ghost
+                      Some
+                        expression (example.ml[1,0+24]..[1,0+30]) ghost
+                          Pexp_tuple
+                          [
+                            expression (example.ml[1,0+24]..[1,0+29])
+                              Pexp_apply
+                              expression (example.ml[1,0+26]..[1,0+27])
+                                Pexp_ident "+" (example.ml[1,0+26]..[1,0+27])
+                              [
+                                <arg>
+                                Nolabel
+                                  expression (example.ml[1,0+24]..[1,0+25])
+                                    Pexp_ident "x" (example.ml[1,0+24]..[1,0+25])
+                                <arg>
+                                Nolabel
+                                  expression (example.ml[1,0+28]..[1,0+29])
+                                    Pexp_constant PConst_int (1,None)
+                              ]
+                            expression (example.ml[1,0+29]..[1,0+30]) ghost
+                              Pexp_construct "[]" (example.ml[1,0+29]..[1,0+30]) ghost
+                              None
+                          ]
+                  ]
+    ]
+]
+

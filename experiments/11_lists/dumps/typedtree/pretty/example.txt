@@ -1,0 +1,10 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var make_267 : 'a -> 'a list -> 'a list
+    Texp_function parameter x_269 : 'a -> 'a list -> 'a list
+      Tpat_var x_269 : 'a
+      Texp_function parameter xs_270 : 'a list -> 'a list
+        Tpat_var xs_270 : 'a list
+        Texp_construct :: : 'a list
+          Texp_ident x : 'a
+          Texp_ident xs : 'a list

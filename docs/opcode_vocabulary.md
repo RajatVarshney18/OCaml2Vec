@@ -1,4 +1,4 @@
-# Opcode vocabulary — through Experiment 10
+# Opcode vocabulary — through Experiment 12
 
 | Token | Category | Original constructor | Operands | Attributes | Machine constraint | Lowering / semantics | First experiment |
 |---|---|---|---|---|---|---|---|
@@ -13,10 +13,11 @@
 | `Clsl` | Computational | `Cmm.Clsl` | Word and literal count 0..63 | None | Int/Val word, Int result | Left shift, low 64 bits; used to tag comparison results | 06 |
 | `Calloc` | Computational | `Cmm.Calloc` | Header followed by fields | Header retained as an operand | Literal size-matching header, tag 0..245, zero color bits, at least one Int/Val field; Val result | Allocate and initialize an ordinary block (tuples, records, variant payloads) | 07 |
 | `Cadda` | Computational | `Cmm.Cadda` | Base address, byte offset | None | Val/Addr base, literal nonnegative multiple of 8 or -8; Addr result | Compute a derived field/header address | 07 |
-| `Cload` | Computational | `Cmm.Cload` | One address | Original Word_val or Byte_unsigned chunk and Mutable/Immutable flag | Val/Addr input; Word_val → Val, Byte_unsigned → Int | Read a payload word or zero-extended header byte | 07 |
+| `Cload` | Computational | `Cmm.Cload` | One address | Original Word_val, Word_int or Byte_unsigned chunk and Mutable/Immutable flag | Val/Addr input; Word_val → Val, Word_int/Byte_unsigned → Int | Read a payload word or zero-extended header byte | 07 |
 | `Ccmpa` | Computational | `Cmm.Ccmpa of integer_comparison` | Two scalar words | Original comparison predicate | Int/Val inputs, Int result | Unsigned comparison, raw 0/1; preserves compiler integer-match range tests | 08 |
 | `switch` | Structural | Custom Ssa.Switch from Cmm.Cswitch | Int selector and index-to-target table | Original debug/path retained | Nonempty valid target table | Jump to table[selector]; original surrounding guard handles out-of-range inputs | 08 |
 | `Cand` | Computational | `Cmm.Cand` | Two scalar words | None | Int/Val inputs, Int result | Bitwise AND; preserves immediate/block discrimination | 10 |
+| `Cstore` | Computational effect | `Cmm.Cstore` | Address, value | Word_val/Word_int chunk; Assignment mode | Val/Addr address, scalar Int/Val value; void result | Ordered memory write; no SSA result | 12 |
 | `ret` | Structural | Custom `Ssa.Ret` | One defined value or literal | None | Same machine type as function result | Return the lowered body's value | 01 |
 
 `val` and `int` are machine-type tokens, explicitly printed as `{mach_type: val}`
@@ -121,3 +122,42 @@ recursive handlers remain unsupported. Existing argument-free behavior is unchan
 See [Experiment 10](../experiments/10_algebraic_data_types/README.md) and its nine
 separate cases for memory layouts, tag-sensitive validation and explicit limits.
 Semantic enrichment, embeddings and subsequent features remain deferred.
+
+## Experiment 11 — lists
+
+Lists reuse the existing ordinary-variant and recursive-call rules; production
+lowering and the opcode vocabulary are unchanged. On the pinned target, [] is
+immediate 1, while a cons cell is Calloc with header 2048 and head/tail fields.
+Cand xs,1 distinguishes the two constructors for valid list inputs. Head is
+Cload Word_val at offset 0; tail is Cload Word_val at offset 8 via Cadda.
+No tag-byte read is needed for the sole block constructor. Source element/list
+types are not inferred from these operations or machine Val annotations.
+
+Existing right-to-left operand evaluation, conditionals/phis, Capply recursion
+and static exits handle traversal, reconstruction and short circuiting. Tests
+add a list view over the abstract heap, check fresh rebuilt spines and shared
+tails, and compare native/Cmm/SSA results and traces. Source tail recursion still
+does not promise constant-stack execution in the custom SSA interpreter.
+See [Experiment 11](../experiments/11_lists/README.md) and its eleven separate cases.
+Static list constants and nonexhaustive-match exceptions are explicit boundaries;
+higher-order callbacks and later roadmap features remain deferred.
+
+## Experiment 12 — heap-backed integer references and ordered effects
+
+Cstore Word_val/Word_int Assignment is supported in discarded effect context.
+Its original address/value order and right-to-left evaluation are preserved;
+result type is Cmm.typ_void. Ssa.instruction.result is now an optional ID, with
+None for stores and void direct Capply. Effects remain in the ordered block
+instruction list, consume no temporary IDs, and cannot be scalar operands.
+The validator enforces result presence/type, arity, address type and dominance.
+Scalar calls keep their prior text; void calls print without a result definition.
+Cload Word_int is added (Int result) for incr; its load/store chunks and mode
+are preserved. Csequence and discarded conditionals compose these effects.
+
+This is ordinary value SSA with ordered memory effects, not Memory SSA or an
+alias-aware optimization pass. No load/store reordering or elimination is done.
+The old record assignment and discarded-call boundaries are now supported by
+these rules. Clet_mut/Cassign promotion and Cextcall caml_modify write barriers
+remain explicit limits, as do initialization stores and general void functions.
+See [Experiment 12](../experiments/12_references/README.md) and its eleven cases.
+No semantic annotations or embeddings were added; stop for researcher review.

@@ -1,0 +1,5 @@
+define @camlExample__compute_269(%c_271 {mach_type: val}, %x_272 {mach_type: val}) -> {mach_type: int} {
+entry:
+    Cstore [chunk=Word_val, mode=Assignment] %c_271, %x_272
+    ret 1
+}

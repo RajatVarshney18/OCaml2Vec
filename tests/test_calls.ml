@@ -10,16 +10,20 @@ let () =
     let ch = open_out ("dumps/ssa/" ^ ir.Ssa.symbol ^ ".ssa") in
     output_string ch (Format.asprintf "%a" Ssa_printer.func ir); close_out ch) irs;
   let boundary = List.find (fun f -> String.starts_with ~prefix:"camlExample__discarded_" f.Cmm.fun_name) functions in
-  reject "void call" (fun () -> ignore (Cmm_to_ssa.lower boundary));
+  let discarded_ir=Cmm_to_ssa.lower boundary in Ssa_validate.check discarded_ir;
   let dbg = Debuginfo.none in
   let fixture = List.hd supported in
   let bad label expr = reject label (fun () -> ignore (Cmm_to_ssa.lower {fixture with Cmm.fun_body=expr})) in
+  bad "void call in value position" (Cmm.Cop(Capply Cmm.typ_void,[Cconst_symbol("f",dbg)],dbg));
   bad "indirect target" (Cmm.Cop (Capply Cmm.typ_val, [Cconst_int (1,dbg)],dbg));
   bad "float call result" (Cmm.Cop (Capply Cmm.typ_float, [Cconst_symbol ("f",dbg)],dbg));
   bad "symbol as value" (Cmm.Cconst_symbol ("f",dbg));
   let trace_cmm = ref [] and trace_ssa = ref [] in
   let rec cmm name args = cmm_eval ~call:cmm ~on_operation:(fun path -> trace_cmm := (name,path):: !trace_cmm) (List.find (fun f -> f.Cmm.fun_name=name) supported) args in
   let rec ssa name args = ssa_eval ~call:ssa ~on_operation:(fun path -> trace_ssa := (name,path):: !trace_ssa) (List.find (fun f -> f.Ssa.symbol=name) irs) args in
+  List.iter(fun x -> let args=[tag x;tag 2] in
+    require(cmm_eval ~call:cmm boundary args=ssa_eval ~call:ssa discarded_ir args)
+      "discarded call mismatch") [min_int;-1;0;1;max_int];
   let names = ["add";"direct";"nested";"bound";"branches";"operands";"constants"] in
   let rng = Random.State.make [|4142;5|] in
   let boundary = [0;1;-1;2;3;5;min_int;min_int+1;max_int-1;max_int] in

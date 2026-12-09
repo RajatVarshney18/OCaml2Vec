@@ -1,0 +1,24 @@
+*** Linearized code
+camlExample__compute_267: {example.ml:1,12-118}
+  L102:
+  if xs/30[%rbx] & 1 == 0 goto L101
+  return R/0[%rax]
+  L101:
+  *match*/31[%rdi] := val mut[xs/30[%rbx] + 8] {example.ml:4,4-24}
+  only/32[%rax] := val mut[xs/30[%rbx]] {example.ml:4,4-24}
+  if *match*/31[%rdi] & 1 == 0 goto L100
+  return R/0[%rax]
+  L100:
+  V/33[%rbx] := val mut[*match*/31[%rdi]] {example.ml:4,13-24}
+  I/34[%rax] := only/32[%rax] + V/33[%rbx] + -1 {example.ml:4,28-42}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L103:
+  compute/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := compute/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

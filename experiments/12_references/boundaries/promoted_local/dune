@@ -1,0 +1,1 @@
+(library (name refs_boundary_promoted_local) (modules example))

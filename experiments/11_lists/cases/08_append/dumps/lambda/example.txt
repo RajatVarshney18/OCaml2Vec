@@ -1,0 +1,14 @@
+(seq
+  (letrec
+    (append/267
+       (function left/268 right/269
+         (if (isint left/268) right/269
+           (makeblock 0 (field 0 left/268)
+             (apply append/267 (field 1 left/268) right/269)))))
+    (setfield_ptr(root-init) 0 (global Example!) append/267))
+  (let
+    (compute/272 =
+       (function _x/274 xs/275
+         (apply (field 0 (global Example!)) xs/275 xs/275)))
+    (setfield_ptr(root-init) 1 (global Example!) compute/272))
+  0)

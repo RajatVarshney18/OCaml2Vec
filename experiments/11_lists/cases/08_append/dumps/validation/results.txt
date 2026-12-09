@@ -1,0 +1,1 @@
+PASS 08_append: 1100 native/Cmm/SSA comparisons; empty/singleton/boundary/random lists through length 128; opcode/attribute/literal/debug paths; execution/call traces; heap contents, allocation counts, input immutability and applicable sharing/short-circuit checks.

@@ -1,0 +1,48 @@
+*** Linearized code
+camlExample__positives_267: {example.ml:1,20-121}
+  prologue {example.ml:1,20-121}
+  L102: {example.ml:1,20-121}
+  {param/29[%rax]*}
+  poll call {example.ml:1,20-121}
+  if param/29[%rax] & 1 == 0 goto L101
+  I/34[%rax] := 1
+  reload retaddr
+  return R/0[%rax]
+  L101:
+  tail/30[%rbx] := val mut[param/29[%rax] + 8] {example.ml:3,4-16}
+  head/31[%rax] := val mut[param/29[%rax]] {example.ml:3,4-16}
+  if head/31[%rax] <=s 1 goto L100
+  spilled-head/35[s0] := head/31[%rax] (spill)
+  R/0[%rax] := tail/30[%rbx]
+  {spilled-head/35[s0]*}
+  R/0[%rax] := call "camlExample__positives_267" R/0[%rax] {example.ml:3,45-59}
+  {V/32[%rax]* spilled-head/35[s0]*}
+  V/33[%rbx] := alloc 24 {example.ml:3,37-59}
+  [V/33[%rbx] + -8] := 2048 (init)
+  head/36[%rdi] := spilled-head/35[s0] (reload)
+  val[V/33[%rbx]] := head/36[%rdi] (init)
+  val[V/33[%rbx] + 8] := V/32[%rax] (init)
+  R/0[%rax] := V/33[%rbx]
+  reload retaddr
+  return R/0[%rax]
+  L100:
+  R/0[%rax] := tail/30[%rbx]
+  tailcall "camlExample__positives_267" R/0[%rax] {example.ml:3,65-79}
+  
+*** Linearized code
+camlExample__compute_271: {example.ml:4,12-32}
+  L110:
+  xs/30[%rax] := R/1[%rbx]
+  tailcall "camlExample__positives_267" R/0[%rax] {example.ml:4,20-32}
+  
+*** Linearized code
+camlExample__entry:
+  L111:
+  clos/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := clos/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

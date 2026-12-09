@@ -1,0 +1,2 @@
+val set : int ref -> int -> unit
+val compute : int ref -> int -> int

@@ -1,0 +1,19 @@
+Cifthenelse (
+  Cop (Cand,
+    [Cvar param/269; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cconst_int (1, dbg),
+  dbg,
+  Cop (Caddi,
+    [Cop (Capply val,
+       [Cconst_symbol ("camlExample__length_267", dbg);
+        Cop (Cload (Word_val, Mutable),
+          [Cop (Cadda,
+             [Cvar param/269; Cconst_int (8, dbg)],
+             dbg)],
+          dbg)],
+       dbg);
+     Cconst_int (2, dbg)],
+    dbg),
+  dbg)

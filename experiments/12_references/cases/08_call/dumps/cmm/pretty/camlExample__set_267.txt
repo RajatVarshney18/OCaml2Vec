@@ -1,0 +1,5 @@
+Csequence (
+  Cop (Cstore (Word_val, Assignment),
+    [Cvar r/269; Cvar y/270],
+    dbg),
+  Cconst_int (1, dbg))

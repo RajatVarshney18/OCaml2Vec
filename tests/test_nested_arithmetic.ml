@@ -26,7 +26,7 @@ let () =
   require (List.map (fun (i : Ssa.instruction) -> i.opcode, i.cmm_path)
              ssa.entry.instructions = expected) "opcode/order/tree-path mismatch";
   List.iteri (fun n (i : Ssa.instruction) ->
-    require (i.result = n && i.machine_type = Cmm.typ_int)
+    require (i.result = Some n && i.machine_type = Cmm.typ_int)
       "temporary numbering or machine type mismatch") ssa.entry.instructions;
 
   (* Rebuild the expression represented by the SSA def/use graph, including
@@ -40,7 +40,7 @@ let () =
     | Value (Parameter v) -> Cmm.Cvar v
     | Value (Temporary id) -> Hashtbl.find definitions id in
   List.iter (fun (i : Ssa.instruction) ->
-    Hashtbl.add definitions i.result
+    Hashtbl.add definitions (Option.get i.result)
       (Cmm.Cop (i.opcode, List.map expand i.operands, i.debug))) ssa.entry.instructions;
   let result = match ssa.entry.terminator with Ssa.Ret op -> op | _ -> failwith "expected ret" in
   require (expand result = f.fun_body) "SSA does not reconstruct the original Cmm tree";

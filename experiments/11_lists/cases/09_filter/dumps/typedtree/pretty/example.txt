@@ -1,0 +1,31 @@
+Typedtree module Example (inspection only)
+Tstr_value Recursive
+  Tpat_var positives_267 : int list -> int list
+    Texp_function parameter param_270 : int list -> int list
+      Tpat_construct []
+      Texp_construct [] : int list
+      Tpat_construct ::
+        Tpat_var head_268 : int
+        Tpat_var tail_269 : int list
+      Texp_ifthenelse : int list
+        Texp_apply : bool
+          Texp_ident Stdlib.> : int -> int -> bool
+          Texp_ident head : int
+          Texp_constant 0 : int
+        Texp_construct :: : int list
+          Texp_ident head : int
+          Texp_apply : int list
+            Texp_ident positives : int list -> int list
+            Texp_ident tail : int list
+        Texp_apply : int list
+          Texp_ident positives : int list -> int list
+          Texp_ident tail : int list
+Tstr_value Nonrecursive
+  Tpat_var compute_271 : 'a -> int list -> int list
+    Texp_function parameter _x_273 : 'a -> int list -> int list
+      Tpat_var _x_273 : 'a
+      Texp_function parameter xs_274 : int list -> int list
+        Tpat_var xs_274 : int list
+        Texp_apply : int list
+          Texp_ident positives : int list -> int list
+          Texp_ident xs : int list

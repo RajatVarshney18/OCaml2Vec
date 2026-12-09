@@ -1,0 +1,6 @@
+(seq
+  (let
+    (compute/267 =
+       (function r/269 y/270[int] : int (setfield_imm 0 r/269 y/270)))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

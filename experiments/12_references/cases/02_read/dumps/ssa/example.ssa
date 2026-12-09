@@ -1,0 +1,7 @@
+define @camlExample__compute_267(%r_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %r_269
+    %t1 {mach_type: int} = Caddi %t0, %y_270
+    %t2 {mach_type: int} = Caddi %t1, -1
+    ret %t2
+}

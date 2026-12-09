@@ -1,0 +1,2 @@
+val add_each : int -> int list -> int list
+val compute : int -> int list -> int list

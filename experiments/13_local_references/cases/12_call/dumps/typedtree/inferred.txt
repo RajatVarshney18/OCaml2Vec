@@ -1,0 +1,2 @@
+val add : int -> int -> int
+val compute : int -> int -> int

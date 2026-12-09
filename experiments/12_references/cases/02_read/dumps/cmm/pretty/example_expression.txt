@@ -1,0 +1,9 @@
+Cop (Caddi,
+  [Cop (Caddi,
+     [Cop (Cload (Word_val, Mutable),
+        [Cvar r/269],
+        dbg);
+      Cvar y/270],
+     dbg);
+   Cconst_int (-1, dbg)],
+  dbg)

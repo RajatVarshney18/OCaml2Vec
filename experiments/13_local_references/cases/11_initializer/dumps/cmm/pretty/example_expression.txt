@@ -1,0 +1,23 @@
+Clet_mut (a/271, int,
+  Cvar x/269,
+  Clet_mut (b/272, int,
+    Csequence (
+      Cassign (a/271,
+        Cop (Caddi,
+          [Cop (Caddi,
+             [Cvar a/271; Cvar y/270],
+             dbg);
+           Cconst_int (-1, dbg)],
+          dbg)),
+      Cvar a/271),
+    Csequence (
+      Cassign (b/272,
+        Cop (Caddi,
+          [Cvar b/272; Cconst_int (2, dbg)],
+          dbg)),
+      Cop (Caddi,
+        [Cop (Caddi,
+           [Cvar a/271; Cvar b/272],
+           dbg);
+         Cconst_int (-1, dbg)],
+        dbg))))

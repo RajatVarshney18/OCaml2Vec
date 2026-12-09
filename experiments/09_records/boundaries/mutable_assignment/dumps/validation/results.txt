@@ -1,0 +1,1 @@
+Supported since Experiment 12: Cstore Word_val Assignment.

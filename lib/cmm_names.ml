@@ -30,8 +30,11 @@ let comparison = function
   | Cgt -> "Cgt" | Cle -> "Cle" | Cge -> "Cge"
 let operation_with_attributes op = match op with
   | (Cmm.Ccmpi predicate | Ccmpa predicate) -> operation op ^ " [predicate=" ^ comparison predicate ^ "]"
-  | Cmm.Cload ((Word_val | Byte_unsigned) as chunk, mutability) -> "Cload [chunk=" ^
-      (match chunk with Cmm.Word_val -> "Word_val" | _ -> "Byte_unsigned") ^ ", mutability=" ^
+  | Cmm.Cload ((Word_val | Word_int | Byte_unsigned) as chunk, mutability) -> "Cload [chunk=" ^
+      (match chunk with Cmm.Word_val -> "Word_val" | Word_int -> "Word_int" | _ -> "Byte_unsigned") ^ ", mutability=" ^
       (match mutability with Asttypes.Mutable -> "Mutable" | Immutable -> "Immutable") ^ "]"
+  | Cmm.Cstore ((Word_val | Word_int) as chunk, mode) -> "Cstore [chunk=" ^ (match chunk with Cmm.Word_val -> "Word_val" | _ -> "Word_int") ^ ", mode=" ^
+      (match mode with Lambda.Assignment -> "Assignment" | Heap_initialization -> "Heap_initialization"
+       | Root_initialization -> "Root_initialization") ^ "]"
   | Cmm.Capply ty -> Format.asprintf "Capply [result_mach_type=%a]" Printcmm.machtype ty
   | _ -> operation op

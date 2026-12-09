@@ -1,0 +1,20 @@
+*** Linearized code
+camlExample__compute_267: {example.ml:1,12-64}
+  L100: {example.ml:2,18-29}
+  [r/29[%rax]] +:= 2 {example.ml:2,18-29}
+  V/31[%rdi] := val mut[r/29[%rax]] {example.ml:2,31-33}
+  val[r/29[%rax]] := y/30[%rbx] (assign) {example.ml:2,3-9}
+  V/32[%rax] := val mut[r/29[%rax]] {example.ml:2,11-13}
+  I/33[%rax] := I/33[%rax] + V/31[%rdi] {example.ml:2,2-34}
+  I/34[%rax] := I/34[%rax] + -1 {example.ml:2,2-34}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L101:
+  compute/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := compute/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

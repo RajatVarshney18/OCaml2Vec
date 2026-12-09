@@ -1,0 +1,14 @@
+define @camlExample__compute_267(%_x_269 {mach_type: val}, %xs_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Cand %xs_270, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: addr} = Cadda %xs_270, 8
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    br b3
+b3:
+    %t3 {mach_type: val} = phi [b1: 1], [b2: %t2]
+    ret %t3
+}

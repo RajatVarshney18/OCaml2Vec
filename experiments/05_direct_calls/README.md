@@ -347,3 +347,10 @@ entry:
 }
 ```
 
+
+## Update in Experiment 12
+
+The discarded direct-call example is now supported: Capply typ_void emits an
+ordered instruction with no result. Five additional Cmm/SSA checks cover the
+former boundary; void calls in scalar-value positions are still rejected.
+The earlier rejection description is historical.

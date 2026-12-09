@@ -1,0 +1,42 @@
+*** Linearized code
+camlExample__append_267: {example.ml:1,15-105}
+  prologue
+  L101:
+  if left/29[%rax] & 1 == 0 goto L100
+  R/0[%rax] := right/30[%rbx]
+  reload retaddr
+  return R/0[%rax]
+  L100:
+  spilled-left/35[s0] := left/29[%rax] (spill)
+  V/31[%rax] := val mut[left/29[%rax] + 8] {example.ml:3,4-16}
+  {spilled-left/35[s0]*}
+  R/0[%rax] := call "camlExample__append_267" R/0[%rax] R/1[%rbx] {example.ml:3,28-45}
+  {V/32[%rax]* spilled-left/35[s0]*}
+  V/33[%rbx] := alloc 24 {example.ml:3,20-45}
+  [V/33[%rbx] + -8] := 2048 (init)
+  left/36[%rdi] := spilled-left/35[s0] (reload)
+  V/34[%rdi] := val mut[left/36[%rdi]] {example.ml:3,4-16}
+  val[V/33[%rbx]] := V/34[%rdi] (init)
+  val[V/33[%rbx] + 8] := V/32[%rax] (init)
+  R/0[%rax] := V/33[%rbx]
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_272: {example.ml:4,12-32}
+  L106:
+  xs/30[%rax] := R/1[%rbx]
+  R/1[%rbx] := xs/30[%rax]
+  tailcall "camlExample__append_267" R/0[%rax] R/1[%rbx] {example.ml:4,20-32}
+  
+*** Linearized code
+camlExample__entry:
+  L107:
+  clos/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := clos/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  
