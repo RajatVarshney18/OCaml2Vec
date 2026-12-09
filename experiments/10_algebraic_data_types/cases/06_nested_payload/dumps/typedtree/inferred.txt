@@ -1,0 +1,3 @@
+type inner = I of int * int
+type outer = O of inner | P of int
+val compute : int -> int -> outer

@@ -18,7 +18,7 @@ let untag n = Int64.to_int (Int64.shift_right n 1)
 
 (* Traces contain executed Cop source paths and selected Cifthenelse edges.
    They detect accidental speculation, omission and evaluation-order changes. *)
-exception Static_exit of int
+exception Static_exit of int * int64 list
 
 let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun _ _ -> failwith "unresolved Cmm call") ?(on_operation = fun _ -> ()) ?(on_branch = fun _ _ -> ())
     (f : Cmm.fundecl) values =
@@ -26,11 +26,18 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
     Backend_var.Map.add (Backend_var.With_provenance.var v) n env)
       Backend_var.Map.empty f.fun_args values in
   let rec eval env path = function
-    | Cmm.Ccatch (Nonrecursive, [(id, [], handler, _)], body) ->
-        (try eval env (path @ [0]) body with Static_exit target when target = id ->
+    | Cmm.Ccatch (Nonrecursive, [(id, params, handler, _)], body) ->
+        (try eval env (path @ [0]) body with Static_exit (target, values) when target = id ->
+          let env=List.fold_left2 (fun env (binding,_) value ->
+            Backend_var.Map.add (Backend_var.With_provenance.var binding) value env) env params values in
           eval env (path @ [1]) handler)
     | Ccatch (_, [], body) -> eval env (path @ [0]) body
-    | Cexit (id, []) -> raise (Static_exit id)
+    | Cexit (id, args) ->
+        let rec arguments n = function
+          | [] -> []
+          | arg::rest -> let rest=arguments (n+1) rest in
+              let value=eval env (path@[n]) arg in value::rest in
+        raise (Static_exit (id, arguments 0 args))
     | Cmm.Cconst_natint (n,_) -> Int64.of_nativeint n
     | Cmm.Cconst_int (n, _) -> Int64.of_int n
     | Cvar v -> Backend_var.Map.find v env
@@ -68,6 +75,7 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
         let b = eval env (path @ [1]) b in
         let a = eval env (path @ [0]) a in
         let result = match op with
+          | Cand -> Int64.logand a b
           | Caddi -> Int64.add a b | Csubi -> Int64.sub a b | Cmuli -> Int64.mul a b
           | Clsl when b >= 0L && b < 64L -> Int64.shift_left a (Int64.to_int b)
           | Casr when b >= 0L && b < 64L -> Int64.shift_right a (Int64.to_int b)
@@ -122,6 +130,7 @@ let ssa_eval ?(memory = fun _ _ -> failwith "no SSA memory model") ?(call = fun 
       let result = match i.opcode, i.operands with
         | (Cmm.Calloc | Cadda | Cload _) as op, args -> memory op (List.map operand args)
         | Cmm.Capply _, Symbol (name,_) :: args -> call name (List.map operand args)
+        | Cmm.Cand, [a; b] -> Int64.logand (operand a) (operand b)
         | Cmm.Csubi, [a; b] -> Int64.sub (operand a) (operand b)
         | Cmm.Clsl, [a; Constant (count, _)] when count >= 0 && count < 64 ->
             Int64.shift_left (operand a) count

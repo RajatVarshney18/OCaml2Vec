@@ -1,9 +1,9 @@
-(* Supported machine operations, including dynamic tag-0 block allocation and loads. Shared by lowering and validation
+(* Supported machine operations, including dynamic ordinary constructor block allocation and loads. Shared by lowering and validation
    so their accepted arity, result type and shift domain cannot diverge.
    Result types follow OCaml 4.14.2 asmcomp/selectgen.ml:oper_result_type. *)
 let is_supported = function
-  | Cmm.Calloc | Cload (Word_val, _) | Cadda -> true
-  | Cmm.Caddi | Csubi | Clsl | Cmuli | Casr | Ccmpi _ | Ccmpa _ | Capply _ -> true
+  | Cmm.Calloc | Cload ((Word_val | Byte_unsigned), _) | Cadda -> true
+  | Cmm.Cand | Caddi | Csubi | Clsl | Cmuli | Casr | Ccmpi _ | Ccmpa _ | Capply _ -> true
   | _ -> false
 
 let check_operands opcode operands =
@@ -14,14 +14,18 @@ let check_operands opcode operands =
         let header = match operand with
           | Ssa.Constant (n,_) -> Nativeint.of_int n
           | Native_constant(n,_) -> n | _ -> assert false in
-        if List.length fields >= 1 && header = Nativeint.shift_left (Nativeint.of_int (List.length fields)) 10 &&
+        (* Low 8 bits are the constructor tag; bits 8..9 must be zero.
+           246 and above are reserved runtime tags, not ordinary variants. *)
+        if List.length fields >= 1 && Nativeint.shift_right_logical header 10 = Nativeint.of_int (List.length fields) &&
+           Nativeint.logand header 1023n <= 245n &&
            not (List.exists (function Ssa.Symbol _ -> true | _ -> false) fields)
-        then Ok Cmm.typ_val else Error "Calloc requires a tag-0 block header matching its fields"
-    | Calloc, _ -> Error "Calloc requires a literal tag-0 block header"
+        then Ok Cmm.typ_val else Error "Calloc requires an ordinary constructor header (tag 0..245, zero color bits) matching its fields"
+    | Calloc, _ -> Error "Calloc requires a literal ordinary constructor header (tag 0..245, zero color bits)"
     | Cload (Word_val, _), [_] -> Ok Cmm.typ_val
+    | Cload (Byte_unsigned, _), [_] -> Ok Cmm.typ_int
     | Cload _, _ -> Error "Cload requires one address"
-    | Cadda, [_; Ssa.Constant (offset,_)] when offset >= 0 && offset mod 8 = 0 -> Ok Cmm.typ_addr
-    | Cadda, _ -> Error "Cadda requires a literal nonnegative word-aligned offset"
+    | Cadda, [_; Ssa.Constant (offset,_)] when offset = -8 || (offset >= 0 && offset mod 8 = 0) -> Ok Cmm.typ_addr
+    | Cadda, _ -> Error "Cadda requires a literal field offset (nonnegative, word-aligned) or header offset -8"
     | Cmm.Capply ty, Ssa.Symbol _ :: args ->
         if ty <> Cmm.typ_int && ty <> Cmm.typ_val then Error "Capply requires scalar int/val result; void calls are unsupported"
         else if List.exists (function Ssa.Symbol _ -> true | _ -> false) args then

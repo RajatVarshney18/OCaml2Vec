@@ -277,3 +277,16 @@ The original specification and installed compiler were not edited.
 
 No semantic enrichment or embedding work was performed. No subsequent
 experiment was started. Stop here until the researcher approves continuation.
+
+## 2026-12-07 — Experiment 10 completed: ordinary algebraic data types
+
+Implemented the next approved milestone after records. Main Number(x+y) example
+plus nine separate cases cover ordinary constructors, exhaustive matches,
+option/result, nested payloads, guarded or-patterns, inline records and unboxing.
+Added Cand; extended allocation tags, header addresses, unsigned byte loads and
+single nonrecursive static-handler arguments. Exact Cmm names/attributes retained.
+11,000 new native/Cmm/SSA comparisons pass; total 100,454. Two real unsupported
+fixtures reject explicitly. Dune build/runtest pass; 121 earlier saved SSA files
+remain byte-identical. Full artifacts and explanations are under
+experiments/10_algebraic_data_types. No semantic enrichment or embeddings.
+Stopped for review; subsequent features are not implemented.

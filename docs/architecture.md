@@ -334,3 +334,23 @@ cases, including actual Cmm/SSA and native validation. The tuple test heap is
 shared by both suites through aggregate_heap_support; production translation
 uses no interpreter heap. Existing descriptions of the two-field minimum are
 historical and superseded by the nonempty tag-0 block rule above.
+
+## Experiment 10 — ordinary algebraic data types
+
+The current subset supersedes the historical tag-zero-only allocation rule:
+Calloc accepts nonempty blocks with matching literal size, tag 0..245 and zero
+color bits. Cand is a new scalar bitwise opcode (Int result). Cadda additionally
+accepts -8, the header offset on this pinned target. Cload Byte_unsigned preserves
+its mutability and returns Int; Word_val still returns Val. This represents the
+compiler's immediate/block tests and constructor-tag reads without semantic inference.
+
+Single nonrecursive Ccatch handlers now accept scalar Int/Val parameters.
+Cexit evaluates arguments right to left, checks arity and machine compatibility,
+and records predecessor/value edges. Handler parameters use incoming phis or a
+single predecessor's operand, scoped only to the handler. Phi types are actual
+incoming joins, possibly narrower than the declared Val constraint. Multiple and
+recursive handlers remain unsupported. Existing argument-free behavior is unchanged.
+
+See [Experiment 10](../experiments/10_algebraic_data_types/README.md) and its nine
+separate cases for memory layouts, tag-sensitive validation and explicit limits.
+Semantic enrichment, embeddings and subsequent features remain deferred.

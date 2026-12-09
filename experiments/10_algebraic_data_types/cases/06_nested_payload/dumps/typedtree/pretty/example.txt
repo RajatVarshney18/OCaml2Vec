@@ -1,0 +1,13 @@
+Typedtree module Example (inspection only)
+Tstr_type type inner = I of int * int
+Tstr_type type outer = O of inner | P of int
+Tstr_value Nonrecursive
+  Tpat_var compute_272 : int -> int -> outer
+    Texp_function parameter x_274 : int -> int -> outer
+      Tpat_var x_274 : int
+      Texp_function parameter y_275 : int -> outer
+        Tpat_var y_275 : int
+        Texp_construct O : outer
+          Texp_construct I : inner
+            Texp_ident x : int
+            Texp_ident y : int

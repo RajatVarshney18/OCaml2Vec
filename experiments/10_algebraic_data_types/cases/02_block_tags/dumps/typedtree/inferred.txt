@@ -1,0 +1,2 @@
+type t = A of int | B of int * int | C of int
+val compute : int -> int -> t

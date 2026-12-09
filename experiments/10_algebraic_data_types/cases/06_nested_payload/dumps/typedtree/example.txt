@@ -1,0 +1,97 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[1,0+27])
+    Tstr_type Rec
+    [
+      type_declaration inner/267 (example.ml[1,0+0]..example.ml[1,0+27])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ttype_variant
+            [
+              (example.ml[1,0+13]..example.ml[1,0+27])
+                I/268
+                [
+                  core_type (example.ml[1,0+18]..example.ml[1,0+21])
+                    Ttyp_constr "int/1!"
+                    []
+                  core_type (example.ml[1,0+24]..example.ml[1,0+27])
+                    Ttyp_constr "int/1!"
+                    []
+                ]
+                None
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[2,28+0]..example.ml[2,28+34])
+    Tstr_type Rec
+    [
+      type_declaration outer/269 (example.ml[2,28+0]..example.ml[2,28+34])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ttype_variant
+            [
+              (example.ml[2,28+13]..example.ml[2,28+23])
+                O/270
+                [
+                  core_type (example.ml[2,28+18]..example.ml[2,28+23])
+                    Ttyp_constr "inner/267"
+                    []
+                ]
+                None
+              (example.ml[2,28+24]..example.ml[2,28+34])
+                P/271
+                [
+                  core_type (example.ml[2,28+31]..example.ml[2,28+34])
+                    Ttyp_constr "int/1!"
+                    []
+                ]
+                None
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[3,63+0]..example.ml[3,63+29])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[3,63+4]..example.ml[3,63+11])
+          Tpat_var "compute/272"
+        expression (example.ml[3,63+12]..example.ml[3,63+29]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[3,63+12]..example.ml[3,63+13])
+                Tpat_var "x/274"
+              expression (example.ml[3,63+14]..example.ml[3,63+29]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[3,63+14]..example.ml[3,63+15])
+                      Tpat_var "y/275"
+                    expression (example.ml[3,63+18]..example.ml[3,63+29])
+                      Texp_construct "O"
+                      [
+                        expression (example.ml[3,63+20]..example.ml[3,63+29])
+                          Texp_construct "I"
+                          [
+                            expression (example.ml[3,63+24]..example.ml[3,63+25])
+                              Texp_ident "x/274"
+                            expression (example.ml[3,63+26]..example.ml[3,63+27])
+                              Texp_ident "y/275"
+                          ]
+                      ]
+                ]
+          ]
+    ]
+]
+

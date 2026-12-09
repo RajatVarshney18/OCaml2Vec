@@ -1,0 +1,8 @@
+Cop (Calloc,
+  [Cconst_natint (1024n, dbg);
+   Cop (Calloc,
+     [Cconst_natint (2048n, dbg);
+      Cvar x/274;
+      Cvar y/275],
+     dbg)],
+  dbg)

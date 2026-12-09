@@ -30,9 +30,9 @@ let rec expression indent (e : Typedtree.expression) =
       expression (indent + 2) condition;
       expression (indent + 2) ifso;
       Option.iter (expression (indent + 2)) ifnot
-  | Texp_construct (_, constructor, []) when
-      List.mem constructor.Types.cstr_name ["true"; "false"; "()"] ->
-      line ("Texp_construct " ^ constructor.Types.cstr_name)
+  | Texp_construct (_, constructor, args) ->
+      line ("Texp_construct " ^ constructor.Types.cstr_name);
+      List.iter (expression (indent+2)) args
   | Texp_record {fields; extended_expression; _} ->
       line "Texp_record";
       Option.iter (expression (indent+2)) extended_expression;
@@ -59,6 +59,9 @@ and computation_pattern indent (p : Typedtree.computation Typedtree.general_patt
   | Tpat_exception _ -> failwith "Typedtree inspector: exception pattern unsupported"
 and pattern indent (p : Typedtree.pattern) =
   match p.pat_desc with
+  | Tpat_construct (_, constructor, args, _) ->
+      Format.printf "%sTpat_construct %s@." (String.make indent ' ') constructor.Types.cstr_name;
+      List.iter (pattern (indent+2)) args
   | Tpat_record (fields,_) ->
       Format.printf "%sTpat_record@." (String.make indent ' ');
       List.iter (fun (_,label,p) ->

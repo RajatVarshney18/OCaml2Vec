@@ -1,0 +1,25 @@
+Typedtree module Example (inspection only)
+Tstr_type type t = A of int | B of int * int | C of int
+Tstr_value Nonrecursive
+  Tpat_var compute_271 : int -> int -> t
+    Texp_function parameter x_273 : int -> int -> t
+      Tpat_var x_273 : int
+      Texp_function parameter y_274 : int -> t
+        Tpat_var y_274 : int
+        Texp_ifthenelse : t
+          Texp_apply : bool
+            Texp_ident Stdlib.< : int -> int -> bool
+            Texp_ident x : int
+            Texp_constant 0 : int
+          Texp_construct A : t
+            Texp_ident x : int
+          Texp_ifthenelse : t
+            Texp_apply : bool
+              Texp_ident Stdlib.< : int -> int -> bool
+              Texp_ident y : int
+              Texp_constant 0 : int
+            Texp_construct B : t
+              Texp_ident x : int
+              Texp_ident y : int
+            Texp_construct C : t
+              Texp_ident y : int

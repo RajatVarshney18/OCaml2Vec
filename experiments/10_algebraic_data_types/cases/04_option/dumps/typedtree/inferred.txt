@@ -1,0 +1,2 @@
+val read : int option -> int
+val compute : int -> int -> int

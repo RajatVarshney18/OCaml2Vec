@@ -1,0 +1,62 @@
+Typedtree module Example (inspection only)
+Tstr_type type t = Empty | Stop | A of int | B of int * int | C of int
+Tstr_value Nonrecursive
+  Tpat_var read_273 : t -> int
+    Texp_function parameter param_279 : t -> int
+      Tpat_construct Empty
+      Texp_constant 10 : int
+      Tpat_construct Stop
+      Texp_constant 20 : int
+      Tpat_construct A
+        Tpat_var n_275 : int
+      Texp_ident n : int
+      Tpat_construct B
+        Tpat_var x_276 : int
+        Tpat_var y_277 : int
+      Texp_apply : int
+        Texp_ident Stdlib.+ : int -> int -> int
+        Texp_ident x : int
+        Texp_ident y : int
+      Tpat_construct C
+        Tpat_var n_278 : int
+      Texp_apply : int
+        Texp_ident Stdlib.+ : int -> int -> int
+        Texp_ident n : int
+        Texp_constant 1 : int
+Tstr_value Nonrecursive
+  Tpat_var compute_280 : int -> int -> int
+    Texp_function parameter x_282 : int -> int -> int
+      Tpat_var x_282 : int
+      Texp_function parameter y_283 : int -> int
+        Tpat_var y_283 : int
+        Texp_apply : int
+          Texp_ident read : t -> int
+          Texp_ifthenelse : t
+            Texp_apply : bool
+              Texp_ident Stdlib.= : int -> int -> bool
+              Texp_ident x : int
+              Texp_constant 0 : int
+            Texp_construct Empty : t
+            Texp_ifthenelse : t
+              Texp_apply : bool
+                Texp_ident Stdlib.= : int -> int -> bool
+                Texp_ident y : int
+                Texp_constant 0 : int
+              Texp_construct Stop : t
+              Texp_ifthenelse : t
+                Texp_apply : bool
+                  Texp_ident Stdlib.< : int -> int -> bool
+                  Texp_ident x : int
+                  Texp_constant 0 : int
+                Texp_construct A : t
+                  Texp_ident x : int
+                Texp_ifthenelse : t
+                  Texp_apply : bool
+                    Texp_ident Stdlib.< : int -> int -> bool
+                    Texp_ident y : int
+                    Texp_constant 0 : int
+                  Texp_construct B : t
+                    Texp_ident x : int
+                    Texp_ident y : int
+                  Texp_construct C : t
+                    Texp_ident y : int

@@ -1,0 +1,14 @@
+define @camlExample__read_267(%param_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Cand %param_270, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_270
+    %t2 {mach_type: int} = Caddi %t1, 2
+    br b3
+b3:
+    %t3 {mach_type: int} = phi [b1: 1], [b2: %t2]
+    ret %t3
+}

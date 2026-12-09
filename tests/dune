@@ -454,3 +454,53 @@
  (alias runtest)
  (deps run_record_boundary.sh ../experiments/09_records/boundaries/static_constant/example.ml)
  (action (run sh %{dep:run_record_boundary.sh} %{exe:test_record_boundary.exe} %{dep:../experiments/09_records/boundaries/static_constant/example.ml} static_constant)))
+
+(executable (name test_adt) (modules test_adt) (libraries ocaml2vec arithmetic_support aggregate_heap_support))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/example.ml ../experiments/10_algebraic_data_types/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/example.ml} %{dep:../experiments/10_algebraic_data_types/native_harness.ml} main)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/01_constant_constructors/example.ml ../experiments/10_algebraic_data_types/cases/01_constant_constructors/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/01_constant_constructors/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/01_constant_constructors/native_harness.ml} 01_constant_constructors)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/02_block_tags/example.ml ../experiments/10_algebraic_data_types/cases/02_block_tags/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/02_block_tags/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/02_block_tags/native_harness.ml} 02_block_tags)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/03_mixed_match/example.ml ../experiments/10_algebraic_data_types/cases/03_mixed_match/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/03_mixed_match/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/03_mixed_match/native_harness.ml} 03_mixed_match)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/04_option/example.ml ../experiments/10_algebraic_data_types/cases/04_option/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/04_option/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/04_option/native_harness.ml} 04_option)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/05_result/example.ml ../experiments/10_algebraic_data_types/cases/05_result/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/05_result/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/05_result/native_harness.ml} 05_result)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/06_nested_payload/example.ml ../experiments/10_algebraic_data_types/cases/06_nested_payload/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/06_nested_payload/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/06_nested_payload/native_harness.ml} 06_nested_payload)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/07_guard_and_or_pattern/example.ml ../experiments/10_algebraic_data_types/cases/07_guard_and_or_pattern/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/07_guard_and_or_pattern/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/07_guard_and_or_pattern/native_harness.ml} 07_guard_and_or_pattern)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/08_inline_record/example.ml ../experiments/10_algebraic_data_types/cases/08_inline_record/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/08_inline_record/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/08_inline_record/native_harness.ml} 08_inline_record)))
+
+(rule (alias runtest)
+ (deps run_matching.sh ../experiments/10_algebraic_data_types/cases/09_unboxed_variant/example.ml ../experiments/10_algebraic_data_types/cases/09_unboxed_variant/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_adt.exe} %{dep:../experiments/10_algebraic_data_types/cases/09_unboxed_variant/example.ml} %{dep:../experiments/10_algebraic_data_types/cases/09_unboxed_variant/native_harness.ml} 09_unboxed_variant)))
+
+(rule (alias runtest) (deps run_record_boundary.sh ../experiments/10_algebraic_data_types/boundaries/static_constant/example.ml)
+ (action (run sh %{dep:run_record_boundary.sh} %{exe:test_adt_boundary.exe} %{dep:../experiments/10_algebraic_data_types/boundaries/static_constant/example.ml} static_constant)))
+
+(rule (alias runtest) (deps run_record_boundary.sh ../experiments/10_algebraic_data_types/boundaries/float_payload/example.ml)
+ (action (run sh %{dep:run_record_boundary.sh} %{exe:test_adt_boundary.exe} %{dep:../experiments/10_algebraic_data_types/boundaries/float_payload/example.ml} float_payload)))
+
+(executable (name test_adt_boundary) (modules test_adt_boundary) (libraries ocaml2vec arithmetic_support))

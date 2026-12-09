@@ -1,0 +1,39 @@
+define @camlExample__read_273(%param_279 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Cand %param_279, 1
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: int} = Casr %param_279, 1
+    condbr %t1, b4, b5
+b2:
+    %t3 {mach_type: addr} = Cadda %param_279, -8
+    %t4 {mach_type: int} = Cload [chunk=Byte_unsigned, mutability=Mutable] %t3
+    switch %t4 [0: b7, 1: b8, 2: b9]
+b3:
+    %t14 {mach_type: val} = phi [b6: %t2], [b10: %t13]
+    ret %t14
+b4:
+    br b6
+b5:
+    br b6
+b6:
+    %t2 {mach_type: int} = phi [b4: 41], [b5: 21]
+    br b3
+b7:
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_279
+    br b10
+b8:
+    %t6 {mach_type: addr} = Cadda %param_279, 8
+    %t7 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t6
+    %t8 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_279
+    %t9 {mach_type: int} = Caddi %t8, %t7
+    %t10 {mach_type: int} = Caddi %t9, -1
+    br b10
+b9:
+    %t11 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_279
+    %t12 {mach_type: int} = Caddi %t11, 2
+    br b10
+b10:
+    %t13 {mach_type: val} = phi [b7: %t5], [b8: %t10], [b9: %t12]
+    br b3
+}

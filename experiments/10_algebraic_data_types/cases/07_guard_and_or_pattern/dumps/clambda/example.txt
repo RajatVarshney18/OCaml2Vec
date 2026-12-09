@@ -1,0 +1,26 @@
+
+clambda:
+(seq
+  (let
+    (read/271
+       (closure 
+         (fun camlExample__read_271:int 1  param/276
+           (catch
+             (switch param/276 
+             case int 0: 2
+             case tag 0:
+               (let (n/273 (field 0 param/276))
+                 (if (< n/273 0) 0 (exit 1 n/273)))
+             case tag 1: (exit 1 (field 0 param/276)))
+            with (1 n/274[int]) (+ n/274 1))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) read/271))
+  (let
+    (compute/277
+       (closure 
+         (fun camlExample__compute_277:int 2  x/279[int] y/280[int]
+           (apply* camlExample__read_271 
+             (if (== x/279 0) 0
+               (if (< y/280 0) (makeblock 0 (int) x/279)
+                 (makeblock 1 (int) y/280))))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/277))
+  0)

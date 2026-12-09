@@ -124,3 +124,25 @@ field_address/get_field at lines 622–628 supply offsets and Cload Word_val.
 The observed boxed one-field source produces Cconst_natint 1024 and Calloc;
 its explicitly unboxed counterpart produces only arithmetic. The actual mutation,
 float-record and static-record boundaries preserve their stock Cmm and diagnostics.
+
+## Experiment 10 — source audit for ordinary variants
+
+Inspected the locally installed upstream 4.14.2 sources under
+`~/.opam/4.14.2/.opam-switch/sources/ocaml-base-compiler.4.14.2/`:
+
+- `lambda/translcore.ml:328–354`: Cstr_constant becomes an integer constant;
+  Cstr_block becomes a constant block or Pmakeblock(tag, Immutable, shape);
+  Cstr_unboxed uses its payload. Inline-record constructor payload is reused.
+- `asmcomp/cmm_helpers.ml:650–659`: tag_offset is -size_int on little endian;
+  get_tag uses Cload(Byte_unsigned, Mutable) over Cadda. The word-addressed
+  alternative is not used on our amd64 target.
+- `asmcomp/selectgen.ml:65–83`: Cload Word_val returns Val; byte loads return
+  Int; Cand returns Int; Cadda returns Addr; Calloc returns Val.
+- `asmcomp/selectgen.ml:774–830`: handlers bind typed parameter registers;
+  exits evaluate arguments, transfer them and terminate; Addr exit arguments
+  are forbidden. Our SSA uses predecessor phis instead of register moves.
+- `runtime/caml/mlvalues.h`: header/tag layout and reserved runtime tags,
+  starting at Lazy_tag 246. The ordinary block acceptance range is 0..245.
+
+Actual stock Cmm fixtures cover immediate/block tests, tag switches, payload
+loads, shared handler arguments, inline-record layouts and explicit unboxing.

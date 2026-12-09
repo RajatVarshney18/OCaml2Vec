@@ -1,0 +1,13 @@
+Typedtree module Example (inspection only)
+Tstr_type type t = Wrap of int [@@unboxed]
+Tstr_value Nonrecursive
+  Tpat_var compute_269 : int -> int -> t
+    Texp_function parameter x_271 : int -> int -> t
+      Tpat_var x_271 : int
+      Texp_function parameter y_272 : int -> t
+        Tpat_var y_272 : int
+        Texp_construct Wrap : t
+          Texp_apply : int
+            Texp_ident Stdlib.+ : int -> int -> int
+            Texp_ident x : int
+            Texp_ident y : int

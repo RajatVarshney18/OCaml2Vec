@@ -1,4 +1,4 @@
-# Opcode vocabulary — through Experiment 04
+# Opcode vocabulary — through Experiment 10
 
 | Token | Category | Original constructor | Operands | Attributes | Machine constraint | Lowering / semantics | First experiment |
 |---|---|---|---|---|---|---|---|
@@ -11,11 +11,12 @@
 | `phi` | Structural | Custom `Ssa.phi`, from expression result merge | One predecessor/value pair per incoming edge | Cmm debug/path retained | Incoming scalar `Int`/`Val`; result is compiler machine-type join | Select the value from the actual incoming edge; no computation or cast | 04 |
 | `Csubi` | Computational | `Cmm.Csubi` | Two ordered scalar words | None | Int/Val operands, Int result | Subtraction modulo 2^64; used by boolean negation | 06 |
 | `Clsl` | Computational | `Cmm.Clsl` | Word and literal count 0..63 | None | Int/Val word, Int result | Left shift, low 64 bits; used to tag comparison results | 06 |
-| `Calloc` | Computational | `Cmm.Calloc` | Header followed by fields | Header retained as an operand | Literal tag-0 header matching at least one Int/Val field; Val result (one-field extension in 09) | Allocate and initialize a supported tag-0 block (tuples/regular records) | 07 |
-| `Cadda` | Computational | `Cmm.Cadda` | Base address, byte offset | None | Val/Addr base, literal nonnegative multiple of 8; Addr result | Compute a derived field address | 07 |
-| `Cload` | Computational | `Cmm.Cload` | One address | Original Word_val chunk and Mutable/Immutable flag | Val/Addr input; Val result | Read a word-valued field | 07 |
+| `Calloc` | Computational | `Cmm.Calloc` | Header followed by fields | Header retained as an operand | Literal size-matching header, tag 0..245, zero color bits, at least one Int/Val field; Val result | Allocate and initialize an ordinary block (tuples, records, variant payloads) | 07 |
+| `Cadda` | Computational | `Cmm.Cadda` | Base address, byte offset | None | Val/Addr base, literal nonnegative multiple of 8 or -8; Addr result | Compute a derived field/header address | 07 |
+| `Cload` | Computational | `Cmm.Cload` | One address | Original Word_val or Byte_unsigned chunk and Mutable/Immutable flag | Val/Addr input; Word_val → Val, Byte_unsigned → Int | Read a payload word or zero-extended header byte | 07 |
 | `Ccmpa` | Computational | `Cmm.Ccmpa of integer_comparison` | Two scalar words | Original comparison predicate | Int/Val inputs, Int result | Unsigned comparison, raw 0/1; preserves compiler integer-match range tests | 08 |
 | `switch` | Structural | Custom Ssa.Switch from Cmm.Cswitch | Int selector and index-to-target table | Original debug/path retained | Nonempty valid target table | Jump to table[selector]; original surrounding guard handles out-of-range inputs | 08 |
+| `Cand` | Computational | `Cmm.Cand` | Two scalar words | None | Int/Val inputs, Int result | Bitwise AND; preserves immediate/block discrimination | 10 |
 | `ret` | Structural | Custom `Ssa.Ret` | One defined value or literal | None | Same machine type as function result | Return the lowered body's value | 01 |
 
 `val` and `int` are machine-type tokens, explicitly printed as `{mach_type: val}`
@@ -27,9 +28,8 @@ parameter stamps, source locations and temporary numbers are preserved as
 information; no embedding vocabulary or normalization pass exists yet.
 
 The operation field stores the compiler ADT, preserving comparison attributes.
-Only the four computational operations above are supported; memory operations,
-calls and other arithmetic remain unsupported. Constructor names in diagnostic utilities do not
-expand this vocabulary.
+Supported operations are recorded in this table and the additions below. Constructor
+names in diagnostic utilities alone do not expand the supported vocabulary.
 
 Experiment 03 adds support for the expression constructor `Cmm.Clet`, with no
 new computational or structural opcode. The binding associates an original
@@ -101,3 +101,23 @@ Experiment 09 adds no computational or structural opcode. It extends the tested
 Calloc layout to a single field (header 1024), and validates existing allocation,
 load and address operations on regular records. Record labels/type names remain
 in source/Typedtree inspection; no record-specific seed tokens are invented.
+
+## Experiment 10 — ordinary algebraic data types
+
+The current subset supersedes the historical tag-zero-only allocation rule:
+Calloc accepts nonempty blocks with matching literal size, tag 0..245 and zero
+color bits. Cand is a new scalar bitwise opcode (Int result). Cadda additionally
+accepts -8, the header offset on this pinned target. Cload Byte_unsigned preserves
+its mutability and returns Int; Word_val still returns Val. This represents the
+compiler's immediate/block tests and constructor-tag reads without semantic inference.
+
+Single nonrecursive Ccatch handlers now accept scalar Int/Val parameters.
+Cexit evaluates arguments right to left, checks arity and machine compatibility,
+and records predecessor/value edges. Handler parameters use incoming phis or a
+single predecessor's operand, scoped only to the handler. Phi types are actual
+incoming joins, possibly narrower than the declared Val constraint. Multiple and
+recursive handlers remain unsupported. Existing argument-free behavior is unchanged.
+
+See [Experiment 10](../experiments/10_algebraic_data_types/README.md) and its nine
+separate cases for memory layouts, tag-sensitive validation and explicit limits.
+Semantic enrichment, embeddings and subsequent features remain deferred.

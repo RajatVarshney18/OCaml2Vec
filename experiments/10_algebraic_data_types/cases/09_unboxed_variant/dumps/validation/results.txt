@@ -1,0 +1,1 @@
+PASS 09_unboxed_variant: 1100 native/Cmm/SSA tag-sensitive results, heap contents and execution traces; complete opcode/attribute/literal/debug paths; 6 malformed-header rejections.

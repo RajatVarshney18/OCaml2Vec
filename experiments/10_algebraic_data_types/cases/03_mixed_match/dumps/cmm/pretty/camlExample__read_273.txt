@@ -1,0 +1,53 @@
+Cifthenelse (
+  Cop (Cand,
+    [Cvar param/279; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Clet (switcher/290,
+    Cop (Casr,
+      [Cvar param/279; Cconst_int (1, dbg)],
+      dbg),
+    Cifthenelse (
+      Cvar switcher/290,
+      dbg,
+      Cconst_int (41, dbg),
+      dbg,
+      Cconst_int (21, dbg),
+      dbg)),
+  dbg,
+  Clet (switcher/289,
+    Cop (Cload (Byte_unsigned, Mutable),
+      [Cop (Cadda,
+         [Cvar param/279; Cconst_int (-8, dbg)],
+         dbg)],
+      dbg),
+    Cswitch (
+      Cvar switcher/289,
+      [|0; 1; 2|],
+      [|(Cop (Cload (Word_val, Mutable),
+           [Cvar param/279],
+           dbg),
+          dbg);
+      (Cop (Caddi,
+         [Cop (Caddi,
+            [Cop (Cload (Word_val, Mutable),
+               [Cvar param/279],
+               dbg);
+             Cop (Cload (Word_val, Mutable),
+               [Cop (Cadda,
+                  [Cvar param/279; Cconst_int (8, dbg)],
+                  dbg)],
+               dbg)],
+            dbg);
+          Cconst_int (-1, dbg)],
+         dbg),
+        dbg);
+      (Cop (Caddi,
+         [Cop (Cload (Word_val, Mutable),
+            [Cvar param/279],
+            dbg);
+          Cconst_int (2, dbg)],
+         dbg),
+        dbg)|],
+      dbg)),
+  dbg)

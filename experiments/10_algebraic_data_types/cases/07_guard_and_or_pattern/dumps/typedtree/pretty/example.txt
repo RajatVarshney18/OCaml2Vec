@@ -1,0 +1,46 @@
+Typedtree module Example (inspection only)
+Tstr_type type t = A of int | B of int | Empty
+Tstr_value Nonrecursive
+  Tpat_var read_271 : t -> int
+    Texp_function parameter param_276 : t -> int
+      Tpat_construct A
+        Tpat_var n_273 : int
+      Texp_apply : bool
+        Texp_ident Stdlib.< : int -> int -> bool
+        Texp_ident n : int
+        Texp_constant 0 : int
+      Texp_constant 0 : int
+      Tpat_or
+        Tpat_construct A
+          Tpat_var n_274 : int
+        Tpat_construct B
+          Tpat_var n_274 : int
+      Texp_apply : int
+        Texp_ident Stdlib.+ : int -> int -> int
+        Texp_ident n : int
+        Texp_constant 1 : int
+      Tpat_construct Empty
+      Texp_constant 2 : int
+Tstr_value Nonrecursive
+  Tpat_var compute_277 : int -> int -> int
+    Texp_function parameter x_279 : int -> int -> int
+      Tpat_var x_279 : int
+      Texp_function parameter y_280 : int -> int
+        Tpat_var y_280 : int
+        Texp_apply : int
+          Texp_ident read : t -> int
+          Texp_ifthenelse : t
+            Texp_apply : bool
+              Texp_ident Stdlib.= : int -> int -> bool
+              Texp_ident x : int
+              Texp_constant 0 : int
+            Texp_construct Empty : t
+            Texp_ifthenelse : t
+              Texp_apply : bool
+                Texp_ident Stdlib.< : int -> int -> bool
+                Texp_ident y : int
+                Texp_constant 0 : int
+              Texp_construct A : t
+                Texp_ident x : int
+              Texp_construct B : t
+                Texp_ident y : int

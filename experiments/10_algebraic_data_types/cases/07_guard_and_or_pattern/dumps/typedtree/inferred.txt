@@ -1,0 +1,3 @@
+type t = A of int | B of int | Empty
+val read : t -> int
+val compute : int -> int -> int

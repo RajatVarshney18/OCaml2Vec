@@ -18,11 +18,13 @@ let rec expression indent path expr =
         Backend_var.With_provenance.print binding;
       expression (indent + 2) (path @ [0]) definition;
       expression (indent + 2) (path @ [1]) body
-  | Ccatch (Nonrecursive, [(id, [], handler, _)], body) ->
+  | Ccatch (Nonrecursive, [(id, params, handler, _)], body) ->
       line "Ccatch Nonrecursive handler %d (arg0 = body, arg1 = handler)" id;
+      List.iter (fun (v,ty) -> line "handler parameter %a: %a" Backend_var.With_provenance.print v Printcmm.machtype ty) params;
       expression (indent + 2) (path @ [0]) body;
       expression (indent + 2) (path @ [1]) handler
-  | Cexit (id, []) -> line "Cexit %d" id
+  | Cexit (id, args) -> line "Cexit %d" id;
+      List.iteri (fun n e -> expression (indent+2) (path@[n]) e) args
   | Cswitch (selector,index,cases,_) ->
       line "Cswitch index=[%s] (arg0 = selector, argN+1 = case N)"
         (String.concat "; " (List.map string_of_int (Array.to_list index)));

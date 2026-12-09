@@ -1,0 +1,268 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[1,0+60])
+    Tstr_type Rec
+    [
+      type_declaration t/267 (example.ml[1,0+0]..example.ml[1,0+60])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ttype_variant
+            [
+              (example.ml[1,0+9]..example.ml[1,0+14])
+                Empty/268
+                []
+                None
+              (example.ml[1,0+15]..example.ml[1,0+21])
+                Stop/269
+                []
+                None
+              (example.ml[1,0+22]..example.ml[1,0+32])
+                A/270
+                [
+                  core_type (example.ml[1,0+29]..example.ml[1,0+32])
+                    Ttyp_constr "int/1!"
+                    []
+                ]
+                None
+              (example.ml[1,0+33]..example.ml[1,0+49])
+                B/271
+                [
+                  core_type (example.ml[1,0+40]..example.ml[1,0+43])
+                    Ttyp_constr "int/1!"
+                    []
+                  core_type (example.ml[1,0+46]..example.ml[1,0+49])
+                    Ttyp_constr "int/1!"
+                    []
+                ]
+                None
+              (example.ml[1,0+50]..example.ml[1,0+60])
+                C/272
+                [
+                  core_type (example.ml[1,0+57]..example.ml[1,0+60])
+                    Ttyp_constr "int/1!"
+                    []
+                ]
+                None
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[2,61+0]..example.ml[2,61+100])
+    Tstr_value Nonrec
+    [
+      <def>
+          attribute "inline"
+            [
+              structure_item (example.ml[2,61+12]..[2,61+17])
+                Pstr_eval
+                expression (example.ml[2,61+12]..[2,61+17])
+                  Pexp_ident "never" (example.ml[2,61+12]..[2,61+17])
+            ]
+        pattern (example.ml[2,61+19]..example.ml[2,61+23])
+          Tpat_var "read/273"
+        expression (example.ml[2,61+26]..example.ml[2,61+100])
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[2,61+35]..example.ml[2,61+40])
+                Tpat_construct "Empty"
+                []
+                None
+              expression (example.ml[2,61+44]..example.ml[2,61+46])
+                Texp_constant Const_int 10
+            <case>
+              pattern (example.ml[2,61+49]..example.ml[2,61+53])
+                Tpat_construct "Stop"
+                []
+                None
+              expression (example.ml[2,61+57]..example.ml[2,61+59])
+                Texp_constant Const_int 20
+            <case>
+              pattern (example.ml[2,61+62]..example.ml[2,61+65])
+                Tpat_construct "A"
+                [
+                  pattern (example.ml[2,61+64]..example.ml[2,61+65])
+                    Tpat_var "n/275"
+                ]
+                None
+              expression (example.ml[2,61+69]..example.ml[2,61+70])
+                Texp_ident "n/275"
+            <case>
+              pattern (example.ml[2,61+73]..example.ml[2,61+80])
+                Tpat_construct "B"
+                [
+                  pattern (example.ml[2,61+76]..example.ml[2,61+77])
+                    Tpat_var "x/276"
+                  pattern (example.ml[2,61+78]..example.ml[2,61+79])
+                    Tpat_var "y/277"
+                ]
+                None
+              expression (example.ml[2,61+84]..example.ml[2,61+87])
+                Texp_apply
+                expression (example.ml[2,61+85]..example.ml[2,61+86])
+                  Texp_ident "Stdlib!.+"
+                [
+                  <arg>
+                    Nolabel
+                    expression (example.ml[2,61+84]..example.ml[2,61+85])
+                      Texp_ident "x/276"
+                  <arg>
+                    Nolabel
+                    expression (example.ml[2,61+86]..example.ml[2,61+87])
+                      Texp_ident "y/277"
+                ]
+            <case>
+              pattern (example.ml[2,61+90]..example.ml[2,61+93])
+                Tpat_construct "C"
+                [
+                  pattern (example.ml[2,61+92]..example.ml[2,61+93])
+                    Tpat_var "n/278"
+                ]
+                None
+              expression (example.ml[2,61+97]..example.ml[2,61+100])
+                Texp_apply
+                expression (example.ml[2,61+98]..example.ml[2,61+99])
+                  Texp_ident "Stdlib!.+"
+                [
+                  <arg>
+                    Nolabel
+                    expression (example.ml[2,61+97]..example.ml[2,61+98])
+                      Texp_ident "n/278"
+                  <arg>
+                    Nolabel
+                    expression (example.ml[2,61+99]..example.ml[2,61+100])
+                      Texp_constant Const_int 1
+                ]
+          ]
+    ]
+  structure_item (example.ml[3,162+0]..example.ml[3,162+127])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[3,162+4]..example.ml[3,162+11])
+          Tpat_var "compute/280"
+        expression (example.ml[3,162+12]..example.ml[3,162+127]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[3,162+12]..example.ml[3,162+13])
+                Tpat_var "x/282"
+              expression (example.ml[3,162+14]..example.ml[3,162+127]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[3,162+14]..example.ml[3,162+15])
+                      Tpat_var "y/283"
+                    expression (example.ml[3,162+18]..example.ml[3,162+127])
+                      Texp_apply
+                      expression (example.ml[3,162+18]..example.ml[3,162+22])
+                        Texp_ident "read/273"
+                      [
+                        <arg>
+                          Nolabel
+                          expression (example.ml[3,162+23]..example.ml[3,162+127])
+                            Texp_ifthenelse
+                            expression (example.ml[3,162+27]..example.ml[3,162+32])
+                              Texp_apply
+                              expression (example.ml[3,162+29]..example.ml[3,162+30])
+                                Texp_ident "Stdlib!.="
+                              [
+                                <arg>
+                                  Nolabel
+                                  expression (example.ml[3,162+27]..example.ml[3,162+28])
+                                    Texp_ident "x/282"
+                                <arg>
+                                  Nolabel
+                                  expression (example.ml[3,162+31]..example.ml[3,162+32])
+                                    Texp_constant Const_int 0
+                              ]
+                            expression (example.ml[3,162+38]..example.ml[3,162+43])
+                              Texp_construct "Empty"
+                              []
+                            Some
+                              expression (example.ml[3,162+49]..example.ml[3,162+126])
+                                Texp_ifthenelse
+                                expression (example.ml[3,162+52]..example.ml[3,162+57])
+                                  Texp_apply
+                                  expression (example.ml[3,162+54]..example.ml[3,162+55])
+                                    Texp_ident "Stdlib!.="
+                                  [
+                                    <arg>
+                                      Nolabel
+                                      expression (example.ml[3,162+52]..example.ml[3,162+53])
+                                        Texp_ident "y/283"
+                                    <arg>
+                                      Nolabel
+                                      expression (example.ml[3,162+56]..example.ml[3,162+57])
+                                        Texp_constant Const_int 0
+                                  ]
+                                expression (example.ml[3,162+63]..example.ml[3,162+67])
+                                  Texp_construct "Stop"
+                                  []
+                                Some
+                                  expression (example.ml[3,162+73]..example.ml[3,162+126])
+                                    Texp_ifthenelse
+                                    expression (example.ml[3,162+76]..example.ml[3,162+81])
+                                      Texp_apply
+                                      expression (example.ml[3,162+78]..example.ml[3,162+79])
+                                        Texp_ident "Stdlib!.<"
+                                      [
+                                        <arg>
+                                          Nolabel
+                                          expression (example.ml[3,162+76]..example.ml[3,162+77])
+                                            Texp_ident "x/282"
+                                        <arg>
+                                          Nolabel
+                                          expression (example.ml[3,162+80]..example.ml[3,162+81])
+                                            Texp_constant Const_int 0
+                                      ]
+                                    expression (example.ml[3,162+87]..example.ml[3,162+90])
+                                      Texp_construct "A"
+                                      [
+                                        expression (example.ml[3,162+89]..example.ml[3,162+90])
+                                          Texp_ident "x/282"
+                                      ]
+                                    Some
+                                      expression (example.ml[3,162+96]..example.ml[3,162+126])
+                                        Texp_ifthenelse
+                                        expression (example.ml[3,162+99]..example.ml[3,162+104])
+                                          Texp_apply
+                                          expression (example.ml[3,162+101]..example.ml[3,162+102])
+                                            Texp_ident "Stdlib!.<"
+                                          [
+                                            <arg>
+                                              Nolabel
+                                              expression (example.ml[3,162+99]..example.ml[3,162+100])
+                                                Texp_ident "y/283"
+                                            <arg>
+                                              Nolabel
+                                              expression (example.ml[3,162+103]..example.ml[3,162+104])
+                                                Texp_constant Const_int 0
+                                          ]
+                                        expression (example.ml[3,162+110]..example.ml[3,162+117])
+                                          Texp_construct "B"
+                                          [
+                                            expression (example.ml[3,162+113]..example.ml[3,162+114])
+                                              Texp_ident "x/282"
+                                            expression (example.ml[3,162+115]..example.ml[3,162+116])
+                                              Texp_ident "y/283"
+                                          ]
+                                        Some
+                                          expression (example.ml[3,162+123]..example.ml[3,162+126])
+                                            Texp_construct "C"
+                                            [
+                                              expression (example.ml[3,162+125]..example.ml[3,162+126])
+                                                Texp_ident "y/283"
+                                            ]
+                      ]
+                ]
+          ]
+    ]
+]
+

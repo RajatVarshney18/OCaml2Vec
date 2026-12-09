@@ -1,0 +1,26 @@
+Cop (Capply val,
+  [Cconst_symbol ("camlExample__read_271", dbg);
+   Cifthenelse (
+     Cop (Ccmpi Ceq,
+       [Cvar x/279; Cconst_int (1, dbg)],
+       dbg),
+     dbg,
+     Cconst_int (1, dbg),
+     dbg,
+     Cifthenelse (
+       Cop (Ccmpi Clt,
+         [Cvar y/280; Cconst_int (1, dbg)],
+         dbg),
+       dbg,
+       Cop (Calloc,
+         [Cconst_natint (1024n, dbg);
+          Cvar x/279],
+         dbg),
+       dbg,
+       Cop (Calloc,
+         [Cconst_natint (1025n, dbg);
+          Cvar y/280],
+         dbg),
+       dbg),
+     dbg)],
+  dbg)

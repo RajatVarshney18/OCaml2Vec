@@ -52,7 +52,7 @@ let () =
   let c n=Cmm.Cconst_int(n,d) in
   let bad name body=reject name(fun()->ignore(Cmm_to_ssa.lower {f with fun_body=body})) in
   bad "header size" (Cop(Calloc,[c 3072;c 1;c 3],d));
-  bad "non-tuple tag" (Cop(Calloc,[c 2049;c 1;c 3],d));
+  bad "reserved runtime tag" (Cop(Calloc,[c 2294;c 1;c 3],d));
   bad "static tuple symbol" (Cconst_symbol("constant_tuple",d));
   bad "misaligned offset" (Cop(Cadda,[c 1;c 3],d));
   bad "unsupported load chunk" (Cop(Cload(Word_int,Mutable),[c 1],d));

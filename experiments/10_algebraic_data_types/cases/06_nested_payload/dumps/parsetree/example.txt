@@ -1,0 +1,95 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+27])
+    Pstr_type Rec
+    [
+      type_declaration "inner" (example.ml[1,0+5]..[1,0+10]) (example.ml[1,0+0]..[1,0+27])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ptype_variant
+            [
+              (example.ml[1,0+13]..[1,0+27])
+                "I" (example.ml[1,0+13]..[1,0+14])
+                [
+                  core_type (example.ml[1,0+18]..[1,0+21])
+                    Ptyp_constr "int" (example.ml[1,0+18]..[1,0+21])
+                    []
+                  core_type (example.ml[1,0+24]..[1,0+27])
+                    Ptyp_constr "int" (example.ml[1,0+24]..[1,0+27])
+                    []
+                ]
+                None
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[2,28+0]..[2,28+34])
+    Pstr_type Rec
+    [
+      type_declaration "outer" (example.ml[2,28+5]..[2,28+10]) (example.ml[2,28+0]..[2,28+34])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ptype_variant
+            [
+              (example.ml[2,28+13]..[2,28+23])
+                "O" (example.ml[2,28+13]..[2,28+14])
+                [
+                  core_type (example.ml[2,28+18]..[2,28+23])
+                    Ptyp_constr "inner" (example.ml[2,28+18]..[2,28+23])
+                    []
+                ]
+                None
+              (example.ml[2,28+24]..[2,28+34])
+                "P" (example.ml[2,28+26]..[2,28+27])
+                [
+                  core_type (example.ml[2,28+31]..[2,28+34])
+                    Ptyp_constr "int" (example.ml[2,28+31]..[2,28+34])
+                    []
+                ]
+                None
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[3,63+0]..[3,63+29])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[3,63+4]..[3,63+11])
+          Ppat_var "compute" (example.ml[3,63+4]..[3,63+11])
+        expression (example.ml[3,63+12]..[3,63+29]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[3,63+12]..[3,63+13])
+            Ppat_var "x" (example.ml[3,63+12]..[3,63+13])
+          expression (example.ml[3,63+14]..[3,63+29]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[3,63+14]..[3,63+15])
+              Ppat_var "y" (example.ml[3,63+14]..[3,63+15])
+            expression (example.ml[3,63+18]..[3,63+29])
+              Pexp_construct "O" (example.ml[3,63+18]..[3,63+19])
+              Some
+                expression (example.ml[3,63+20]..[3,63+29])
+                  Pexp_construct "I" (example.ml[3,63+21]..[3,63+22])
+                  Some
+                    expression (example.ml[3,63+23]..[3,63+28])
+                      Pexp_tuple
+                      [
+                        expression (example.ml[3,63+24]..[3,63+25])
+                          Pexp_ident "x" (example.ml[3,63+24]..[3,63+25])
+                        expression (example.ml[3,63+26]..[3,63+27])
+                          Pexp_ident "y" (example.ml[3,63+26]..[3,63+27])
+                      ]
+    ]
+]
+

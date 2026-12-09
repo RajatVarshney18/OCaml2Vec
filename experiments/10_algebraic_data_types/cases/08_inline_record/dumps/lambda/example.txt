@@ -1,0 +1,16 @@
+(seq
+  (let
+    (read/272 =
+       (function param/277 never_inline : int
+         (switch* param/277
+          case tag 0: (+ (field 0 param/277) (field 1 param/277))
+          case tag 1: (field 0 param/277))))
+    (setfield_ptr(root-init) 0 (global Example!) read/272))
+  (let
+    (compute/278 =
+       (function x/280[int] y/281[int] : int
+         (apply (field 0 (global Example!))
+           (if (< x/280 0) (makeblock 1 (int) y/281)
+             (makeblock 0 (int,int) x/280 y/281)))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/278))
+  0)

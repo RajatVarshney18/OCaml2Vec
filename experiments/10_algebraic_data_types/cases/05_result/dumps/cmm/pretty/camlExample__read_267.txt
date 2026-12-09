@@ -1,0 +1,23 @@
+Clet (switcher/280,
+  Cop (Cload (Byte_unsigned, Mutable),
+    [Cop (Cadda,
+       [Cvar param/271; Cconst_int (-8, dbg)],
+       dbg)],
+    dbg),
+  Cifthenelse (
+    Cvar switcher/280,
+    dbg,
+    Cop (Caddi,
+      [Cop (Cload (Word_val, Mutable),
+         [Cvar param/271],
+         dbg);
+       Cconst_int (-2, dbg)],
+      dbg),
+    dbg,
+    Cop (Caddi,
+      [Cop (Cload (Word_val, Mutable),
+         [Cvar param/271],
+         dbg);
+       Cconst_int (2, dbg)],
+      dbg),
+    dbg))

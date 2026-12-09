@@ -1,0 +1,93 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+31])
+    Pstr_type Rec
+    [
+      type_declaration "color" (example.ml[1,0+5]..[1,0+10]) (example.ml[1,0+0]..[1,0+31])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ptype_variant
+            [
+              (example.ml[1,0+13]..[1,0+16])
+                "Red" (example.ml[1,0+13]..[1,0+16])
+                []
+                None
+              (example.ml[1,0+17]..[1,0+24])
+                "Green" (example.ml[1,0+19]..[1,0+24])
+                []
+                None
+              (example.ml[1,0+25]..[1,0+31])
+                "Blue" (example.ml[1,0+27]..[1,0+31])
+                []
+                None
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[2,32+0]..[2,32+70])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[2,32+4]..[2,32+11])
+          Ppat_var "compute" (example.ml[2,32+4]..[2,32+11])
+        expression (example.ml[2,32+12]..[2,32+70]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[2,32+12]..[2,32+13])
+            Ppat_var "x" (example.ml[2,32+12]..[2,32+13])
+          expression (example.ml[2,32+14]..[2,32+70]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[2,32+14]..[2,32+15])
+              Ppat_var "y" (example.ml[2,32+14]..[2,32+15])
+            expression (example.ml[2,32+18]..[2,32+70])
+              Pexp_ifthenelse
+              expression (example.ml[2,32+21]..[2,32+26])
+                Pexp_apply
+                expression (example.ml[2,32+23]..[2,32+24])
+                  Pexp_ident "<" (example.ml[2,32+23]..[2,32+24])
+                [
+                  <arg>
+                  Nolabel
+                    expression (example.ml[2,32+21]..[2,32+22])
+                      Pexp_ident "x" (example.ml[2,32+21]..[2,32+22])
+                  <arg>
+                  Nolabel
+                    expression (example.ml[2,32+25]..[2,32+26])
+                      Pexp_constant PConst_int (0,None)
+                ]
+              expression (example.ml[2,32+32]..[2,32+35])
+                Pexp_construct "Red" (example.ml[2,32+32]..[2,32+35])
+                None
+              Some
+                expression (example.ml[2,32+41]..[2,32+70])
+                  Pexp_ifthenelse
+                  expression (example.ml[2,32+44]..[2,32+49])
+                    Pexp_apply
+                    expression (example.ml[2,32+46]..[2,32+47])
+                      Pexp_ident "<" (example.ml[2,32+46]..[2,32+47])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[2,32+44]..[2,32+45])
+                          Pexp_ident "y" (example.ml[2,32+44]..[2,32+45])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[2,32+48]..[2,32+49])
+                          Pexp_constant PConst_int (0,None)
+                    ]
+                  expression (example.ml[2,32+55]..[2,32+60])
+                    Pexp_construct "Green" (example.ml[2,32+55]..[2,32+60])
+                    None
+                  Some
+                    expression (example.ml[2,32+66]..[2,32+70])
+                      Pexp_construct "Blue" (example.ml[2,32+66]..[2,32+70])
+                      None
+    ]
+]
+

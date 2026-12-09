@@ -20,10 +20,13 @@ let rec expression ppf = function
       Format.fprintf ppf "@[<v 2>Clet (%a,@,%a,@,%a)@]"
         Backend_var.print (Backend_var.With_provenance.var binding)
         expression definition expression body
-  | Ccatch (Nonrecursive, [(id, [], handler, _)], body) ->
-      Format.fprintf ppf "@[<v 2>Ccatch (Nonrecursive,@,[(%d, [],@,  %a,@,  dbg)],@,%a)@]"
-        id expression handler expression body
-  | Cexit (id, []) -> Format.fprintf ppf "Cexit (%d, [])" id
+  | Ccatch (Nonrecursive, [(id, params, handler, _)], body) ->
+      Format.fprintf ppf "@[<v 2>Ccatch (Nonrecursive,@,[(%d, [%a],@,  %a,@,  dbg)],@,%a)@]"
+        id (Format.pp_print_list ~pp_sep:(fun ppf () -> Format.fprintf ppf "; ")
+          (fun ppf (v,ty) -> Format.fprintf ppf "%a: %a"
+            Backend_var.print (Backend_var.With_provenance.var v) Printcmm.machtype ty)) params
+        expression handler expression body
+  | Cexit (id, args) -> Format.fprintf ppf "Cexit (%d, %a)" id arguments args
   | Cswitch (selector,index,cases,_) ->
       Format.fprintf ppf "@[<v 2>Cswitch (@,%a,@,[|%s|],@,[|%a|],@,dbg)@]"
         expression selector (String.concat "; " (List.map string_of_int (Array.to_list index)))
@@ -39,10 +42,11 @@ let rec expression ppf = function
         (Cmm_names.comparison predicate) arguments args
   | Cop (Capply ty, args, _) ->
       Format.fprintf ppf "@[<v 2>Cop (Capply %a,@,%a,@,dbg)@]" Printcmm.machtype ty arguments args
-  | Cop (Cload (Word_val, mutability), args, _) ->
-      Format.fprintf ppf "@[<v 2>Cop (Cload (Word_val, %s),@,%a,@,dbg)@]"
+  | Cop (Cload ((Word_val | Byte_unsigned) as chunk, mutability), args, _) ->
+      Format.fprintf ppf "@[<v 2>Cop (Cload (%s, %s),@,%a,@,dbg)@]"
+        (match chunk with Cmm.Word_val -> "Word_val" | _ -> "Byte_unsigned")
         (match mutability with Asttypes.Mutable -> "Mutable" | Immutable -> "Immutable") arguments args
-  | Cop ((Calloc | Cadda | Caddi | Csubi | Clsl | Cmuli | Casr) as op, args, _) ->
+  | Cop ((Calloc | Cadda | Cand | Caddi | Csubi | Clsl | Cmuli | Casr) as op, args, _) ->
       Format.fprintf ppf "@[<v 2>Cop (%s,@,%a,@,dbg)@]"
         (Cmm_names.operation op) arguments args
   | Cop (op, _, _) ->

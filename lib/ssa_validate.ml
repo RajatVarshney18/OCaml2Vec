@@ -90,7 +90,7 @@ let check (f : Ssa.func) =
         | Cmm.Capply _, Ssa.Symbol _ :: args -> args | _ -> i.operands in
       let types = List.map (operand_type b.label n) values in
       let valid = match i.opcode, types with
-        | Cmm.Cload (Word_val,_), [address] -> address = Cmm.typ_val || address = Cmm.typ_addr
+        | Cmm.Cload ((Word_val | Byte_unsigned),_), [address] -> address = Cmm.typ_val || address = Cmm.typ_addr
         | Cadda, [base; offset] -> (base = Cmm.typ_val || base = Cmm.typ_addr) && offset = Cmm.typ_int
         | _ -> List.for_all scalar types in
       if not valid then fail "operation operand machine type mismatch";

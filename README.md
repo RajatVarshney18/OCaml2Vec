@@ -1,6 +1,6 @@
 # OCaml2Vec
 
-Experiments 01–09 are implemented and validated using the existing **OCaml 4.14.2,
+Experiments 01–10 are implemented and validated using the existing **OCaml 4.14.2,
 non-Flambda, amd64** compiler. [OCaml2Vec_PROJECT.md](docs/OCaml2Vec_PROJECT.md)
 is the authoritative specification; it has not been changed.
 
@@ -16,7 +16,7 @@ dune build
 dune runtest
 ```
 
-Each supported experiment's generation script delegates to `tools/generate_ir.sh`, which
+Experiment generation scripts delegate to the matching script under `tools/`, which
 builds the tools, produces native compiler dumps and a
 `.cmt`, extracts structured Cmm, checks it against `ocamlopt -dcmm`, generates
 SSA and readable inspection reports, verifies reproducibility in a second
@@ -51,7 +51,7 @@ See the
 [opcode vocabulary](docs/opcode_vocabulary.md), and
 [pinned compiler references](docs/compiler_sources.md).
 
-The current milestone stops after Experiment 09 (records, returning to the deferred roadmap feature). Further features, semantic type enrichment and
+The current milestone stops after Experiment 10 (ordinary algebraic data types). Further features, semantic type enrichment and
 embeddings require further researcher approval.
 
 For a compact nested-constructor view of each selected Cmm body, open
@@ -97,3 +97,9 @@ Run its `generate_ir.sh`, `generate_cases.sh` and `generate_boundaries.sh`.
 It reuses allocation/load/address opcodes and extends tag-0 blocks to one field.
 The complete suite now covers 89,454 native comparisons. Mutation, floating
 record layouts and static data remain explicit boundaries; see the report.
+
+Experiment 10 implements [ordinary algebraic data types](experiments/10_algebraic_data_types/README.md)
+with a small main example and [nine separate cases](experiments/10_algebraic_data_types/cases/WALKTHROUGH.md).
+It adds Cand and generalizes constructor allocation tags, unsigned header-byte
+loads and static-handler arguments. All 11,000 new native comparisons pass
+(100,454 overall); 121 earlier saved SSA files remain unchanged. Stop for review.

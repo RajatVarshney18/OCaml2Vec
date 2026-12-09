@@ -1,0 +1,97 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[1,0+31])
+    Tstr_type Rec
+    [
+      type_declaration color/267 (example.ml[1,0+0]..example.ml[1,0+31])
+        ptype_params =
+          []
+        ptype_cstrs =
+          []
+        ptype_kind =
+          Ttype_variant
+            [
+              (example.ml[1,0+13]..example.ml[1,0+16])
+                Red/268
+                []
+                None
+              (example.ml[1,0+17]..example.ml[1,0+24])
+                Green/269
+                []
+                None
+              (example.ml[1,0+25]..example.ml[1,0+31])
+                Blue/270
+                []
+                None
+            ]
+        ptype_private = Public
+        ptype_manifest =
+          None
+    ]
+  structure_item (example.ml[2,32+0]..example.ml[2,32+70])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[2,32+4]..example.ml[2,32+11])
+          Tpat_var "compute/271"
+        expression (example.ml[2,32+12]..example.ml[2,32+70]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[2,32+12]..example.ml[2,32+13])
+                Tpat_var "x/273"
+              expression (example.ml[2,32+14]..example.ml[2,32+70]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[2,32+14]..example.ml[2,32+15])
+                      Tpat_var "y/274"
+                    expression (example.ml[2,32+18]..example.ml[2,32+70])
+                      Texp_ifthenelse
+                      expression (example.ml[2,32+21]..example.ml[2,32+26])
+                        Texp_apply
+                        expression (example.ml[2,32+23]..example.ml[2,32+24])
+                          Texp_ident "Stdlib!.<"
+                        [
+                          <arg>
+                            Nolabel
+                            expression (example.ml[2,32+21]..example.ml[2,32+22])
+                              Texp_ident "x/273"
+                          <arg>
+                            Nolabel
+                            expression (example.ml[2,32+25]..example.ml[2,32+26])
+                              Texp_constant Const_int 0
+                        ]
+                      expression (example.ml[2,32+32]..example.ml[2,32+35])
+                        Texp_construct "Red"
+                        []
+                      Some
+                        expression (example.ml[2,32+41]..example.ml[2,32+70])
+                          Texp_ifthenelse
+                          expression (example.ml[2,32+44]..example.ml[2,32+49])
+                            Texp_apply
+                            expression (example.ml[2,32+46]..example.ml[2,32+47])
+                              Texp_ident "Stdlib!.<"
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[2,32+44]..example.ml[2,32+45])
+                                  Texp_ident "y/274"
+                              <arg>
+                                Nolabel
+                                expression (example.ml[2,32+48]..example.ml[2,32+49])
+                                  Texp_constant Const_int 0
+                            ]
+                          expression (example.ml[2,32+55]..example.ml[2,32+60])
+                            Texp_construct "Green"
+                            []
+                          Some
+                            expression (example.ml[2,32+66]..example.ml[2,32+70])
+                              Texp_construct "Blue"
+                              []
+                ]
+          ]
+    ]
+]
+

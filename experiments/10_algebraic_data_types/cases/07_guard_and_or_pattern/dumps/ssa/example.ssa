@@ -1,0 +1,23 @@
+define @camlExample__compute_277(%x_279 {mach_type: val}, %y_280 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Ceq] %x_279, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: int} = Ccmpi [predicate=Clt] %y_280, 1
+    condbr %t1, b4, b5
+b3:
+    %t5 {mach_type: val} = phi [b1: 1], [b6: %t4]
+    %t6 {mach_type: val} = Capply @camlExample__read_271, %t5
+    ret %t6
+b4:
+    %t2 {mach_type: val} = Calloc 1024, %x_279
+    br b6
+b5:
+    %t3 {mach_type: val} = Calloc 1025, %y_280
+    br b6
+b6:
+    %t4 {mach_type: val} = phi [b4: %t2], [b5: %t3]
+    br b3
+}

@@ -74,32 +74,59 @@ let lower (f : Cmm.fundecl) =
           arm merge (fun () -> expression env (path @ [n+1]) body)) cases in
         join path dbg merge (Array.to_list results)
     | Ccatch (_, [], body) -> expression env (path @ [0]) body
-    | Ccatch (Nonrecursive, [(id, [], handler, dbg)], body) ->
+    | Ccatch (Nonrecursive, [(id, params, handler, dbg)], body) ->
         if List.mem_assoc id !handlers then fail path "duplicate static handler identity";
         let target = Ssa_builder.new_block builder dbg in
-        let used = ref false in
+        List.iter (fun (_,ty) -> if ty <> Cmm.typ_int && ty <> Cmm.typ_val then
+          fail path "static handler requires scalar int/val parameters") params;
+        let incoming = ref [] in
         let outer = !handlers in
-        handlers := (id,(target,used)) :: outer;
+        handlers := (id,(target,params,incoming)) :: outer;
         let body_result = Fun.protect ~finally:(fun () -> handlers := outer)
           (fun () -> try Some (expression env (path @ [0]) body)
                      with No_fallthrough -> None) in
-        if not !used then fail path "unreferenced static handler is unsupported";
+        if !incoming = [] then fail path "unreferenced static handler is unsupported";
         let merge = Ssa_builder.new_block builder dbg in
         let body_result = match body_result with
           | None -> None | Some value -> arm merge (fun () -> value) in
         (* Nonrecursive handlers see the enclosing handler environment and the
            Ccatch's lexical bindings, not bindings created inside its body. *)
         Ssa_builder.switch builder target;
-        let handler_result = arm merge (fun () -> expression env (path @ [1]) handler) in
+        (* Exit arguments become incoming values on the handler block. The
+           declared Cmm types constrain arguments; SSA phis retain the actual
+           incoming machine-type join (which may be narrower than Val). *)
+        let handler_env = List.mapi (fun n (binding,_) ->
+          let types = List.map (fun (_,values) -> snd (List.nth values n)) !incoming in
+          let ty = List.fold_left (fun a b -> match Cmm_subset.join a b with
+            | Ok ty -> ty | Error message -> fail path message) (List.hd types) (List.tl types) in
+          let edges = List.rev_map (fun (label,values) -> label,fst (List.nth values n)) !incoming in
+          let value = match edges with
+            | [_,value] -> value
+            | _ -> Ssa_builder.phi builder ~incoming:edges ~machine_type:ty
+                ~debug:dbg ~cmm_path:(path@[1]) in
+          Backend_var.With_provenance.var binding,(value,ty)) params
+          |> List.fold_left (fun env (v,value) ->
+               if Backend_var.Map.mem v env then fail path "duplicate static parameter identity";
+               Backend_var.Map.add v value env) env in
+        let handler_result = arm merge (fun () -> expression handler_env (path @ [1]) handler) in
         join path dbg merge [body_result; handler_result]
-    | Ccatch _ -> fail path "only single nonrecursive argument-free Ccatch is supported"
-    | Cexit (id, []) ->
+    | Ccatch _ -> fail path "only single nonrecursive Ccatch is supported"
+    | Cexit (id, args) ->
         (match List.assoc_opt id !handlers with
          | None -> fail path "unbound or recursive static exit"
-         | Some (target,used) ->
-             used := true; Ssa_builder.terminate builder (Ssa.Br target);
+         | Some (target,params,incoming) ->
+             if List.length args <> List.length params then fail path "static exit arity mismatch";
+             let rec lower_args n = function
+               | [] -> []
+               | arg::rest -> let rest=lower_args (n+1) rest in
+                   let value=expression env (path@[n]) arg in value::rest in
+             let values=lower_args 0 args in
+             List.iter2 (fun (_,expected) (_,actual) ->
+               if actual <> expected && not (expected=Cmm.typ_val && actual=Cmm.typ_int)
+               then fail path "static exit machine type mismatch") params values;
+             incoming := (Ssa_builder.label builder,values) :: !incoming;
+             Ssa_builder.terminate builder (Ssa.Br target);
              raise No_fallthrough)
-    | Cexit _ -> fail path "static exit arguments are unsupported"
     | Cop (Capply _, Cconst_symbol _ :: _, _) as call -> lower_operation env path call
     | Cop (Capply _, _, _) -> fail path "indirect Capply is unsupported"
     | Cop (opcode, _, _) as op when Cmm_subset.is_supported opcode ->

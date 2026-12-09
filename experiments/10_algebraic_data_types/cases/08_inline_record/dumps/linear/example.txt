@@ -1,0 +1,44 @@
+*** Linearized code
+camlExample__read_272: {example.ml:2,26-69}
+  L101: {example.ml:2,35-46}
+  switcher/30[%rbx] := unsigned int8 mut[param/29[%rax] + -8] {example.ml:2,35-46}
+  if not switcher/30[%rbx] goto L100
+  V/34[%rax] := val mut[param/29[%rax]] {example.ml:2,56-64}
+  return R/0[%rax]
+  L100:
+  V/31[%rbx] := val mut[param/29[%rax] + 8] {example.ml:2,41-46}
+  V/32[%rax] := val mut[param/29[%rax]] {example.ml:2,41-46}
+  I/33[%rax] := V/32[%rax] + V/31[%rbx] + -1 {example.ml:2,50-53}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_278: {example.ml:3,12-64}
+  prologue
+  L104:
+  if x/29[%rax] >=s 1 goto L103
+  {y/30[%rbx]*}
+  V/31[%rax] := alloc 16 {example.ml:3,38-46}
+  [V/31[%rax] + -8] := 1025 (init)
+  val[V/31[%rax]] := y/30[%rbx] (init)
+  goto L102
+  L103:
+  {x/29[%rax]* y/30[%rbx]*}
+  V/32[%rdi] := alloc 24 {example.ml:3,58-63}
+  [V/32[%rdi] + -8] := 2048 (init)
+  val[V/32[%rdi]] := x/29[%rax] (init)
+  val[V/32[%rdi] + 8] := y/30[%rbx] (init)
+  V/31[%rax] := V/32[%rdi]
+  L102:
+  tailcall "camlExample__read_272" R/0[%rax] {example.ml:3,18-64}
+  
+*** Linearized code
+camlExample__entry:
+  L111:
+  read/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := read/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

@@ -1,0 +1,13 @@
+Typedtree module Example (inspection only)
+Tstr_type type item = Empty | Number of int
+Tstr_value Nonrecursive
+  Tpat_var make_270 : int -> int -> item
+    Texp_function parameter x_272 : int -> int -> item
+      Tpat_var x_272 : int
+      Texp_function parameter y_273 : int -> item
+        Tpat_var y_273 : int
+        Texp_construct Number : item
+          Texp_apply : int
+            Texp_ident Stdlib.+ : int -> int -> int
+            Texp_ident x : int
+            Texp_ident y : int

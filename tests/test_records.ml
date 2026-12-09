@@ -70,5 +70,5 @@ let () =
   let f=List.hd functions and dbg=Debuginfo.none in
   let c n=Cmm.Cconst_natint(Nativeint.of_int n,dbg) in
   let bad header fields=reject "invalid block header" (fun()->ignore(Cmm_to_ssa.lower {f with fun_body=Cop(Calloc,c header::fields,dbg)})) in
-  bad 0 []; bad 1025 [c 1]; bad 2048 [c 1]; bad 1024 [c 1;c 3];
+  bad 0 []; bad 1270 [c 1]; bad 2048 [c 1]; bad 1024 [c 1;c 3];
   Printf.printf "PASS %s: 1100 native/Cmm/SSA structural results and execution traces; complete opcode/attribute/literal/debug paths; %d total allocations per run including input; immutable input/fresh update checks; 4 malformed-header rejections.\n" case expected_allocations

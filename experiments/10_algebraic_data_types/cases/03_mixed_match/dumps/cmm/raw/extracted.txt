@@ -1,0 +1,48 @@
+
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__2":
+ addr "camlExample__read_273"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_280")
+(data int 2816 global "camlExample" "camlExample": int 1 int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:2,26-100} camlExample__read_273 (param/279: val)
+ (if (and param/279 1)
+   (let switcher/290 (>>s param/279 1) (if switcher/290 41 21))
+   (let switcher/289 (load_mut unsigned int8 (+a param/279 -8))
+     (switch switcher/289 
+     case 0: (load_mut val param/279)
+     case 1:
+       (+ (+ (load_mut val param/279) (load_mut val (+a param/279 8))) -1)
+     case 2: (+ (load_mut val param/279) 2)))))
+
+(function{example.ml:3,12-127} camlExample__compute_280
+     (x/282: val y/283: val)
+ (app{example.ml:3,18-127} "camlExample__read_273"
+   (if (== x/282 1) 1
+     (if (== y/283 1) 3
+       (if (< x/282 1) (alloc{example.ml:3,87-90} 1024 x/282)
+         (if (< y/283 1) (alloc{example.ml:3,110-117} 2049 x/282 y/283)
+           (alloc{example.ml:3,123-126} 1026 y/283)))))
+   val))
+
+(function camlExample__entry ()
+ (let read/273 "camlExample__2"
+   (store val(root-init) "camlExample" read/273))
+ (let compute/280 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 8) compute/280))
+ 1)
+
+(data)

@@ -1,0 +1,13 @@
+(seq
+  (let
+    (read/267 =
+       (function param/270 never_inline : int
+         (if (isint param/270) 0 (+ (field 0 param/270) 1))))
+    (setfield_ptr(root-init) 0 (global Example!) read/267))
+  (let
+    (compute/271 =
+       (function x/273[int] y/274[int] : int
+         (apply (field 0 (global Example!))
+           (if (< x/273 0) 0 (makeblock 0 (int) y/274)))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/271))
+  0)
