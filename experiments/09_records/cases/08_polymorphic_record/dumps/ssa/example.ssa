@@ -1,8 +1,8 @@
 define @camlExample__compute_270(%x_272 {mach_type: val}, %y_273 {mach_type: val}) -> {mach_type: val} {
 entry:
-    %t0 {mach_type: int} = Caddi %x_272, %y_273
-    %t1 {mach_type: int} = Caddi %t0, -1
-    %t2 {mach_type: val} = Calloc 2048, %x_272, %y_273
-    %t3 {mach_type: val} = Calloc 2048, %t2, %t1
+    %t0 {mach_type: val} = Calloc 2048, %x_272, %y_273
+    %t1 {mach_type: int} = Caddi %x_272, %y_273
+    %t2 {mach_type: int} = Caddi %t1, -1
+    %t3 {mach_type: val} = Calloc 2048, %t0, %t2
     ret %t3
 }

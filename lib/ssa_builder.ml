@@ -41,14 +41,15 @@ let phi t ~incoming ~machine_type ~debug ~cmm_path =
   let result = fresh t in
   t.current.phis <- Ssa.{result; incoming; machine_type; debug; cmm_path} :: t.current.phis;
   Ssa.Value (Ssa.Temporary result)
-let finish t operand =
-  terminate t (Ssa.Ret operand);
+let finish_closed t =
   let blocks = List.rev_map (fun b ->
     let terminator = match b.terminator with
       | Some term -> term | None -> invalid_arg "SSA builder: unterminated block" in
     Ssa.{label = b.label; debug = b.debug; phis = List.rev b.phis;
          instructions = List.rev b.instructions; terminator}) t.blocks in
   match blocks with entry :: rest -> entry, rest | [] -> assert false
+
+let finish t operand = terminate t (Ssa.Ret operand); finish_closed t
 
 (* An expression whose every arm exits has no fallthrough merge. Remove only
    the untouched reserved block; never discard emitted computations. *)

@@ -1,0 +1,98 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+18])
+    Pstr_exception
+    type_exception
+      ptyext_constructor =
+        extension_constructor (example.ml[1,0+0]..[1,0+18])
+          pext_name = "E"
+          pext_kind =
+            Pext_decl
+              [
+                core_type (example.ml[1,0+15]..[1,0+18])
+                  Ptyp_constr "int" (example.ml[1,0+15]..[1,0+18])
+                  []
+              ]
+              None
+  structure_item (example.ml[2,19+0]..[3,58+34])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[2,19+4]..[2,19+11])
+          Ppat_var "compute" (example.ml[2,19+4]..[2,19+11])
+        expression (example.ml[2,19+12]..[3,58+34]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[2,19+12]..[2,19+13])
+            Ppat_var "x" (example.ml[2,19+12]..[2,19+13])
+          expression (example.ml[2,19+14]..[3,58+34]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[2,19+14]..[2,19+15])
+              Ppat_var "y" (example.ml[2,19+14]..[2,19+15])
+            expression (example.ml[2,19+18]..[3,58+34])
+              Pexp_try
+              expression (example.ml[2,19+22]..[2,19+33])
+                Pexp_apply
+                expression (example.ml[2,19+22]..[2,19+27])
+                  Pexp_ident "raise" (example.ml[2,19+22]..[2,19+27])
+                [
+                  <arg>
+                  Nolabel
+                    expression (example.ml[2,19+28]..[2,19+33])
+                      Pexp_construct "E" (example.ml[2,19+29]..[2,19+30])
+                      Some
+                        expression (example.ml[2,19+31]..[2,19+32])
+                          Pexp_ident "x" (example.ml[2,19+31]..[2,19+32])
+                ]
+              [
+                <case>
+                  pattern (example.ml[3,58+2]..[3,58+5])
+                    Ppat_construct "E" (example.ml[3,58+2]..[3,58+3])
+                    Some
+                      []
+                      pattern (example.ml[3,58+4]..[3,58+5])
+                        Ppat_var "n" (example.ml[3,58+4]..[3,58+5])
+                  <when>
+                    expression (example.ml[3,58+11]..[3,58+16])
+                      Pexp_apply
+                      expression (example.ml[3,58+13]..[3,58+14])
+                        Pexp_ident "<" (example.ml[3,58+13]..[3,58+14])
+                      [
+                        <arg>
+                        Nolabel
+                          expression (example.ml[3,58+11]..[3,58+12])
+                            Pexp_ident "n" (example.ml[3,58+11]..[3,58+12])
+                        <arg>
+                        Nolabel
+                          expression (example.ml[3,58+15]..[3,58+16])
+                            Pexp_constant PConst_int (0,None)
+                      ]
+                  expression (example.ml[3,58+20]..[3,58+21])
+                    Pexp_ident "y" (example.ml[3,58+20]..[3,58+21])
+                <case>
+                  pattern (example.ml[3,58+24]..[3,58+27])
+                    Ppat_construct "E" (example.ml[3,58+24]..[3,58+25])
+                    Some
+                      []
+                      pattern (example.ml[3,58+26]..[3,58+27])
+                        Ppat_var "n" (example.ml[3,58+26]..[3,58+27])
+                  expression (example.ml[3,58+31]..[3,58+34])
+                    Pexp_apply
+                    expression (example.ml[3,58+32]..[3,58+33])
+                      Pexp_ident "+" (example.ml[3,58+32]..[3,58+33])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[3,58+31]..[3,58+32])
+                          Pexp_ident "n" (example.ml[3,58+31]..[3,58+32])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[3,58+33]..[3,58+34])
+                          Pexp_ident "y" (example.ml[3,58+33]..[3,58+34])
+                    ]
+              ]
+    ]
+]
+

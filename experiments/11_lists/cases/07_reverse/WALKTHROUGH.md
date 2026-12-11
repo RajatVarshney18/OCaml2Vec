@@ -64,11 +64,11 @@ entry:
 b1:
     br b3
 b2:
-    %t1 {mach_type: addr} = Cadda %param_271, 8
-    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
-    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_271
-    %t4 {mach_type: val} = Calloc 2048, %t3, %acc_268
-    %t5 {mach_type: val} = Capply @camlExample__reverse_into_267, %t4, %t2
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_271
+    %t2 {mach_type: val} = Calloc 2048, %t1, %acc_268
+    %t3 {mach_type: addr} = Cadda %param_271, 8
+    %t4 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t3
+    %t5 {mach_type: val} = Capply @camlExample__reverse_into_267, %t2, %t4
     br b3
 b3:
     %t6 {mach_type: val} = phi [b1: %acc_268], [b2: %t5]

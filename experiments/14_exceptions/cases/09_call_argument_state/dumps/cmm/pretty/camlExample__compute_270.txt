@@ -1,0 +1,35 @@
+Clet_mut (r/274, int,
+  Cvar x/272,
+  Ctrywith (
+    Cop (Caddi,
+      [Cop (Caddi,
+         [Cop (Capply val,
+            [Cconst_symbol ("camlExample__check_267", dbg);
+             Csequence (
+               Cassign (r/274,
+                 Cvar y/273),
+               Cvar x/272)],
+            dbg);
+          Cvar r/274],
+         dbg);
+       Cconst_int (-1, dbg)],
+      dbg),
+    exn/277,
+    Cifthenelse (
+      Cop (Ccmpi Ceq,
+        [Cvar exn/277;
+         Cop (Cload (Word_val, Mutable),
+           [Cop (Cadda,
+              [Cconst_symbol ("camlStdlib", dbg);
+               Cconst_int (16, dbg)],
+              dbg)],
+           dbg)],
+        dbg),
+      dbg,
+      Cvar r/274,
+      dbg,
+      Cop (Craise Raise_notrace,
+        [Cvar exn/277],
+        dbg),
+      dbg),
+    dbg))

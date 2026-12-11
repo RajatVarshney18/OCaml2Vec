@@ -1,0 +1,2 @@
+val protected : ('a -> 'a) -> 'a -> 'a
+val compute : int -> int -> int

@@ -1,0 +1,46 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var run_267 : ('a -> 'b) -> 'a -> unit
+    Texp_function parameter f_269 : ('a -> 'b) -> 'a -> unit
+      Tpat_var f_269 : 'a -> 'b
+      Texp_function parameter y_270 : 'a -> unit
+        Tpat_var y_270 : 'a
+        Texp_sequence : unit
+          Texp_apply : 'a
+            Texp_ident f : 'a -> 'b
+            Texp_ident y : 'a
+          Texp_construct () : unit
+Tstr_value Nonrecursive
+  Tpat_var compute_271 : int -> int -> int
+    Texp_function parameter x_273 : int -> int -> int
+      Tpat_var x_273 : int
+      Texp_function parameter y_274 : int -> int
+        Tpat_var y_274 : int
+        Texp_let Nonrecursive : int
+          Tpat_var r_275 : int ref
+            Texp_apply : int ref
+              Texp_ident Stdlib.ref : int -> int ref
+              Texp_ident x : int
+          body:
+            Texp_let Nonrecursive : int
+              Tpat_var f_276 : int -> unit
+                Texp_function parameter z_278 : int -> unit
+                  Tpat_var z_278 : int
+                  Texp_apply : unit
+                    Texp_ident Stdlib.:= : int ref -> int -> unit
+                    Texp_ident r : int ref
+                    Texp_apply : int
+                      Texp_ident Stdlib.+ : int -> int -> int
+                      Texp_apply : int
+                        Texp_ident Stdlib.! : int ref -> int
+                        Texp_ident r : int ref
+                      Texp_ident z : int
+              body:
+                Texp_sequence : int
+                  Texp_apply : unit
+                    Texp_ident run : (int -> unit) -> int -> unit
+                    Texp_ident f : int -> unit
+                    Texp_ident y : int
+                  Texp_apply : int
+                    Texp_ident Stdlib.! : int ref -> int
+                    Texp_ident r : int ref

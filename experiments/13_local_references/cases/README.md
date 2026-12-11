@@ -12,3 +12,11 @@
 - [10_short_circuit](10_short_circuit/README.md): Short-circuit static exits preserve mutable state
 - [11_initializer](11_initializer/README.md): Initializer effects persist in the outer mutable local
 - [12_call](12_call/README.md): A direct call supplies the next local value
+
+- [13_condition_effect](13_condition_effect/README.md): Mutation in the condition is visible on both edges
+
+- [14_same_value](14_same_value/README.md): Equal incoming values can reuse an operand
+
+- [15_inner_scope_effect](15_inner_scope_effect/README.md): Discarded inner scope retains updates to outer locals
+
+- [16_mixed_heap](16_mixed_heap/README.md): promoted local updates followed by a heap store

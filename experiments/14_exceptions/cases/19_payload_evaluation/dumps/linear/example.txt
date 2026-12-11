@@ -1,0 +1,72 @@
+*** Linearized code
+camlExample__check_268: {example.ml:2,25-60}
+  L101:
+  if x/29[%rax] >=s 1 goto L100
+  I/30[%rax] := "camlStdlib"
+  V/31[%rax] := val mut[I/30[%rax] + 16] {example.ml:2,49-53}
+  raise_notrace R/0[%rax] {example.ml:2,43-53}
+  L100:
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_271: {example.ml:3,12-69}
+  prologue
+  L105:
+  spilled-y/43[s0] := y/30[%rbx] (spill)
+  push trap L104
+  {spilled-y/43[s0]*}
+  R/0[%rax] := call "camlExample__check_268" R/0[%rax] {example.ml:3,31-40}
+  {V/31[%rax]* spilled-y/43[s0]*}
+  V/32[%rbx] := alloc 24 {example.ml:3,28-41}
+  [V/32[%rbx] + -8] := 2048 (init)
+  I/33[%rdi] := "camlExample"
+  V/34[%rdi] := val mut[I/33[%rdi]]
+  val[V/32[%rbx]] := V/34[%rdi] (init)
+  val[V/32[%rbx] + 8] := V/31[%rax] (init)
+  R/0[%rax] := V/32[%rbx]
+  raise_notrace R/0[%rax] {example.ml:3,22-41}
+  adjust trap depth by -1 traps
+  L104:
+  enter trap
+  I/36[%rbx] := "camlStdlib"
+  V/37[%rbx] := val mut[I/36[%rbx] + 16] {example.ml:3,47-51}
+  if V/35[%rax] !=s V/37[%rbx] goto L103
+  y/44[%rax] := spilled-y/43[s0] (reload)
+  reload retaddr
+  return R/0[%rax]
+  L103:
+  I/38[%rbx] := "camlExample"
+  V/39[%rbx] := val mut[I/38[%rbx]]
+  V/40[%rdi] := val mut[V/35[%rax]] {example.ml:3,59-62}
+  if V/40[%rdi] !=s V/39[%rbx] goto L102
+  V/41[%rax] := val mut[V/35[%rax] + 8] {example.ml:3,59-62}
+  y/45[%rbx] := spilled-y/43[s0] (reload)
+  I/42[%rax] := V/41[%rax] + y/45[%rbx] + -1 {example.ml:3,66-69}
+  reload retaddr
+  return R/0[%rax]
+  L102:
+  raise_notrace R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  prologue
+  L110:
+  I/29[%rdi] := 1
+  {}
+  R/0[%rax] := extcall "caml_fresh_oo_id" R/2[%rdi] (noalloc) {example.ml:1,0-18}
+  {V/30[%rax]*}
+  E/31[%rbx] := alloc 24 {example.ml:1,0-18}
+  [E/31[%rbx] + -8] := 2296 (init)
+  I/32[%rdi] := "camlExample__1"
+  val[E/31[%rbx]] := I/32[%rdi] (init)
+  val[E/31[%rbx] + 8] := V/30[%rax] (init)
+  I/33[%rax] := "camlExample"
+  val[I/33[%rax]] := E/31[%rbx] (init) {example.ml:1,0-18}
+  check/34[%rbx] := "camlExample__3"
+  val[I/35[%rax] + 8] := check/34[%rbx] (init)
+  compute/36[%rbx] := "camlExample__2"
+  val[I/37[%rax] + 16] := compute/36[%rbx] (init)
+  I/38[%rax] := 1
+  reload retaddr
+  return R/0[%rax]
+  

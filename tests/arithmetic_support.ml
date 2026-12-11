@@ -18,15 +18,22 @@ let untag n = Int64.to_int (Int64.shift_right n 1)
 
 (* Traces contain executed Cop source paths and selected Cifthenelse edges.
    They detect accidental speculation, omission and evaluation-order changes. *)
+exception Raised of int64
 exception Static_exit of int * int64 list
 
-let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun _ _ -> failwith "unresolved Cmm call") ?(on_operation = fun _ -> ()) ?(on_branch = fun _ _ -> ())
+let cmm_eval ?(indirect = fun _ _ -> failwith "unresolved indirect Cmm call") ?(symbol = fun _ -> failwith "unresolved data symbol") ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun _ _ -> failwith "unresolved Cmm call") ?(on_operation = fun _ -> ()) ?(on_branch = fun _ _ -> ())
     (f : Cmm.fundecl) values =
   let env = List.fold_left2 (fun env (v, _) n ->
     Backend_var.Map.add (Backend_var.With_provenance.var v) n env)
       Backend_var.Map.empty f.fun_args values in
   let locals = ref Backend_var.Map.empty in
   let rec eval env path = function
+    | Cmm.Cconst_symbol(name,_) -> symbol name
+    | Ctrywith(body,binding,handler,_) ->
+        (try eval env (path@[0]) body with Raised exn ->
+          eval (Backend_var.Map.add (Backend_var.With_provenance.var binding) exn env) (path@[1]) handler)
+    | Cop(Craise _,[arg],_) -> let value=eval env (path@[0]) arg in
+        on_operation path; raise(Raised value)
     | Cmm.Ccatch (Nonrecursive, [(id, params, handler, _)], body) ->
         (try eval env (path @ [0]) body with Static_exit (target, values) when target = id ->
           let env=List.fold_left2 (fun env (binding,_) value ->
@@ -34,11 +41,7 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
           eval env (path @ [1]) handler)
     | Ccatch (_, [], body) -> eval env (path @ [0]) body
     | Cexit (id, args) ->
-        let rec arguments n = function
-          | [] -> []
-          | arg::rest -> let rest=arguments (n+1) rest in
-              let value=eval env (path@[n]) arg in value::rest in
-        raise (Static_exit (id, arguments 0 args))
+        raise (Static_exit (id, Cmm_arguments.lower(fun n arg->eval env (path@[n]) arg) args))
     | Cmm.Cconst_natint (n,_) -> Int64.of_nativeint n
     | Cmm.Cconst_int (n, _) -> Int64.of_int n
     | Cvar v -> (match Backend_var.Map.find_opt v !locals with Some cell -> !cell | None -> Backend_var.Map.find v env)
@@ -65,22 +68,18 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
         on_branch path taken;
         if taken then eval env (path @ [1]) ifso else eval env (path @ [2]) ifnot
     | Cop (Capply _, Cconst_symbol (name,_) :: args, _) ->
-        let rec arguments index = function
-          | [] -> []
-          | a::rest -> let rest = arguments (index+1) rest in
-              let a = eval env (path @ [index]) a in a::rest in
-        let args = arguments 1 args in
-        let value = call name args in on_operation path; value
+        let args=Cmm_arguments.lower(fun n arg->eval env (path@[n+1]) arg) args in
+        Fun.protect ~finally:(fun()->on_operation path) (fun()->call name args)
+    | Cop (Capply _, target::args, _) ->
+        let words=Cmm_arguments.lower(fun n arg->eval env (path@[n]) arg) (target::args) in
+        Fun.protect ~finally:(fun()->on_operation path)
+          (fun()->indirect (List.hd words) (List.tl words))
     | Cop ((Calloc | Cadda | Cload _) as op, args, _) ->
-        let rec arguments index = function
-          | [] -> []
-          | a::rest -> let rest = arguments (index+1) rest in
-              let a = eval env (path @ [index]) a in a::rest in
-        let args = arguments 0 args in
+        let args=Cmm_arguments.lower(fun n arg->eval env (path@[n]) arg) args in
         let result = memory op args in on_operation path; result
     | Cop (op, [a; b], _) ->
-        let b = eval env (path @ [1]) b in
-        let a = eval env (path @ [0]) a in
+        let args=Cmm_arguments.lower(fun n arg->eval env (path@[n]) arg) [a;b] in
+        let a=List.hd args and b=List.nth args 1 in
         let result = match op with
           | Cand -> Int64.logand a b
           | Caddi -> Int64.add a b | Csubi -> Int64.sub a b | Cmuli -> Int64.mul a b
@@ -101,6 +100,15 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
         on_operation path; result
     | _ -> failwith "test Cmm evaluator: unsupported constructor"
   and discard env path = function
+    | Cmm.Ctrywith(body,binding,handler,_) ->
+        (try discard env (path@[0]) body with Raised exn ->
+          discard (Backend_var.Map.add (Backend_var.With_provenance.var binding) exn env) (path@[1]) handler)
+    | Cmm.Ccatch (_,[],body) -> discard env (path@[0]) body
+    | Ccatch (Nonrecursive,[(id,params,handler,_)],body) ->
+        (try discard env (path@[0]) body with Static_exit(target,values) when target=id ->
+          let env=List.fold_left2(fun env (binding,_) value ->
+            Backend_var.Map.add (Backend_var.With_provenance.var binding) value env) env params values in
+          discard env (path@[1]) handler)
     | Cmm.Cswitch(selector,index,cases,_) ->
         let word=eval env (path@[0]) selector in
         require(word>=0L && word<Int64.of_int(Array.length index)) "discarded switch selector outside table";
@@ -114,8 +122,8 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
         Fun.protect ~finally:(fun()->locals:=Backend_var.Map.remove v !locals)
           (fun()->discard env (path@[1]) body)
     | Cmm.Cop ((Cstore _ as op), [address;value], _) ->
-        let value=eval env (path@[1]) value in
-        let address=eval env (path@[0]) address in
+        let args=Cmm_arguments.lower(fun n arg->eval env (path@[n]) arg) [address;value] in
+        let address=List.hd args and value=List.nth args 1 in
         ignore(memory op [address;value]); on_operation path
     | Cmm.Ctuple [] -> ()
     | Csequence (first, second) ->
@@ -131,14 +139,15 @@ let cmm_eval ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun 
     | expr -> ignore (eval env path expr) in
   eval env [] f.fun_body
 
-let ssa_eval ?(memory = fun _ _ -> failwith "no SSA memory model") ?(call = fun _ _ -> failwith "unresolved SSA call") ?(on_operation = fun _ -> ()) ?(on_branch = fun _ _ -> ())
+let ssa_eval ?(indirect = fun _ _ -> failwith "unresolved indirect SSA call") ?(symbol = fun _ -> failwith "unresolved data symbol") ?(memory = fun _ _ -> failwith "no SSA memory model") ?(call = fun _ _ -> failwith "unresolved SSA call") ?(on_operation = fun _ -> ()) ?(on_branch = fun _ _ -> ())
     (f : Ssa.func) values =
   let params = List.fold_left2 (fun env (p : Ssa.parameter) n ->
     Backend_var.Map.add (Backend_var.With_provenance.var p.binding) n env)
       Backend_var.Map.empty f.parameters values in
   let temps = Hashtbl.create 8 in
   let operand = function
-    | Ssa.Symbol _ -> failwith "symbol used as word"
+    | Ssa.Data_symbol(name,_) -> symbol name
+    | Ssa.Symbol(name,_) -> symbol name
     | Ssa.Native_constant (n,_) -> Int64.of_nativeint n
     | Ssa.Constant (n, _) -> Int64.of_int n
     | Value (Parameter v) -> Backend_var.Map.find v params
@@ -152,7 +161,11 @@ let ssa_eval ?(memory = fun _ _ -> failwith "no SSA memory model") ?(call = fun 
     List.iter (fun (i : Ssa.instruction) ->
       let result = match i.opcode, i.operands with
         | (Cmm.Calloc | Cadda | Cload _ | Cstore _) as op, args -> memory op (List.map operand args)
-        | Cmm.Capply _, Symbol (name,_) :: args -> call name (List.map operand args)
+        | Cmm.Capply _, Symbol (name,_) :: args ->
+            (try call name (List.map operand args) with Raised _ as exn -> on_operation i.cmm_path; raise exn)
+        | Cmm.Capply _, target::args ->
+            (try indirect (operand target) (List.map operand args)
+             with Raised _ as exn -> on_operation i.cmm_path; raise exn)
         | Cmm.Cand, [a; b] -> Int64.logand (operand a) (operand b)
         | Cmm.Csubi, [a; b] -> Int64.sub (operand a) (operand b)
         | Cmm.Clsl, [a; Constant (count, _)] when count >= 0 && count < 64 ->
@@ -173,6 +186,20 @@ let ssa_eval ?(memory = fun _ _ -> failwith "no SSA memory model") ?(call = fun 
     let goto target = execute (steps + 1) block.label
         (List.find (fun (b : Ssa.block) -> b.label = target) (Ssa.all_blocks f)) in
     match block.terminator with
+    | Raise {exception_value;target;cmm_path;_} ->
+        let exn=operand exception_value in on_operation cmm_path;
+        (match target with Some target->goto target | None->raise(Raised exn))
+    | Invoke {call=i;normal;exceptional;exception_result} ->
+        let outcome=try
+          let value=match i.operands with
+            | Symbol(name,_)::args -> call name (List.map operand args)
+            | target::args -> indirect (operand target) (List.map operand args)
+            | [] -> failwith "invalid exceptional call" in Ok value
+          with Raised exn -> Error exn in
+        on_operation i.cmm_path;
+        (match outcome with
+         | Ok value -> Option.iter(fun id->Hashtbl.replace temps id value) i.result; goto normal
+         | Error exn -> Hashtbl.replace temps exception_result exn; goto exceptional)
     | Ret result -> operand result
     | Br target -> goto target
     | Switch {selector;targets;_} ->

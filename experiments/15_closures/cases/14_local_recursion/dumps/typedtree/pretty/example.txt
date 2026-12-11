@@ -1,0 +1,57 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var make_267 : int -> int -> int
+    Texp_function parameter x_269 : int -> int -> int
+      Tpat_var x_269 : int
+      Texp_let Nonrecursive : int -> int
+        Tpat_var offset_270 : int
+          Texp_apply : int
+            Texp_ident Stdlib.+ : int -> int -> int
+            Texp_ident x : int
+            Texp_constant 1 : int
+        body:
+          Texp_let Recursive : int -> int
+            Tpat_var f_271 : int -> int
+              Texp_function parameter n_272 : int -> int
+                Tpat_var n_272 : int
+                Texp_ifthenelse : int
+                  Texp_apply : bool
+                    Texp_ident Stdlib.= : int -> int -> bool
+                    Texp_ident n : int
+                    Texp_constant 0 : int
+                  Texp_ident offset : int
+                  Texp_apply : int
+                    Texp_ident Stdlib.+ : int -> int -> int
+                    Texp_constant 1 : int
+                    Texp_apply : int
+                      Texp_ident f : int -> int
+                      Texp_apply : int
+                        Texp_ident Stdlib.- : int -> int -> int
+                        Texp_ident n : int
+                        Texp_constant 1 : int
+            body:
+              Texp_ident f : int -> int
+Tstr_value Nonrecursive
+  Tpat_var apply_273 : ('a -> 'b) -> 'a -> 'b
+    Texp_function parameter f_275 : ('a -> 'b) -> 'a -> 'b
+      Tpat_var f_275 : 'a -> 'b
+      Texp_function parameter y_276 : 'a -> 'b
+        Tpat_var y_276 : 'a
+        Texp_apply : 'a
+          Texp_ident f : 'a -> 'b
+          Texp_ident y : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_277 : int -> int -> int
+    Texp_function parameter x_279 : int -> int -> int
+      Tpat_var x_279 : int
+      Texp_function parameter y_280 : int -> int
+        Tpat_var y_280 : int
+        Texp_apply : int
+          Texp_ident Stdlib.+ : int -> int -> int
+          Texp_apply : int
+            Texp_ident apply : (int -> int) -> int -> int
+            Texp_apply : int -> int
+              Texp_ident make : int -> int -> int
+              Texp_ident x : int
+            Texp_constant 3 : int
+          Texp_ident y : int

@@ -1,0 +1,49 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_269, 1
+    condbr %t0, b2, b3
+b1:
+    %t8 {mach_type: val} = phi [b2: %t2], [b5: %t5]
+    %t9 {mach_type: addr} = Cadda &camlStdlib, 16
+    %t10 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t9
+    %t11 {mach_type: int} = Ccmpi [predicate=Ceq] %t8, %t10
+    condbr %t11, b9, b10
+b2:
+    %t1 {mach_type: addr} = Cadda &camlStdlib, 16
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    Craise [kind=Raise_notrace] %t2 handler b1
+b3:
+    %t3 {mach_type: int} = Ccmpi [predicate=Ceq] %y_270, 1
+    condbr %t3, b5, b6
+b4:
+    br b8
+b5:
+    %t4 {mach_type: addr} = Cadda &camlStdlib, 56
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    Craise [kind=Raise_notrace] %t5 handler b1
+b6:
+    %t6 {mach_type: int} = Caddi %x_269, %y_270
+    %t7 {mach_type: int} = Caddi %t6, -1
+    br b7
+b7:
+    br b4
+b8:
+    %t16 {mach_type: val} = phi [b4: %t7], [b11: %t15]
+    ret %t16
+b9:
+    br b11
+b10:
+    %t12 {mach_type: addr} = Cadda &camlStdlib, 56
+    %t13 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t12
+    %t14 {mach_type: int} = Ccmpi [predicate=Ceq] %t8, %t13
+    condbr %t14, b12, b13
+b11:
+    %t15 {mach_type: val} = phi [b9: %y_270], [b14: %x_269]
+    br b8
+b12:
+    br b14
+b13:
+    Craise [kind=Raise_notrace] %t8 propagate
+b14:
+    br b11
+}

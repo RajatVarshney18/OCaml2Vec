@@ -315,3 +315,47 @@ including aliases, stores in branches/operands, unit returns and effectful calls
 reference promotion and caml_modify. Former record-store/discarded-call fixtures
 are now supported and have additional Cmm/SSA checks. Dune build/runtest pass.
 Stopped for review; remaining reference forms and closures are deferred.
+
+## 2026-12-09 — Experiment 13 completed: acyclic optimized local references
+
+Completed/audited the workspace draft and added state-aware branch/switch/static
+handler merges, effect-only handler support and binding-scope checks. Main source
+plus 16 separate cases pass 18,700 native/Cmm/SSA comparisons (145,554 overall).
+Synthetic Cmm adds 20 state/scope/handler comparisons and 10 rejection checks;
+the former boundary adds 25 comparisons. Mixed heap/local effects are covered.
+204 earlier saved SSA files remain byte-identical. Dune build/runtest pass.
+A real while-loop fixture rejects recursive Ccatch; cyclic state phis are not
+claimed. No semantic enrichment or embeddings. Stopped after local references;
+runtime exceptions are the next user-requested milestone, still unimplemented.
+
+## 2026-12-09 — Experiment 14 completed: exceptions
+
+Implemented a simple raise/catch and 19 separate cases. Added Craise terminators,
+scoped Ctrywith handlers, protected direct-call outcomes, exceptional-edge
+validation, initialized module-table symbol operands and mutable-state merges.
+Kept original computational names, attributes and explicit machine types.
+All 22,000 new native/Cmm/SSA comparisons pass (167,554 overall), plus three
+synthetic raise-kind checks, seven negative checks and two real boundaries.
+Full dune build/runtest pass. Native case 09 exposed eager mutable-register reads;
+operand staging now follows pinned selectgen effects/coeffects. 236/241 prior
+saved SSA files were unchanged; five outputs across three examples were
+regenerated for the corrected instruction order. Static payloads, runtime/GC
+exceptions and module startup are not claimed. No closures, semantic enrichment
+or embeddings. Stopped for researcher review.
+
+## 2026-12-09 — Experiment 15 completed: unary closures
+
+Implemented the next approved roadmap feature with a captured adder and 15
+separate cases. Generalized Calloc for checked unary tag-247 layouts, accepted
+known code-symbol fields and exact static unary Cdata declarations, and lowered
+unary indirect Capply (including protected and effect-only forms). Preserved all
+original operation names, metadata, environment arguments and field accesses.
+Added a code/heap test runtime and closure-aware program checks with explicit
+indirect candidate assumptions; no general points-to analysis is claimed.
+
+All 17,600 new native/Cmm/SSA comparisons pass (185,154 overall), with allocation
+counts, full heap/trace comparisons, 9 negative checks and 3 static-data checks.
+Two valid sources delimit multi-argument and mutually recursive infix closures.
+Dune build/runtest pass; all 288 prior saved SSA files remain byte-identical.
+General currying/partial application and multi-argument runtime dispatch remain
+future work. No semantic enrichment or embeddings. Stopped for researcher review.

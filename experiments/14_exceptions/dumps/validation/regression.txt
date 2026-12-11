@@ -1,0 +1,2 @@
+PASS: all 241 saved SSA files from Experiments 01–13 reproduce with the current translator.
+Compared with the pre-exception snapshots: 236 unchanged; 5 outputs regenerated across record cases 04/08 and list case 07, due to the pinned compiler operand-staging correction.

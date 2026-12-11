@@ -1,0 +1,1 @@
+(library (name local_refs_while_boundary) (modules example))

@@ -1,0 +1,43 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var choose_267 : int -> int -> int
+    Texp_function parameter x_269 : int -> int -> int
+      Tpat_var x_269 : int
+      Texp_ifthenelse : int -> int
+        Texp_apply : bool
+          Texp_ident Stdlib.< : int -> int -> bool
+          Texp_ident x : int
+          Texp_constant 0 : int
+        Texp_function parameter y_270 : int -> int
+          Tpat_var y_270 : int
+          Texp_apply : int
+            Texp_ident Stdlib.+ : int -> int -> int
+            Texp_ident x : int
+            Texp_ident y : int
+        Texp_function parameter y_271 : int -> int
+          Tpat_var y_271 : int
+          Texp_apply : int
+            Texp_ident Stdlib.- : int -> int -> int
+            Texp_ident x : int
+            Texp_ident y : int
+Tstr_value Nonrecursive
+  Tpat_var apply_272 : ('a -> 'b) -> 'a -> 'b
+    Texp_function parameter f_274 : ('a -> 'b) -> 'a -> 'b
+      Tpat_var f_274 : 'a -> 'b
+      Texp_function parameter y_275 : 'a -> 'b
+        Tpat_var y_275 : 'a
+        Texp_apply : 'a
+          Texp_ident f : 'a -> 'b
+          Texp_ident y : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_276 : int -> int -> int
+    Texp_function parameter x_278 : int -> int -> int
+      Tpat_var x_278 : int
+      Texp_function parameter y_279 : int -> int
+        Tpat_var y_279 : int
+        Texp_apply : int
+          Texp_ident apply : (int -> int) -> int -> int
+          Texp_apply : int -> int
+            Texp_ident choose : int -> int -> int
+            Texp_ident x : int
+          Texp_ident y : int

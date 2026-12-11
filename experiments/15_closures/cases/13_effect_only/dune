@@ -1,0 +1,1 @@
+(library (name closure_13_effect_only) (modules example))

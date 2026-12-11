@@ -1,0 +1,19 @@
+Clet_mut (r/275, int,
+  Cvar x/273,
+  Clet (old/276,
+    Cvar r/275,
+    Clet (f/277,
+      Cop (Calloc,
+        [Cconst_natint (3319n, dbg);
+         Cconst_symbol ("camlExample__f_277", dbg);
+         Cconst_natint (72057594037927941n, dbg);
+         Cvar old/276],
+        dbg),
+      Csequence (
+        Cassign (r/275,
+          Cvar y/274),
+        Cop (Capply val,
+          [Cconst_symbol ("camlExample__apply_267", dbg);
+           Cvar f/277;
+           Cvar y/274],
+          dbg)))))

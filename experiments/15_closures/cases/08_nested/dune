@@ -1,0 +1,1 @@
+(library (name closure_08_nested) (modules example))

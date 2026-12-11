@@ -1,0 +1,20 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_269, 1
+    condbr %t0, b2, b3
+b1:
+    br b5
+b2:
+    %t1 {mach_type: addr} = Cadda &camlStdlib, 16
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    Craise [kind=Raise_notrace] %t2 handler b1
+b3:
+    %t3 {mach_type: int} = Caddi %x_269, %y_270
+    %t4 {mach_type: int} = Caddi %t3, -1
+    br b4
+b4:
+    br b5
+b5:
+    %t5 {mach_type: val} = phi [b4: %t4], [b1: %y_270]
+    ret %t5
+}

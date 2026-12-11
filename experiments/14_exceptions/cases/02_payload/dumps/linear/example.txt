@@ -1,0 +1,59 @@
+*** Linearized code
+camlExample__compute_268: {example.ml:2,12-78}
+  prologue
+  L105:
+  push trap L102
+  if x/29[%rax] >=s 1 goto L104
+  spilled-y/41[s0] := y/30[%rbx] (spill)
+  {x/29[%rax]* spilled-y/41[s0]*}
+  V/31[%rbx] := alloc 24 {example.ml:2,42-47}
+  [V/31[%rbx] + -8] := 2048 (init)
+  I/32[%rdi] := "camlExample"
+  V/33[%rdi] := val mut[I/32[%rdi]]
+  val[V/31[%rbx]] := V/33[%rdi] (init)
+  val[V/31[%rbx] + 8] := x/29[%rax] (init)
+  R/0[%rax] := V/31[%rbx]
+  raise_notrace R/0[%rax] {example.ml:2,36-47}
+  L104:
+  I/34[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:2,53-58}
+  L103:
+  pop trap
+  goto L100
+  L102:
+  enter trap
+  I/36[%rbx] := "camlExample"
+  V/37[%rbx] := val mut[I/36[%rbx]]
+  V/38[%rdi] := val mut[V/35[%rax]] {example.ml:3,7-10}
+  if V/38[%rdi] !=s V/37[%rbx] goto L101
+  V/39[%rax] := val mut[V/35[%rax] + 8] {example.ml:3,7-10}
+  y/42[%rbx] := spilled-y/41[s0] (reload)
+  I/40[%rax] := V/39[%rax] + y/42[%rbx] + -1 {example.ml:3,14-19}
+  reload retaddr
+  return R/0[%rax]
+  L101:
+  raise_notrace R/0[%rax]
+  L100:
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  prologue
+  L109:
+  I/29[%rdi] := 1
+  {}
+  R/0[%rax] := extcall "caml_fresh_oo_id" R/2[%rdi] (noalloc) {example.ml:1,0-18}
+  {V/30[%rax]*}
+  E/31[%rbx] := alloc 24 {example.ml:1,0-18}
+  [E/31[%rbx] + -8] := 2296 (init)
+  I/32[%rdi] := "camlExample__1"
+  val[E/31[%rbx]] := I/32[%rdi] (init)
+  val[E/31[%rbx] + 8] := V/30[%rax] (init)
+  I/33[%rax] := "camlExample"
+  val[I/33[%rax]] := E/31[%rbx] (init) {example.ml:1,0-18}
+  compute/34[%rbx] := "camlExample__2"
+  val[I/35[%rax] + 8] := compute/34[%rbx] (init)
+  I/36[%rax] := 1
+  reload retaddr
+  return R/0[%rax]
+  

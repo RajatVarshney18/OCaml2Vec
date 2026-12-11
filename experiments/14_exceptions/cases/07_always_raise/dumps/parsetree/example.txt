@@ -1,0 +1,119 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+73])
+    Pstr_value Nonrec
+    [
+      <def>
+          attribute "inline"
+            [
+              structure_item (example.ml[1,0+12]..[1,0+17])
+                Pstr_eval
+                expression (example.ml[1,0+12]..[1,0+17])
+                  Pexp_ident "never" (example.ml[1,0+12]..[1,0+17])
+            ]
+        pattern (example.ml[1,0+19]..[1,0+23])
+          Ppat_var "fail" (example.ml[1,0+19]..[1,0+23])
+        expression (example.ml[1,0+24]..[1,0+73]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+24]..[1,0+25])
+            Ppat_var "x" (example.ml[1,0+24]..[1,0+25])
+          expression (example.ml[1,0+28]..[1,0+73])
+            Pexp_ifthenelse
+            expression (example.ml[1,0+31]..[1,0+36])
+              Pexp_apply
+              expression (example.ml[1,0+33]..[1,0+34])
+                Pexp_ident "<" (example.ml[1,0+33]..[1,0+34])
+              [
+                <arg>
+                Nolabel
+                  expression (example.ml[1,0+31]..[1,0+32])
+                    Pexp_ident "x" (example.ml[1,0+31]..[1,0+32])
+                <arg>
+                Nolabel
+                  expression (example.ml[1,0+35]..[1,0+36])
+                    Pexp_constant PConst_int (0,None)
+              ]
+            expression (example.ml[1,0+42]..[1,0+52])
+              Pexp_apply
+              expression (example.ml[1,0+42]..[1,0+47])
+                Pexp_ident "raise" (example.ml[1,0+42]..[1,0+47])
+              [
+                <arg>
+                Nolabel
+                  expression (example.ml[1,0+48]..[1,0+52])
+                    Pexp_construct "Exit" (example.ml[1,0+48]..[1,0+52])
+                    None
+              ]
+            Some
+              expression (example.ml[1,0+58]..[1,0+73])
+                Pexp_apply
+                expression (example.ml[1,0+58]..[1,0+63])
+                  Pexp_ident "raise" (example.ml[1,0+58]..[1,0+63])
+                [
+                  <arg>
+                  Nolabel
+                    expression (example.ml[1,0+64]..[1,0+73])
+                      Pexp_construct "Not_found" (example.ml[1,0+64]..[1,0+73])
+                      None
+                ]
+    ]
+  structure_item (example.ml[2,74+0]..[2,74+64])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[2,74+4]..[2,74+11])
+          Ppat_var "compute" (example.ml[2,74+4]..[2,74+11])
+        expression (example.ml[2,74+12]..[2,74+64]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[2,74+12]..[2,74+13])
+            Ppat_var "x" (example.ml[2,74+12]..[2,74+13])
+          expression (example.ml[2,74+14]..[2,74+64]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[2,74+14]..[2,74+15])
+              Ppat_var "y" (example.ml[2,74+14]..[2,74+15])
+            expression (example.ml[2,74+18]..[2,74+64])
+              Pexp_try
+              expression (example.ml[2,74+22]..[2,74+32])
+                Pexp_apply
+                expression (example.ml[2,74+29]..[2,74+30])
+                  Pexp_ident "+" (example.ml[2,74+29]..[2,74+30])
+                [
+                  <arg>
+                  Nolabel
+                    expression (example.ml[2,74+22]..[2,74+28])
+                      Pexp_apply
+                      expression (example.ml[2,74+22]..[2,74+26])
+                        Pexp_ident "fail" (example.ml[2,74+22]..[2,74+26])
+                      [
+                        <arg>
+                        Nolabel
+                          expression (example.ml[2,74+27]..[2,74+28])
+                            Pexp_ident "x" (example.ml[2,74+27]..[2,74+28])
+                      ]
+                  <arg>
+                  Nolabel
+                    expression (example.ml[2,74+31]..[2,74+32])
+                      Pexp_ident "y" (example.ml[2,74+31]..[2,74+32])
+                ]
+              [
+                <case>
+                  pattern (example.ml[2,74+38]..[2,74+42])
+                    Ppat_construct "Exit" (example.ml[2,74+38]..[2,74+42])
+                    None
+                  expression (example.ml[2,74+46]..[2,74+47])
+                    Pexp_ident "x" (example.ml[2,74+46]..[2,74+47])
+                <case>
+                  pattern (example.ml[2,74+50]..[2,74+59])
+                    Ppat_construct "Not_found" (example.ml[2,74+50]..[2,74+59])
+                    None
+                  expression (example.ml[2,74+63]..[2,74+64])
+                    Pexp_ident "y" (example.ml[2,74+63]..[2,74+64])
+              ]
+    ]
+]
+

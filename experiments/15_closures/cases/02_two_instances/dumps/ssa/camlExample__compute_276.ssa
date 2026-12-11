@@ -1,0 +1,10 @@
+define @camlExample__compute_276(%x_278 {mach_type: val}, %y_279 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__make_adder_267, %x_278
+    %t1 {mach_type: val} = Capply @camlExample__make_adder_267, %y_279
+    %t2 {mach_type: val} = Capply @camlExample__apply_272, %t1, %x_278
+    %t3 {mach_type: val} = Capply @camlExample__apply_272, %t0, %y_279
+    %t4 {mach_type: int} = Csubi %t3, %t2
+    %t5 {mach_type: int} = Caddi %t4, 1
+    ret %t5
+}

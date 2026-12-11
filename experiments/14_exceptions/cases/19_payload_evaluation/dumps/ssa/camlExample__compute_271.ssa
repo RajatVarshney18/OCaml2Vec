@@ -1,0 +1,38 @@
+define @camlExample__compute_271(%x_273 {mach_type: val}, %y_274 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__check_268, %x_273 normal b2 exception %t1 {mach_type: val} b3
+b1:
+    %t4 {mach_type: val} = phi [b3: %t1], [b2: %t3]
+    %t5 {mach_type: addr} = Cadda &camlStdlib, 16
+    %t6 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t5
+    %t7 {mach_type: int} = Ccmpi [predicate=Ceq] %t4, %t6
+    condbr %t7, b5, b6
+b2:
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] &camlExample
+    %t3 {mach_type: val} = Calloc 2048, %t2, %t0
+    Craise [kind=Raise_notrace] %t3 handler b1
+b3:
+    br b1
+b4:
+    ret %t15
+b5:
+    br b7
+b6:
+    %t8 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] &camlExample
+    %t9 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    %t10 {mach_type: int} = Ccmpi [predicate=Ceq] %t9, %t8
+    condbr %t10, b8, b9
+b7:
+    %t15 {mach_type: val} = phi [b5: %y_274], [b10: %t14]
+    br b4
+b8:
+    %t11 {mach_type: addr} = Cadda %t4, 8
+    %t12 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t11
+    %t13 {mach_type: int} = Caddi %t12, %y_274
+    %t14 {mach_type: int} = Caddi %t13, -1
+    br b10
+b9:
+    Craise [kind=Raise_notrace] %t4 propagate
+b10:
+    br b7
+}

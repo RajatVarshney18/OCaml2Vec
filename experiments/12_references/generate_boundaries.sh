@@ -11,6 +11,13 @@ for dir in "$suite"/boundaries/*; do
     mkdir -p dumps/compiled/extracted dumps/cmm/raw dumps/validation
     ocamlopt -dcmm -dcmm-invariants -c example.ml -o dumps/compiled/example.cmx 2> dumps/cmm/raw/example.txt
     symbol=$(sed -n 's/.*\(camlExample__compute_[0-9]*\).*/\1/p' dumps/cmm/raw/example.txt | head -1)
+    if [ "$(basename "$dir")" = promoted_local ]; then
+      mkdir -p dumps/ssa
+      "$root/_build/default/bin/main.exe" example.ml dumps/compiled/extracted/example "$symbol" dumps/cmm/raw/extracted.txt > dumps/ssa/example.ssa
+      diff -u dumps/cmm/raw/example.txt dumps/cmm/raw/extracted.txt
+      printf 'Supported since Experiment 13: Clet_mut/Cassign lowering.\n' > dumps/validation/results.txt
+      continue
+    fi
     if "$root/_build/default/bin/main.exe" example.ml dumps/compiled/extracted/example "$symbol" dumps/cmm/raw/extracted.txt > dumps/validation/stdout.txt 2> dumps/validation/diagnostic.txt; then
       echo "Unexpected boundary success: $dir" >&2; exit 1
     fi

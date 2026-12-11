@@ -15,6 +15,16 @@ let check_operands opcode operands =
         let header = match operand with
           | Ssa.Constant (n,_) -> Nativeint.of_int n
           | Native_constant(n,_) -> n | _ -> assert false in
+        let literal = function Ssa.Constant(n,_) -> Some(Nativeint.of_int n)
+          | Native_constant(n,_) -> Some n | _ -> None in
+        if Nativeint.logand header 255n = 247n then
+          (match fields with
+           | Ssa.Symbol _ :: info :: captures when
+               Cmm_closure.dynamic_header header (List.length fields) &&
+               literal info = Some Cmm_closure.unary_info &&
+               not(List.exists(function Ssa.Symbol _ -> true | _ -> false) captures) -> Ok Cmm.typ_val
+           | _ -> Error "Calloc closure requires unary code/info fields, startenv=2, and a matching tag-247 header")
+        else
         (* Low 8 bits are the constructor tag; bits 8..9 must be zero.
            246 and above are reserved runtime tags, not ordinary variants. *)
         if List.length fields >= 1 && Nativeint.shift_right_logical header 10 = Nativeint.of_int (List.length fields) &&
@@ -35,7 +45,13 @@ let check_operands opcode operands =
         else if List.exists (function Ssa.Symbol _ -> true | _ -> false) args then
           Error "symbol arguments are unsupported"
         else Ok ty
-    | Capply _, _ -> Error "Capply requires a direct symbol callee"
+    | Capply ty, Ssa.Value _ :: [_; _] ->
+        if ty<>Cmm.typ_val && ty<>Cmm.typ_int && ty<>Cmm.typ_void then
+          Error "Capply requires scalar int/val or void result"
+        else if List.exists(function Ssa.Symbol _->true | _->false) operands then
+          Error "symbol arguments are unsupported"
+        else Ok ty
+    | Capply _, _ -> Error "Capply requires a direct symbol or a unary indirect target with argument and environment"
     | _, operands when List.exists (function Ssa.Symbol _ -> true | _ -> false) operands ->
         Error "symbol is only allowed as a direct callee"
     | _, operands -> match operands with

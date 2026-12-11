@@ -1,0 +1,2 @@
+val make : 'a -> 'a ref
+val compute : int -> int -> int

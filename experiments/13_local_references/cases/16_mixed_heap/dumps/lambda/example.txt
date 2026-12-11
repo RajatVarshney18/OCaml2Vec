@@ -1,0 +1,13 @@
+(seq
+  (let (make/267 = (function x/269 never_inline (makemutable 0 x/269)))
+    (setfield_ptr(root-init) 0 (global Example!) make/267))
+  (let
+    (compute/270 =
+       (function x/272[int] y/273[int] : int
+         (let
+           (heap/274 = (apply (field 0 (global Example!)) x/272)
+            local/275 =mut[int] (field 0 heap/274))
+           (seq (if (> y/273 0) (assign local/275 (+ *local/275 y/273)) 0)
+             (setfield_imm 0 heap/274 *local/275) (field 0 heap/274)))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/270))
+  0)

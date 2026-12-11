@@ -1,0 +1,2 @@
+exception E of int
+val compute : int -> int -> int

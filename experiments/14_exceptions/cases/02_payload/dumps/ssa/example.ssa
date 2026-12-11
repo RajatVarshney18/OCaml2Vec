@@ -1,0 +1,33 @@
+define @camlExample__compute_268(%x_270 {mach_type: val}, %y_271 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_270, 1
+    condbr %t0, b2, b3
+b1:
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] &camlExample
+    %t6 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t2
+    %t7 {mach_type: int} = Ccmpi [predicate=Ceq] %t6, %t5
+    condbr %t7, b6, b7
+b2:
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] &camlExample
+    %t2 {mach_type: val} = Calloc 2048, %t1, %x_270
+    Craise [kind=Raise_notrace] %t2 handler b1
+b3:
+    %t3 {mach_type: int} = Caddi %x_270, %y_271
+    %t4 {mach_type: int} = Caddi %t3, -1
+    br b4
+b4:
+    br b5
+b5:
+    %t12 {mach_type: int} = phi [b4: %t4], [b8: %t11]
+    ret %t12
+b6:
+    %t8 {mach_type: addr} = Cadda %t2, 8
+    %t9 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t8
+    %t10 {mach_type: int} = Caddi %t9, %y_271
+    %t11 {mach_type: int} = Caddi %t10, -1
+    br b8
+b7:
+    Craise [kind=Raise_notrace] %t2 propagate
+b8:
+    br b5
+}

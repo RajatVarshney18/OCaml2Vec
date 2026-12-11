@@ -1,0 +1,17 @@
+define @camlExample__compute_268(%x_270 {mach_type: val}, %y_271 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_270, 1
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: int} = Caddi %x_270, %y_271
+    %t2 {mach_type: int} = Caddi %t1, -1
+    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] &camlExample
+    %t4 {mach_type: val} = Calloc 2048, %t3, %t2
+    Craise [kind=Raise_notrace] %t4 propagate
+b2:
+    %t5 {mach_type: int} = Caddi %x_270, %y_271
+    %t6 {mach_type: int} = Caddi %t5, -1
+    br b3
+b3:
+    ret %t6
+}

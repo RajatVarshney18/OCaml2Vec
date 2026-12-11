@@ -1,0 +1,14 @@
+(seq
+  (let
+    (make/267 =
+       (function x/269[int] never_inline
+         (let (offset/270 =[int] (+ x/269 1))
+           (function y/273[int] never_inline : int (+ offset/270 y/273)))))
+    (setfield_ptr(root-init) 0 (global Example!) make/267))
+  (let
+    (compute/274 =
+       (function x/276[int] y/277[int] : int
+         (let (f/278 = (apply (field 0 (global Example!)) x/276))
+           (apply f/278 y/277))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/274))
+  0)

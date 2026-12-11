@@ -4,7 +4,7 @@
   symbol. Returned `Cconst_symbol` values remain unsupported; we do not invent
   dynamic allocations to replace the compiler's static object.
 - [Partial match](nonexhaustive_match/example.ml): missing `[]` requires a
-  `Match_failure` exception path. The actual `Craise` is rejected. Warning 8 is
+  `Match_failure` exception path. Experiment 14 supports `Craise`, but the static location payload still rejects `Cconst_symbol`. Warning 8 is
   suppressed only in this deliberate negative fixture, allowing it to compile
   for inspection; the lowering rejection is still required.
 

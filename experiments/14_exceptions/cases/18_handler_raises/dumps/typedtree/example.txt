@@ -1,0 +1,88 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[3,58+30])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..example.ml[1,0+11])
+          Tpat_var "compute/267"
+        expression (example.ml[1,0+12]..example.ml[3,58+30]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[1,0+12]..example.ml[1,0+13])
+                Tpat_var "x/269"
+              expression (example.ml[1,0+14]..example.ml[3,58+30]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[1,0+14]..example.ml[1,0+15])
+                      Tpat_var "y/270"
+                    expression (example.ml[1,0+18]..example.ml[3,58+30])
+                      Texp_try
+                      expression (example.ml[2,22+2]..example.ml[2,22+35])
+                        Texp_ifthenelse
+                        expression (example.ml[2,22+5]..example.ml[2,22+10])
+                          Texp_apply
+                          expression (example.ml[2,22+7]..example.ml[2,22+8])
+                            Texp_ident "Stdlib!.<"
+                          [
+                            <arg>
+                              Nolabel
+                              expression (example.ml[2,22+5]..example.ml[2,22+6])
+                                Texp_ident "x/269"
+                            <arg>
+                              Nolabel
+                              expression (example.ml[2,22+9]..example.ml[2,22+10])
+                                Texp_constant Const_int 0
+                          ]
+                        expression (example.ml[2,22+16]..example.ml[2,22+26])
+                          Texp_apply
+                          expression (example.ml[2,22+16]..example.ml[2,22+21])
+                            Texp_ident "Stdlib!.raise"
+                          [
+                            <arg>
+                              Nolabel
+                              expression (example.ml[2,22+22]..example.ml[2,22+26])
+                                Texp_construct "Exit"
+                                []
+                          ]
+                        Some
+                          expression (example.ml[2,22+32]..example.ml[2,22+35])
+                            Texp_apply
+                            expression (example.ml[2,22+33]..example.ml[2,22+34])
+                              Texp_ident "Stdlib!.+"
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[2,22+32]..example.ml[2,22+33])
+                                  Texp_ident "x/269"
+                              <arg>
+                                Nolabel
+                                expression (example.ml[2,22+34]..example.ml[2,22+35])
+                                  Texp_ident "y/270"
+                            ]
+                      [
+                        <case>
+                          pattern (example.ml[3,58+7]..example.ml[3,58+11])
+                            Tpat_construct "Exit"
+                            []
+                            None
+                          expression (example.ml[3,58+15]..example.ml[3,58+30])
+                            Texp_apply
+                            expression (example.ml[3,58+15]..example.ml[3,58+20])
+                              Texp_ident "Stdlib!.raise"
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[3,58+21]..example.ml[3,58+30])
+                                  Texp_construct "Not_found"
+                                  []
+                            ]
+                      ]
+                ]
+          ]
+    ]
+]
+

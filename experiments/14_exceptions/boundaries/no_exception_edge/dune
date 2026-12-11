@@ -1,0 +1,1 @@
+(library (name exception_boundary_no_exception_edge) (modules example))

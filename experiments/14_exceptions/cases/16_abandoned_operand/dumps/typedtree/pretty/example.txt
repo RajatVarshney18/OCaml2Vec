@@ -1,0 +1,44 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var fail_267 : int -> int
+    Texp_function parameter x_269 : int -> int
+      Tpat_var x_269 : int
+      Texp_ifthenelse : int
+        Texp_apply : bool
+          Texp_ident Stdlib.< : int -> int -> bool
+          Texp_ident x : int
+          Texp_constant 0 : int
+        Texp_apply : int
+          Texp_ident Stdlib.raise : exn -> int
+          Texp_construct Exit : exn
+        Texp_ident x : int
+Tstr_value Nonrecursive
+  Tpat_var compute_270 : int -> int -> int
+    Texp_function parameter x_272 : int -> int -> int
+      Tpat_var x_272 : int
+      Texp_function parameter y_273 : int -> int
+        Tpat_var y_273 : int
+        Texp_let Nonrecursive : int
+          Tpat_var r_274 : int ref
+            Texp_apply : int ref
+              Texp_ident Stdlib.ref : int -> int ref
+              Texp_ident x : int
+          body:
+            Texp_try : int
+              Texp_apply : int
+                Texp_ident Stdlib.+ : int -> int -> int
+                Texp_sequence : int
+                  Texp_apply : unit
+                    Texp_ident Stdlib.:= : int ref -> int -> unit
+                    Texp_ident r : int ref
+                    Texp_ident y : int
+                  Texp_apply : int
+                    Texp_ident Stdlib.! : int ref -> int
+                    Texp_ident r : int ref
+                Texp_apply : int
+                  Texp_ident fail : int -> int
+                  Texp_ident x : int
+              Tpat_construct Exit
+              Texp_apply : int
+                Texp_ident Stdlib.! : int ref -> int
+                Texp_ident r : int ref

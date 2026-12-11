@@ -1,0 +1,5 @@
+define @camlExample__fun_280(%z_275 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Caddi %z_275, 2
+    ret %t0
+}

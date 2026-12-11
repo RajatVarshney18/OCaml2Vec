@@ -1,0 +1,25 @@
+Clet (f/280,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__make_adder_267", dbg);
+     Cvar x/278],
+    dbg),
+  Clet (g/281,
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__make_adder_267", dbg);
+       Cvar y/279],
+      dbg),
+    Cop (Caddi,
+      [Cop (Csubi,
+         [Cop (Capply val,
+            [Cconst_symbol ("camlExample__apply_272", dbg);
+             Cvar f/280;
+             Cvar y/279],
+            dbg);
+          Cop (Capply val,
+            [Cconst_symbol ("camlExample__apply_272", dbg);
+             Cvar g/281;
+             Cvar x/278],
+            dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg)))

@@ -1,0 +1,32 @@
+Clet (heap/274,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__make_267", dbg);
+     Cvar x/272],
+    dbg),
+  Clet_mut (local/275, int,
+    Cop (Cload (Word_val, Mutable),
+      [Cvar heap/274],
+      dbg),
+    Csequence (
+      Cifthenelse (
+        Cop (Ccmpi Cgt,
+          [Cvar y/273; Cconst_int (1, dbg)],
+          dbg),
+        dbg,
+        Cassign (local/275,
+          Cop (Caddi,
+            [Cop (Caddi,
+               [Cvar local/275; Cvar y/273],
+               dbg);
+             Cconst_int (-1, dbg)],
+            dbg)),
+        dbg,
+        Ctuple [],
+        dbg),
+      Csequence (
+        Cop (Cstore (Word_val, Assignment),
+          [Cvar heap/274; Cvar local/275],
+          dbg),
+        Cop (Cload (Word_val, Mutable),
+          [Cvar heap/274],
+          dbg)))))

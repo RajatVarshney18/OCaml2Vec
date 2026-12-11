@@ -1,0 +1,1 @@
+(library (name local_refs_14_same_value) (modules example))

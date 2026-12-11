@@ -1,0 +1,1 @@
+(library (name exception_07_always_raise) (modules example))

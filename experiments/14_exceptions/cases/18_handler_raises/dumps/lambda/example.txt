@@ -1,0 +1,12 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] y/270[int] : int
+         (try
+           (if (< x/269 0) (raise (field 2 (global Stdlib!)))
+             (+ x/269 y/270))
+          with exn/272
+           (if (== exn/272 (field 2 (global Stdlib!)))
+             (raise (field 7 (global Stdlib!))) (reraise exn/272)))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

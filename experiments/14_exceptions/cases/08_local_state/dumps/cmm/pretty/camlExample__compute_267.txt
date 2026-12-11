@@ -1,0 +1,56 @@
+Clet_mut (r/271, int,
+  Cvar x/269,
+  Ctrywith (
+    Cifthenelse (
+      Cop (Ccmpi Clt,
+        [Cvar x/269; Cconst_int (1, dbg)],
+        dbg),
+      dbg,
+      Csequence (
+        Cassign (r/271,
+          Cvar y/270),
+        Cop (Craise Raise_notrace,
+          [Cop (Cload (Word_val, Mutable),
+             [Cop (Cadda,
+                [Cconst_symbol ("camlStdlib", dbg);
+                 Cconst_int (16, dbg)],
+                dbg)],
+             dbg)],
+          dbg)),
+      dbg,
+      Csequence (
+        Cassign (r/271,
+          Cop (Caddi,
+            [Cop (Caddi,
+               [Cvar x/269; Cvar y/270],
+               dbg);
+             Cconst_int (-1, dbg)],
+            dbg)),
+        Cop (Craise Raise_notrace,
+          [Cop (Cload (Word_val, Mutable),
+             [Cop (Cadda,
+                [Cconst_symbol ("camlStdlib", dbg);
+                 Cconst_int (16, dbg)],
+                dbg)],
+             dbg)],
+          dbg)),
+      dbg),
+    exn/273,
+    Cifthenelse (
+      Cop (Ccmpi Ceq,
+        [Cvar exn/273;
+         Cop (Cload (Word_val, Mutable),
+           [Cop (Cadda,
+              [Cconst_symbol ("camlStdlib", dbg);
+               Cconst_int (16, dbg)],
+              dbg)],
+           dbg)],
+        dbg),
+      dbg,
+      Cvar r/271,
+      dbg,
+      Cop (Craise Raise_notrace,
+        [Cvar exn/273],
+        dbg),
+      dbg),
+    dbg))

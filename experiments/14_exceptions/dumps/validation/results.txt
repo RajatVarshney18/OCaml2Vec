@@ -1,0 +1,2 @@
+PASS synthetic exception rules: all three raise kinds; 7 invalid CFG/subset checks.
+PASS main: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated exceptional-edge dominance and phis.

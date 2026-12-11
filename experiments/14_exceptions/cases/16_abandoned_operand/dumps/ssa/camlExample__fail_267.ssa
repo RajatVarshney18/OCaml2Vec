@@ -1,0 +1,13 @@
+define @camlExample__fail_267(%x_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_269, 1
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: addr} = Cadda &camlStdlib, 16
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    Craise [kind=Raise_notrace] %t2 propagate
+b2:
+    br b3
+b3:
+    ret %x_269
+}

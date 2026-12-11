@@ -1,6 +1,6 @@
 # OCaml2Vec
 
-Experiments 01–12 are implemented and validated using the existing **OCaml 4.14.2,
+Experiments 01–15 are implemented and validated using the existing **OCaml 4.14.2,
 non-Flambda, amd64** compiler. [OCaml2Vec_PROJECT.md](docs/OCaml2Vec_PROJECT.md)
 is the authoritative specification; it has not been changed.
 
@@ -51,7 +51,7 @@ See the
 [opcode vocabulary](docs/opcode_vocabulary.md), and
 [pinned compiler references](docs/compiler_sources.md).
 
-The current milestone stops after Experiment 12 (heap-backed integer references). Further features, semantic type enrichment and
+The current milestone stops after Experiment 13 (acyclic optimized local references). Further features, semantic type enrichment and
 embeddings require further researcher approval.
 
 For a compact nested-constructor view of each selected Cmm body, open
@@ -116,3 +116,26 @@ incr. [Eleven separate cases](experiments/12_references/cases/WALKTHROUGH.md) co
 aliasing, control flow, calls and mutations. All 13,200 new native comparisons
 pass (126,854 overall); 177 earlier saved SSA files remain unchanged. Local
 reference promotion and pointer write barriers remain explicit boundaries.
+
+Experiment 13 fills the [optimized local-reference gap](experiments/13_local_references/README.md)
+using Clet_mut/Cassign value tracking and state phis. A small main source plus
+[16 cases](experiments/13_local_references/cases/WALKTHROUGH.md) pass 18,700 new
+native comparisons (145,554 overall); 204 prior SSA files remain unchanged.
+Loops remain a tested boundary. Runtime exceptions are covered in Experiment 14 below.
+
+Experiment 14 adds [exceptions](experiments/14_exceptions/README.md): a simple
+raise/catch example and [19 separate cases](experiments/14_exceptions/cases/README.md).
+`Craise` keeps its original kind; protected `Capply` has normal/exception edges.
+Handler phis preserve exception values and mutable-local state. 22,000 new
+native/Cmm/SSA comparisons pass (167,554 overall). A native test also exposed and
+fixed operand staging for mutable locals; three older examples have regenerated
+instruction order. Static payload data and runtime/GC failures remain explicit
+limits. No closures, semantic enrichment or embeddings were added. Stop for review.
+
+Experiment 15 implements [unary closures](experiments/15_closures/README.md): a
+minimal captured adder plus [15 cases](experiments/15_closures/cases/README.md).
+Checked tag-247 allocation, code/environment fields, static unary closure data,
+and indirect Capply reuse the original operation names. All 17,600 new native
+comparisons pass (185,154 overall); all 288 earlier SSA files remain unchanged.
+General currying, multi-argument dynamic calls and mutually recursive closure
+groups remain future work. No semantic enrichment or embeddings. Stop for review.

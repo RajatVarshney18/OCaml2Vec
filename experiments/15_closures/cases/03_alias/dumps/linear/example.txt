@@ -1,0 +1,72 @@
+*** Linearized code
+camlExample__make_adder_267: {example.ml:1,30-79}
+  prologue {example.ml:2,15-20}
+  L100: {example.ml:2,15-20}
+  offset/30[%rax] := offset/30[%rax] + 2 {example.ml:2,15-20}
+  {offset/30[%rax]}
+  V/31[%rbx] := alloc 32 {example.ml:3,2-21}
+  [V/31[%rbx] + -8] := 3319 (init)
+  I/32[%rdi] := "camlExample__fun_286"
+  val[V/31[%rbx]] := I/32[%rdi] (init)
+  I/33[%rdi] := 72057594037927941
+  val[V/31[%rbx] + 8] := I/33[%rdi] (init)
+  val[V/31[%rbx] + 16] := offset/30[%rax] (init)
+  R/0[%rax] := V/31[%rbx]
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__fun_286: {example.ml:3,2-21}
+  L104:
+  V/31[%rbx] := val[env/30[%rbx] + 16]
+  I/32[%rax] := V/31[%rbx] + y/29[%rax] + -1 {example.ml:3,11-21}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__apply_272: {example.ml:4,25-34}
+  prologue
+  L105:
+  f/29[%rdi] := R/0[%rax]
+  y/30[%rax] := R/1[%rbx]
+  {f/29[%rdi]* y/30[%rax]*}
+  poll call {example.ml:4,25-34}
+  V/31[%rsi] := val mut[f/29[%rdi]] {example.ml:4,31-34}
+  R/1[%rbx] := f/29[%rdi]
+  tailcall V/31[%rsi] R/0[%rax] R/1[%rbx] {example.ml:4,31-34}
+  
+*** Linearized code
+camlExample__compute_276: {example.ml:5,12-78}
+  prologue
+  L109:
+  spilled-x/37[s2] := x/29[%rax] (spill)
+  spilled-y/39[s0] := y/30[%rbx] (spill)
+  {spilled-x/37[s2]* spilled-y/39[s0]*}
+  R/0[%rax] := call "camlExample__make_adder_267" R/0[%rax] {example.ml:6,10-22}
+  spilled-f/38[s1] := f/31[%rax] (spill)
+  y/40[%rbx] := spilled-y/39[s0] (reload)
+  {spilled-x/37[s2]* spilled-f/38[s1]*}
+  R/0[%rax] := call "camlExample__apply_272" R/0[%rax] R/1[%rbx] {example.ml:6,51-60}
+  V/36[s0] := V/32[%rax] (spill)
+  f/41[%rax] := spilled-f/38[s1] (reload)
+  x/42[%rbx] := spilled-x/37[s2] (reload)
+  {V/36[s0]*}
+  R/0[%rax] := call "camlExample__apply_272" R/0[%rax] R/1[%rbx] {example.ml:6,39-48}
+  V/43[%rbx] := V/36[s0] (reload)
+  I/34[%rax] := I/34[%rax] + V/43[%rbx] {example.ml:6,39-60}
+  I/35[%rax] := I/35[%rax] + -1 {example.ml:6,39-60}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L113:
+  make_adder/29[%rax] := "camlExample__3"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := make_adder/29[%rax] (init)
+  apply/31[%rax] := "camlExample__2"
+  val[I/32[%rbx] + 8] := apply/31[%rax] (init)
+  compute/33[%rax] := "camlExample__1"
+  val[I/34[%rbx] + 16] := compute/33[%rax] (init)
+  I/35[%rax] := 1
+  return R/0[%rax]
+  

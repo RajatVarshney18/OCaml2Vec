@@ -1,0 +1,22 @@
+Clet (chosen/275,
+  Cifthenelse (
+    Cop (Ccmpi Clt,
+      [Cvar x/273; Cconst_int (1, dbg)],
+      dbg),
+    dbg,
+    Cvar y/274,
+    dbg,
+    Cvar x/273,
+    dbg),
+  Clet (f/276,
+    Cop (Calloc,
+      [Cconst_natint (3319n, dbg);
+       Cconst_symbol ("camlExample__f_276", dbg);
+       Cconst_natint (72057594037927941n, dbg);
+       Cvar chosen/275],
+      dbg),
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__apply_267", dbg);
+       Cvar f/276;
+       Cvar y/274],
+      dbg)))

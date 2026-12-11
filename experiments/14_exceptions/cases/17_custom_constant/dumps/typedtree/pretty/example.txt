@@ -1,0 +1,36 @@
+Typedtree module Example (inspection only)
+Tstr_exception Stop
+Tstr_exception E
+Tstr_value Nonrecursive
+  Tpat_var compute_269 : int -> int -> int
+    Texp_function parameter x_271 : int -> int -> int
+      Tpat_var x_271 : int
+      Texp_function parameter y_272 : int -> int
+        Tpat_var y_272 : int
+        Texp_try : int
+          Texp_ifthenelse : int
+            Texp_apply : bool
+              Texp_ident Stdlib.< : int -> int -> bool
+              Texp_ident x : int
+              Texp_constant 0 : int
+            Texp_apply : int
+              Texp_ident Stdlib.raise : exn -> int
+              Texp_construct Stop : exn
+            Texp_ifthenelse : int
+              Texp_apply : bool
+                Texp_ident Stdlib.= : int -> int -> bool
+                Texp_ident y : int
+                Texp_constant 0 : int
+              Texp_apply : int
+                Texp_ident Stdlib.raise : exn -> int
+                Texp_construct E : exn
+                  Texp_ident x : int
+              Texp_apply : int
+                Texp_ident Stdlib.+ : int -> int -> int
+                Texp_ident x : int
+                Texp_ident y : int
+          Tpat_construct Stop
+          Texp_ident y : int
+          Tpat_construct E
+            Tpat_var n_273 : int
+          Texp_ident n : int

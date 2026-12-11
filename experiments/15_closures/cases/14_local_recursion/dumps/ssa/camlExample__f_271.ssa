@@ -1,0 +1,17 @@
+define @camlExample__f_271(%n_272 {mach_type: val}, %env_286 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Ceq] %n_272, 1
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: addr} = Cadda %env_286, 16
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Immutable] %t1
+    br b3
+b2:
+    %t3 {mach_type: int} = Caddi %n_272, -2
+    %t4 {mach_type: val} = Capply @camlExample__f_271, %t3, %env_286
+    %t5 {mach_type: int} = Caddi %t4, 2
+    br b3
+b3:
+    %t6 {mach_type: val} = phi [b1: %t2], [b2: %t5]
+    ret %t6
+}

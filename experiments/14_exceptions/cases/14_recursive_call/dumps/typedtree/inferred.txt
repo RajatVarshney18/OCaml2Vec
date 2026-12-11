@@ -1,0 +1,2 @@
+val check : int -> int -> int
+val compute : int -> int -> int

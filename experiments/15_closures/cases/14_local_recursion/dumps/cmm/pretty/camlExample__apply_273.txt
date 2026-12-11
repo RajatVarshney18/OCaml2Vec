@@ -1,0 +1,7 @@
+Cop (Capply val,
+  [Cop (Cload (Word_val, Mutable),
+     [Cvar f/275],
+     dbg);
+   Cvar y/276;
+   Cvar f/275],
+  dbg)

@@ -1,0 +1,18 @@
+
+clambda:
+(seq
+  (let
+    (make/267
+       (closure  (fun camlExample__make_267 1  x/269 (makemutable 0 x/269)) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) make/267))
+  (let
+    (compute/270
+       (closure 
+         (fun camlExample__compute_270:int 2  x/272[int] y/273[int]
+           (let
+             (heap/274 (apply* camlExample__make_267  x/272)
+              local/275[mut]:int (field 0 heap/274))
+             (seq (if (> y/273 0) (assign local/275 (+ local/275 y/273)) 0)
+               (setfield_imm 0 heap/274 local/275) (field 0 heap/274)))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/270))
+  0)

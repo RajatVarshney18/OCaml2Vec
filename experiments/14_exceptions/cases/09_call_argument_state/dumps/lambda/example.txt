@@ -1,0 +1,20 @@
+(seq
+  (let
+    (check/267 =
+       (function x/269[int] never_inline : int
+         (if (< x/269 0) (raise (field 2 (global Stdlib!))) x/269)))
+    (setfield_ptr(root-init) 0 (global Example!) check/267))
+  (let
+    (compute/270 =
+       (function x/272[int] y/273[int] : int
+         (let (r/274 =mut[int] x/272)
+           (try
+             (+
+               (apply (field 0 (global Example!))
+                 (seq (assign r/274 y/273) x/272))
+               *r/274)
+            with exn/277
+             (if (== exn/277 (field 2 (global Stdlib!))) *r/274
+               (reraise exn/277))))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/270))
+  0)

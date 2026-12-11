@@ -1,0 +1,1 @@
+PASS: all 288 saved SSA files from Experiments 01–14 remain byte-identical with the closure-capable translator.

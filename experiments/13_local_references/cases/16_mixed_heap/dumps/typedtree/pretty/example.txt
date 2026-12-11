@@ -1,0 +1,53 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var make_267 : 'a -> 'a ref
+    Texp_function parameter x_269 : 'a -> 'a ref
+      Tpat_var x_269 : 'a
+      Texp_apply : 'a ref
+        Texp_ident Stdlib.ref : 'a -> 'a ref
+        Texp_ident x : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_270 : int -> int -> int
+    Texp_function parameter x_272 : int -> int -> int
+      Tpat_var x_272 : int
+      Texp_function parameter y_273 : int -> int
+        Tpat_var y_273 : int
+        Texp_let Nonrecursive : int
+          Tpat_var heap_274 : int ref
+            Texp_apply : int ref
+              Texp_ident make : int -> int ref
+              Texp_ident x : int
+          body:
+            Texp_let Nonrecursive : int
+              Tpat_var local_275 : int ref
+                Texp_apply : int ref
+                  Texp_ident Stdlib.ref : int -> int ref
+                  Texp_apply : int
+                    Texp_ident Stdlib.! : int ref -> int
+                    Texp_ident heap : int ref
+              body:
+                Texp_sequence : int
+                  Texp_ifthenelse : unit
+                    Texp_apply : bool
+                      Texp_ident Stdlib.> : int -> int -> bool
+                      Texp_ident y : int
+                      Texp_constant 0 : int
+                    Texp_apply : unit
+                      Texp_ident Stdlib.:= : int ref -> int -> unit
+                      Texp_ident local : int ref
+                      Texp_apply : int
+                        Texp_ident Stdlib.+ : int -> int -> int
+                        Texp_apply : int
+                          Texp_ident Stdlib.! : int ref -> int
+                          Texp_ident local : int ref
+                        Texp_ident y : int
+                  Texp_sequence : int
+                    Texp_apply : unit
+                      Texp_ident Stdlib.:= : int ref -> int -> unit
+                      Texp_ident heap : int ref
+                      Texp_apply : int
+                        Texp_ident Stdlib.! : int ref -> int
+                        Texp_ident local : int ref
+                    Texp_apply : int
+                      Texp_ident Stdlib.! : int ref -> int
+                      Texp_ident heap : int ref

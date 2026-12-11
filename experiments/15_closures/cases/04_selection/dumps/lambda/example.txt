@@ -1,0 +1,16 @@
+(seq
+  (let
+    (choose/267 =
+       (function x/269[int] never_inline
+         (if (< x/269 0) (function y/270[int] : int (+ x/269 y/270))
+           (function y/271[int] : int (- x/269 y/271)))))
+    (setfield_ptr(root-init) 0 (global Example!) choose/267))
+  (let (apply/272 = (function f/274 y/275 never_inline (apply f/274 y/275)))
+    (setfield_ptr(root-init) 1 (global Example!) apply/272))
+  (let
+    (compute/276 =
+       (function x/278[int] y/279[int] : int
+         (apply (field 1 (global Example!))
+           (apply (field 0 (global Example!)) x/278) y/279)))
+    (setfield_ptr(root-init) 2 (global Example!) compute/276))
+  0)

@@ -1,0 +1,10 @@
+Clet (offset/270,
+  Cop (Caddi,
+    [Cvar x/269; Cconst_int (2, dbg)],
+    dbg),
+  Cop (Calloc,
+    [Cconst_natint (3319n, dbg);
+     Cconst_symbol ("camlExample__fun_284", dbg);
+     Cconst_natint (72057594037927941n, dbg);
+     Cvar offset/270],
+    dbg))

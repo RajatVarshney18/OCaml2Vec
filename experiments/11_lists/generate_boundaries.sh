@@ -17,7 +17,7 @@ for dir in "$suite"/boundaries/*; do
     test ! -s dumps/validation/stdout.txt
     diff -u dumps/cmm/raw/example.txt dumps/cmm/raw/extracted.txt
     case "$(basename "$dir")" in
-      nonexhaustive_match) expected='unsupported operation Craise' ;;
+      nonexhaustive_match) expected='unsupported expression Cconst_symbol' ;;
       static_constant) expected='unsupported expression Cconst_symbol' ;;
       *) exit 2 ;;
     esac

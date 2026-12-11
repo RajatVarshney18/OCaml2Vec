@@ -46,7 +46,9 @@ let check (f : Ssa.func) =
     end) blocks
   done;
   (* Definitions carry a block and an instruction position. Phi definitions
-     are at block entry (-1); incoming uses occur at predecessor exit. *)
+     are at block entry (-1); incoming uses occur at predecessor exit. Call
+     outcomes are at their private successor entry (-2), never at the call's
+     own block: this makes use on the wrong outcome fail dominance. *)
   let definitions = Hashtbl.create 32 in
   let define label position result ty =
     if result < 0 || Hashtbl.mem definitions result then
@@ -58,9 +60,18 @@ let check (f : Ssa.func) =
     List.iteri (fun n (i : Ssa.instruction) -> match i.result with
       | Some result -> define b.label n result i.machine_type
       | None -> if i.machine_type <> Cmm.typ_void then fail "missing result on value instruction")
-      b.instructions) blocks;
+      b.instructions;
+    match b.terminator with
+    | Invoke {call;normal;exceptional;exception_result} ->
+        if normal=exceptional then fail "call outcomes require distinct blocks";
+        List.iter (fun target -> if not(Labels.equal (Hashtbl.find predecessors target) (Labels.singleton b.label)) then
+          fail "call outcome block must have a private predecessor") [normal;exceptional];
+        Option.iter (fun result -> define normal (-2) result call.machine_type) call.result;
+        define exceptional (-2) exception_result Cmm.typ_val
+    | _ -> ()) blocks;
   let operand_type label position = function
     | Ssa.Symbol _ -> fail "symbol used as a scalar value"
+    | Ssa.Data_symbol _ -> Cmm.typ_int
     | Ssa.Native_constant _ -> Cmm.typ_int
     | Ssa.Constant _ -> Cmm.typ_int
     | Value (Parameter v) -> (match Backend_var.Map.find_opt v parameters with
@@ -85,23 +96,34 @@ let check (f : Ssa.func) =
       let joined = List.fold_left (fun acc ty -> match Cmm_subset.join acc ty with
         | Ok joined -> joined | Error message -> fail message) (List.hd types) (List.tl types) in
       if p.machine_type <> joined then fail "phi machine type is not the incoming join") b.phis;
-    List.iteri (fun n (i : Ssa.instruction) ->
+    let check_instruction n (i : Ssa.instruction) =
       let expected = match Cmm_subset.check_operands i.opcode i.operands with
         | Ok ty -> ty | Error message -> fail message in
       let values = match i.opcode, i.operands with
-        | Cmm.Capply _, Ssa.Symbol _ :: args -> args | _ -> i.operands in
+        | Cmm.Capply _, Ssa.Symbol _ :: args -> args
+        | Cmm.Calloc, header :: Ssa.Symbol _ :: fields -> header :: fields
+        | _ -> i.operands in
       let types = List.map (operand_type b.label n) values in
+      let data_address = match i.operands with Ssa.Data_symbol _ :: _ -> true | _ -> false in
       let valid = match i.opcode, types with
-        | Cmm.Cload ((Word_val | Word_int | Byte_unsigned),_), [address] -> address = Cmm.typ_val || address = Cmm.typ_addr
+        | Cmm.Cload ((Word_val | Word_int | Byte_unsigned),_), [address] -> address = Cmm.typ_val || address = Cmm.typ_addr || data_address
         | Cstore ((Word_val | Word_int), _), [address; value] ->
-            (address = Cmm.typ_val || address = Cmm.typ_addr) && scalar value
-        | Cadda, [base; offset] -> (base = Cmm.typ_val || base = Cmm.typ_addr) && offset = Cmm.typ_int
+            (address = Cmm.typ_val || address = Cmm.typ_addr || data_address) && scalar value
+        | Cadda, [base; offset] -> (base = Cmm.typ_val || base = Cmm.typ_addr || data_address) && offset = Cmm.typ_int
         | _ -> List.for_all scalar types in
       if not valid then fail "operation operand machine type mismatch";
-      if i.machine_type <> expected then fail "operation result machine type mismatch") b.instructions;
+      if i.machine_type <> expected then fail "operation result machine type mismatch";
+      if Option.is_some i.result = (expected=Cmm.typ_void) then fail "operation result presence mismatch" in
+    List.iteri check_instruction b.instructions;
     match b.terminator with
     | Ret op -> if operand_type b.label max_int op <> f.result_type then
         fail "return machine type mismatch"
+    | Raise {opcode;exception_value;_} ->
+        (match opcode with Cmm.Craise _ -> () | _ -> fail "raise terminator requires Craise");
+        if not(scalar(operand_type b.label max_int exception_value)) then fail "invalid exception value"
+    | Invoke {call;_} ->
+        (match call.opcode with Cmm.Capply _ -> () | _ -> fail "exceptional call requires Capply");
+        check_instruction max_int call
     | Br _ -> ()
     | Switch {selector; targets; _} ->
         if Array.length targets = 0 then fail "empty switch target table";

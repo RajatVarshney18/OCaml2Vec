@@ -1,0 +1,1 @@
+PASS 15_inner_scope_effect: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.

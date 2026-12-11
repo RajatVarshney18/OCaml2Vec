@@ -1,1 +1,1 @@
-PASS 06_shadow: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 06_shadow: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.

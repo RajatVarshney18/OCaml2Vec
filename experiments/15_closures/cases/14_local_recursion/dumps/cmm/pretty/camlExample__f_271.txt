@@ -1,0 +1,22 @@
+Cifthenelse (
+  Cop (Ccmpi Ceq,
+    [Cvar n/272; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cop (Cload (Word_val, Immutable),
+    [Cop (Cadda,
+       [Cvar env/286; Cconst_int (16, dbg)],
+       dbg)],
+    dbg),
+  dbg,
+  Cop (Caddi,
+    [Cop (Capply val,
+       [Cconst_symbol ("camlExample__f_271", dbg);
+        Cop (Caddi,
+          [Cvar n/272; Cconst_int (-2, dbg)],
+          dbg);
+        Cvar env/286],
+       dbg);
+     Cconst_int (2, dbg)],
+    dbg),
+  dbg)

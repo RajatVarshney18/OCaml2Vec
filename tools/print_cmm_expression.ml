@@ -12,6 +12,11 @@ let rec expression ppf = function
   | Cconst_symbol (name, _) -> Format.fprintf ppf "Cconst_symbol (%S, dbg)" name
   | Cconst_natint (n,_) -> Format.fprintf ppf "Cconst_natint (%sn, dbg)" (Nativeint.to_string n)
   | Cconst_int (n, _) -> Format.fprintf ppf "Cconst_int (%d, dbg)" n
+  | Ctrywith(body,binding,handler,_) ->
+      Format.fprintf ppf "@[<v 2>Ctrywith (@,%a,@,%a,@,%a,@,dbg)@]"
+        expression body Backend_var.With_provenance.print binding expression handler
+  | Cop(Craise kind,args,_) ->
+      Format.fprintf ppf "@[<v 2>Cop (Craise %s,@,%a,@,dbg)@]" (Cmm_names.raise_kind kind) arguments args
   | Ctuple [] -> Format.fprintf ppf "Ctuple []"
   | Csequence (first, second) ->
       Format.fprintf ppf "@[<v 2>Csequence (@,%a,@,%a)@]"

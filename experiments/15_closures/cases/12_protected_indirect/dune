@@ -1,0 +1,1 @@
+(library (name closure_12_protected_indirect) (modules example))

@@ -1,0 +1,1 @@
+(library (name exception_06_call) (modules example))

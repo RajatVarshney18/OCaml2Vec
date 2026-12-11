@@ -339,3 +339,91 @@ these rules. Clet_mut/Cassign promotion and Cextcall caml_modify write barriers
 remain explicit limits, as do initialization stores and general void functions.
 See [Experiment 12](../experiments/12_references/README.md) and its eleven cases.
 No semantic annotations or embeddings were added; stop for researcher review.
+
+## Experiment 13 — optimized local references
+
+Clet_mut now binds an original identity in a separate mutable-value environment;
+Cassign lowers its RHS and replaces that identity's current SSA operand, only
+in effect context. Cvar uses the current binding; immutable snapshots remain
+unchanged. No allocation, load, store or assignment opcode is invented for
+promoted locals. Definition/body paths are 0/1; assignment RHS path is 0.
+
+Branch conditions run before state snapshots. Actual outgoing CFG edges record
+persistent states; joins use phis for differing scalar values and reuse equal
+operand/type pairs. Discarded switches preserve state effects. Single nonrecursive
+Ccatch/Cexit transfers carry edge state before scope unwinding and merge only
+handler-visible identities, independently of handler argument phis. Effect-only
+handlers are handled as effects. No Memory SSA or pruned-phi optimization is added.
+
+Actual operand types are retained: declared Int locals may start from Val
+parameters in real Cmm, and Int/Val merges use Cmm.lub_component. Unsupported
+local types/Addr values, invalid identities and assignments in value positions
+fail. Recursive handlers/loops still require separate backedge handling.
+See [Experiment 13](../experiments/13_local_references/README.md). The former
+promoted-local boundary is now supported. Exceptions are next, not implemented.
+
+## Experiment 14 — exceptional control flow and operand staging
+
+See the [experiment and full rules](../experiments/14_exceptions/README.md).
+This section supersedes earlier milestone statements that runtime exceptions
+are entirely unsupported and that eager right-to-left flattening is sufficient.
+
+- `Ctrywith` installs a scoped handler while lowering its body. The handler runs
+  under the outer exception context; normal results join with the existing phis.
+- `Craise of Lambda.raise_kind` is an original computational opcode used as a
+  terminator: one exception operand, no result, and a local handler target or
+  outward propagation. Its kind/debug/path survive unchanged. It is not renamed.
+- Protected direct `Capply` is represented internally by an `Invoke` terminator,
+  still printed `Capply`, with private normal and exceptional successors. The
+  result (if nonvoid) is defined only on the normal edge; the exception value
+  is `{mach_type: val}` and defined only on the exceptional edge. Validation
+  includes both edges in predecessor/reachability/dominance analysis. Closed-call
+  checks include terminator calls as well as ordinary call instructions.
+- Raised values and current mutable-local operands are recorded on exceptional
+  edges. Shared handlers merge both with phis. Heap effects remain ordered
+  memory operations and are not rolled back on exceptions.
+- Explicit `Data_symbol` operands represent supplied initialized module tables;
+  the CLI supplies Stdlib/current-unit roots. They print `&name`, separately from
+  `@callee`. `Cconst_symbol` is not a new computational opcode; arbitrary static
+  objects remain unsupported. Symbols have machine Int, with specific address
+  validation for these declared roots.
+- `lib/cmm_arguments.ml` implements the pinned selector's operand staging:
+  nondeferable expressions first right-to-left, then deferred simple expressions
+  right-to-left. Cvar reads have no coeffect in OCaml 4.14.2, including mutable
+  register reads. This corrects eager snapshots when another operand assigns the
+  register. Argument positions and Cmm operations remain unchanged.
+
+No semantic `exn` annotation is inferred. `{mach_type: void}` on a function with
+only raising paths means no normal returned word, not source-level `unit`.
+`Ctrywith` and `Invoke` are structural representations; the computational vocabulary
+adds only `Craise`. `Capply`, allocation, loads and comparisons retain their names.
+The textual `handler`, `propagate`, `normal` and `exception` clauses describe CFG
+outcomes, not additional Cmm computation.
+
+Scope assumes initialized runtime roots and successful allocation. Runtime/GC
+failures, backtrace execution, module initialization, indirect calls and static
+payload data remain unmodeled. A try with no modeled exceptional source rejects
+explicitly. The old nonexhaustive-list fixture now rejects its static payload
+symbol rather than `Craise` itself.
+
+## Experiment 15 — unary closure rules
+
+This milestone supersedes earlier statements that all indirect calls and
+reserved-tag allocations are unsupported. Only the following new shapes are
+accepted; ordinary block and direct-call rules remain intact.
+
+| Input | Rule |
+|---|---|
+| `Calloc [header; code; info; captures...]` with tag 247 | Require a matching field count, zero dynamic color bits, a known code symbol, and unary `info = 72057594037927941n` (arity 1/startenv 2). Preserve every operand and its Cmm order. |
+| Code `Cconst_symbol` from a structured Cfunction | Preserve as Symbol for a closure code field or direct callee. Do not authorize arbitrary scalar symbol computations. |
+| Recognized static unary closure Cdata | Supply its label as a Data_symbol, retain original header/code/info in a separate static-data artifact. No module-startup translation. |
+| `Capply` with a value target | Accept a scalar result or void, one argument and one environment operand; evaluate operands with the existing Cmm staging rules and preserve their positions. Literal/non-value indirect targets reject. |
+| Protected indirect Capply | Use existing normal/exceptional outcome blocks, with the original Capply payload. |
+| Captured variable reads | Existing Cadda/Cload; the explicit environment parameter remains an ordinary Cmm machine value. |
+
+The machine type of the observed loaded code pointer is Val because the original
+load is Word_val. Native symbol operands are Int. Neither is a semantic function
+type. No new computational opcodes were added. Single recursive captures reuse
+direct recursion with an explicit environment. General multi-argument/currying
+helpers and mutually recursive infix groups remain outside this milestone.
+See [examples and validation](../experiments/15_closures/README.md).

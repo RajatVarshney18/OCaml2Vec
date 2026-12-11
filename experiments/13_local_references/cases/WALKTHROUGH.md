@@ -61,7 +61,7 @@ entry:
 Validation:
 
 ```text
-PASS 01_snapshot: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 01_snapshot: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 02_both_branches
@@ -132,7 +132,7 @@ b3:
 Validation:
 
 ```text
-PASS 02_both_branches: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 02_both_branches: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 03_one_branch
@@ -195,7 +195,7 @@ b3:
 Validation:
 
 ```text
-PASS 03_one_branch: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 03_one_branch: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 04_nested
@@ -284,7 +284,7 @@ b6:
 Validation:
 
 ```text
-PASS 04_nested: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 04_nested: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 05_two_locals
@@ -362,7 +362,7 @@ b3:
 Validation:
 
 ```text
-PASS 05_two_locals: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 05_two_locals: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 06_shadow
@@ -420,7 +420,7 @@ entry:
 Validation:
 
 ```text
-PASS 06_shadow: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 06_shadow: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 07_rhs_branch
@@ -491,7 +491,7 @@ b3:
 Validation:
 
 ```text
-PASS 07_rhs_branch: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 07_rhs_branch: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 08_operand_order
@@ -555,7 +555,7 @@ entry:
 Validation:
 
 ```text
-PASS 08_operand_order: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 08_operand_order: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 09_switch
@@ -664,7 +664,7 @@ b9:
 Validation:
 
 ```text
-PASS 09_switch: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 09_switch: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 10_short_circuit
@@ -781,7 +781,7 @@ b8:
 Validation:
 
 ```text
-PASS 10_short_circuit: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 10_short_circuit: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 11_initializer
@@ -844,7 +844,7 @@ entry:
 Validation:
 
 ```text
-PASS 11_initializer: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 11_initializer: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```
 
 ## 12_call
@@ -914,5 +914,308 @@ entry:
 Validation:
 
 ```text
-PASS 12_call: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.
+PASS 12_call: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
+```
+
+## 13_condition_effect
+
+Source:
+
+```ocaml
+let compute x y = let r = ref x in
+  (if (incr r; y > 0) then r := !r + y); !r
+```
+
+# Experiment 13 — actual Cmm and SSA
+
+Generated by `generate_ir.sh`. See [README.md](13_condition_effect/README.md) and [source](13_condition_effect/example.ml).
+
+## camlExample__compute_267
+
+Nested Cmm:
+
+```text
+Clet_mut (r/271, int,
+  Cvar x/269,
+  Csequence (
+    Cifthenelse (
+      Cop (Ccmpi Cne,
+        [Csequence (
+           Cassign (r/271,
+             Cop (Caddi,
+               [Cvar r/271; Cconst_int (2, dbg)],
+               dbg)),
+           Cop (Caddi,
+             [Cop (Clsl,
+                [Cop (Ccmpi Cgt,
+                   [Cvar y/270; Cconst_int (1, dbg)],
+                   dbg);
+                 Cconst_int (1, dbg)],
+                dbg);
+              Cconst_int (1, dbg)],
+             dbg));
+         Cconst_int (1, dbg)],
+        dbg),
+      dbg,
+      Cassign (r/271,
+        Cop (Caddi,
+          [Cop (Caddi,
+             [Cvar r/271; Cvar y/270],
+             dbg);
+           Cconst_int (-1, dbg)],
+          dbg)),
+      dbg,
+      Ctuple [],
+      dbg),
+    Cvar r/271))
+```
+
+SSA:
+
+```text
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Caddi %x_269, 2
+    %t1 {mach_type: int} = Ccmpi [predicate=Cgt] %y_270, 1
+    %t2 {mach_type: int} = Clsl %t1, 1
+    %t3 {mach_type: int} = Caddi %t2, 1
+    %t4 {mach_type: int} = Ccmpi [predicate=Cne] %t3, 1
+    condbr %t4, b1, b2
+b1:
+    %t5 {mach_type: int} = Caddi %t0, %y_270
+    %t6 {mach_type: int} = Caddi %t5, -1
+    br b3
+b2:
+    br b3
+b3:
+    %t7 {mach_type: int} = phi [b1: %t6], [b2: %t0]
+    ret %t7
+}
+```
+
+Validation:
+
+```text
+PASS 13_condition_effect: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
+```
+
+## 14_same_value
+
+Source:
+
+```ocaml
+let compute x y = let r = ref x in
+  (if x > 0 then r := y else r := y); !r
+```
+
+# Experiment 13 — actual Cmm and SSA
+
+Generated by `generate_ir.sh`. See [README.md](14_same_value/README.md) and [source](14_same_value/example.ml).
+
+## camlExample__compute_267
+
+Nested Cmm:
+
+```text
+Clet_mut (r/271, int,
+  Cvar x/269,
+  Csequence (
+    Cifthenelse (
+      Cop (Ccmpi Cgt,
+        [Cvar x/269; Cconst_int (1, dbg)],
+        dbg),
+      dbg,
+      Cassign (r/271,
+        Cvar y/270),
+      dbg,
+      Cassign (r/271,
+        Cvar y/270),
+      dbg),
+    Cvar r/271))
+```
+
+SSA:
+
+```text
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cgt] %x_269, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    br b3
+b3:
+    ret %y_270
+}
+```
+
+Validation:
+
+```text
+PASS 14_same_value: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
+```
+
+## 15_inner_scope_effect
+
+Source:
+
+```ocaml
+let compute x y = let outer = ref x in
+  (let inner = ref y in incr inner; outer := !outer + !inner); !outer
+```
+
+# Experiment 13 — actual Cmm and SSA
+
+Generated by `generate_ir.sh`. See [README.md](15_inner_scope_effect/README.md) and [source](15_inner_scope_effect/example.ml).
+
+## camlExample__compute_267
+
+Nested Cmm:
+
+```text
+Clet_mut (outer/271, int,
+  Cvar x/269,
+  Csequence (
+    Csequence (
+      Clet_mut (inner/272, int,
+        Cvar y/270,
+        Csequence (
+          Cassign (inner/272,
+            Cop (Caddi,
+              [Cvar inner/272; Cconst_int (2, dbg)],
+              dbg)),
+          Csequence (
+            Cassign (outer/271,
+              Cop (Caddi,
+                [Cop (Caddi,
+                   [Cvar outer/271; Cvar inner/272],
+                   dbg);
+                 Cconst_int (-1, dbg)],
+                dbg)),
+            Cconst_int (1, dbg)))),
+      Ctuple []),
+    Cvar outer/271))
+```
+
+SSA:
+
+```text
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Caddi %y_270, 2
+    %t1 {mach_type: int} = Caddi %x_269, %t0
+    %t2 {mach_type: int} = Caddi %t1, -1
+    ret %t2
+}
+```
+
+Validation:
+
+```text
+PASS 15_inner_scope_effect: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
+```
+
+## 16_mixed_heap
+
+Source:
+
+```ocaml
+let[@inline never] make x = ref x
+let compute x y =
+  let heap = make x in let local = ref !heap in
+  (if y > 0 then local := !local + y); heap := !local; !heap
+```
+
+# Experiment 13 — actual Cmm and SSA
+
+Generated by `generate_ir.sh`. See [README.md](16_mixed_heap/README.md) and [source](16_mixed_heap/example.ml).
+
+## camlExample__compute_270
+
+Nested Cmm:
+
+```text
+Clet (heap/274,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__make_267", dbg);
+     Cvar x/272],
+    dbg),
+  Clet_mut (local/275, int,
+    Cop (Cload (Word_val, Mutable),
+      [Cvar heap/274],
+      dbg),
+    Csequence (
+      Cifthenelse (
+        Cop (Ccmpi Cgt,
+          [Cvar y/273; Cconst_int (1, dbg)],
+          dbg),
+        dbg,
+        Cassign (local/275,
+          Cop (Caddi,
+            [Cop (Caddi,
+               [Cvar local/275; Cvar y/273],
+               dbg);
+             Cconst_int (-1, dbg)],
+            dbg)),
+        dbg,
+        Ctuple [],
+        dbg),
+      Csequence (
+        Cop (Cstore (Word_val, Assignment),
+          [Cvar heap/274; Cvar local/275],
+          dbg),
+        Cop (Cload (Word_val, Mutable),
+          [Cvar heap/274],
+          dbg)))))
+```
+
+SSA:
+
+```text
+define @camlExample__compute_270(%x_272 {mach_type: val}, %y_273 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__make_267, %x_272
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t2 {mach_type: int} = Ccmpi [predicate=Cgt] %y_273, 1
+    condbr %t2, b1, b2
+b1:
+    %t3 {mach_type: int} = Caddi %t1, %y_273
+    %t4 {mach_type: int} = Caddi %t3, -1
+    br b3
+b2:
+    br b3
+b3:
+    %t5 {mach_type: val} = phi [b1: %t4], [b2: %t1]
+    Cstore [chunk=Word_val, mode=Assignment] %t0, %t5
+    %t6 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    ret %t6
+}
+```
+
+## camlExample__make_267
+
+Nested Cmm:
+
+```text
+Cop (Calloc,
+  [Cconst_natint (1024n, dbg);
+   Cvar x/269],
+  dbg)
+```
+
+SSA:
+
+```text
+define @camlExample__make_267(%x_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 1024, %x_269
+    ret %t0
+}
+```
+
+Validation:
+
+```text
+PASS 16_mixed_heap: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.
 ```

@@ -1,0 +1,24 @@
+define @camlExample__check_267(%n_268 {mach_type: val}, %x_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Ceq] %n_268, 1
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: int} = Ccmpi [predicate=Clt] %x_269, 1
+    condbr %t1, b4, b5
+b2:
+    %t4 {mach_type: int} = Caddi %n_268, -2
+    %t5 {mach_type: val} = Capply @camlExample__check_267, %t4, %x_269
+    %t6 {mach_type: int} = Caddi %t5, 2
+    br b3
+b3:
+    %t7 {mach_type: val} = phi [b6: %x_269], [b2: %t6]
+    ret %t7
+b4:
+    %t2 {mach_type: addr} = Cadda &camlStdlib, 16
+    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t2
+    Craise [kind=Raise_notrace] %t3 propagate
+b5:
+    br b6
+b6:
+    br b3
+}

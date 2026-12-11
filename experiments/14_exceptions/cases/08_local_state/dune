@@ -1,0 +1,1 @@
+(library (name exception_08_local_state) (modules example))

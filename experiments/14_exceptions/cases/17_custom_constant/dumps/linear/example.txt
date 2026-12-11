@@ -1,0 +1,80 @@
+*** Linearized code
+camlExample__compute_269: {example.ml:3,12-116}
+  prologue
+  L107:
+  push trap L103
+  if x/29[%rax] >=s 1 goto L106
+  spilled-y/44[s0] := y/30[%rbx] (spill)
+  I/31[%rax] := "camlExample"
+  V/32[%rax] := val mut[I/31[%rax]]
+  raise_notrace R/0[%rax] {example.ml:4,16-26}
+  L106:
+  if y/30[%rbx] !=s 1 goto L105
+  spilled-y/44[s0] := y/30[%rbx] (spill)
+  {x/29[%rax]* spilled-y/44[s0]*}
+  V/33[%rbx] := alloc 24 {example.ml:4,52-57}
+  [V/33[%rbx] + -8] := 2048 (init)
+  I/34[%rdi] := "camlExample"
+  V/35[%rdi] := val mut[I/34[%rdi] + 8]
+  val[V/33[%rbx]] := V/35[%rdi] (init)
+  val[V/33[%rbx] + 8] := x/29[%rax] (init)
+  R/0[%rax] := V/33[%rbx]
+  raise_notrace R/0[%rax] {example.ml:4,46-57}
+  L105:
+  I/36[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:4,63-66}
+  L104:
+  pop trap
+  goto L100
+  L103:
+  enter trap
+  I/38[%rbx] := "camlExample"
+  V/39[%rdi] := val mut[I/38[%rbx]]
+  if V/37[%rax] !=s V/39[%rdi] goto L102
+  y/45[%rax] := spilled-y/44[s0] (reload)
+  reload retaddr
+  return R/0[%rax]
+  L102:
+  V/41[%rbx] := val mut[I/40[%rbx] + 8]
+  V/42[%rdi] := val mut[V/37[%rax]] {example.ml:5,19-22}
+  if V/42[%rdi] !=s V/41[%rbx] goto L101
+  V/43[%rax] := val mut[V/37[%rax] + 8] {example.ml:5,19-22}
+  reload retaddr
+  return R/0[%rax]
+  L101:
+  raise_notrace R/0[%rax]
+  L100:
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  prologue
+  L111:
+  I/29[%rdi] := 1
+  {}
+  R/0[%rax] := extcall "caml_fresh_oo_id" R/2[%rdi] (noalloc) {example.ml:1,0-14}
+  {V/30[%rax]*}
+  Stop/31[%rbx] := alloc 24 {example.ml:1,0-14}
+  [Stop/31[%rbx] + -8] := 2296 (init)
+  I/32[%rdi] := "camlExample__1"
+  val[Stop/31[%rbx]] := I/32[%rdi] (init)
+  val[Stop/31[%rbx] + 8] := V/30[%rax] (init)
+  I/33[%rax] := "camlExample"
+  val[I/33[%rax]] := Stop/31[%rbx] (init) {example.ml:1,0-14}
+  I/34[%rdi] := 1
+  {}
+  R/0[%rax] := extcall "caml_fresh_oo_id" R/2[%rdi] (noalloc) {example.ml:2,0-18}
+  {V/35[%rax]*}
+  E/36[%rbx] := alloc 24 {example.ml:2,0-18}
+  [E/36[%rbx] + -8] := 2296 (init)
+  I/37[%rdi] := "camlExample__2"
+  val[E/36[%rbx]] := I/37[%rdi] (init)
+  val[E/36[%rbx] + 8] := V/35[%rax] (init)
+  I/38[%rax] := "camlExample"
+  val[I/38[%rax] + 8] := E/36[%rbx] (init) {example.ml:2,0-18}
+  compute/39[%rbx] := "camlExample__3"
+  val[I/40[%rax] + 16] := compute/39[%rbx] (init)
+  I/41[%rax] := 1
+  reload retaddr
+  return R/0[%rax]
+  

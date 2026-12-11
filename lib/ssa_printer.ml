@@ -5,10 +5,11 @@ let operand ppf = function
   | Ssa.Value v -> value ppf v
   | Native_constant (n,_) -> Format.pp_print_string ppf (Nativeint.to_string n)
   | Constant (n, _) -> Format.pp_print_int ppf n
+  | Data_symbol (name, _) -> Format.fprintf ppf "&%s" name
   | Symbol (name, _) -> Format.fprintf ppf "@%s" name
 (* Explicit machine metadata keeps this notation distinct from future semantic
    annotations. Print the existing compiler machtype; do not infer a new type. *)
-let machine_type ppf ty = Format.fprintf ppf "{mach_type: %a}" Printcmm.machtype ty
+let machine_type ppf ty = if ty=Cmm.typ_void then Format.fprintf ppf "{mach_type: void}" else Format.fprintf ppf "{mach_type: %a}" Printcmm.machtype ty
 let label ppf n = if n = 0 then Format.fprintf ppf "entry" else Format.fprintf ppf "b%d" n
 let block ppf (b : Ssa.block) =
   Format.fprintf ppf "%a:\n" label b.label;
@@ -31,6 +32,14 @@ let block ppf (b : Ssa.block) =
       if n > 0 then Format.fprintf ppf ", "; operand ppf op) i.operands;
     Format.fprintf ppf "\n") b.instructions;
   match b.terminator with
+  | Raise {opcode;exception_value;target;_} ->
+      Format.fprintf ppf "    %s %a" (Cmm_names.operation_with_attributes opcode) operand exception_value;
+      (match target with None->Format.fprintf ppf " propagate\n" | Some n->Format.fprintf ppf " handler %a\n" label n)
+  | Invoke {call;normal;exceptional;exception_result} ->
+      (match call.result with None->Format.fprintf ppf "    " | Some id->Format.fprintf ppf "    %%t%d %a = " id machine_type call.machine_type);
+      Format.fprintf ppf "Capply %a normal %a exception %%t%d {mach_type: val} %a\n"
+        (Format.pp_print_list ~pp_sep:(fun ppf ()->Format.fprintf ppf ", ") operand) call.operands
+        label normal exception_result label exceptional
   | Ret op -> Format.fprintf ppf "    ret %a\n" operand op
   | Br target -> Format.fprintf ppf "    br %a\n" label target
   | Switch {selector; targets; _} ->

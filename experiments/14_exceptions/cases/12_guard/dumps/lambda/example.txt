@@ -1,0 +1,14 @@
+(seq
+  (let (E/267 = (makeblock 248 "Example.E" (caml_fresh_oo_id 0)))
+    (setfield_ptr(root-init) 0 (global Example!) E/267))
+  (let
+    (compute/268 =
+       (function x/270[int] y/271[int] : int
+         (try (raise (makeblock 0 (*,int) (field 0 (global Example!)) x/270))
+          with exn/276
+           (if (== (field 0 exn/276) (field 0 (global Example!)))
+             (let (n/272 =a (field 1 exn/276))
+               (if (< n/272 0) y/271 (+ n/272 y/271)))
+             (reraise exn/276)))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/268))
+  0)

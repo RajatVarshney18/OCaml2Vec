@@ -1,0 +1,2 @@
+val apply : ('a -> 'b) -> 'a -> 'b
+val compute : int -> int -> int

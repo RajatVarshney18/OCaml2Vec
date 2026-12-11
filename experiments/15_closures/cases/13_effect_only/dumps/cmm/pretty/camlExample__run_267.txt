@@ -1,0 +1,9 @@
+Csequence (
+  Cop (Capply unit,
+    [Cop (Cload (Word_val, Mutable),
+       [Cvar f/269],
+       dbg);
+     Cvar y/270;
+     Cvar f/269],
+    dbg),
+  Cconst_int (1, dbg))

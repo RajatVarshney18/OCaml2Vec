@@ -1,0 +1,43 @@
+
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__2":
+ addr "camlExample__fail_267"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_270")
+(data int 2816 global "camlExample" "camlExample": int 1 int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,24-73} camlExample__fail_267 (x/269: val)
+ (if (< x/269 1)
+   (raise_notrace{example.ml:1,42-52} (load_mut val (+a "camlStdlib" 16)))
+   (raise_notrace{example.ml:1,58-73} (load_mut val (+a "camlStdlib" 56)))))
+
+(function{example.ml:2,12-64} camlExample__compute_270
+     (x/272: val y/273: val)
+ (try
+   (+ (+ (app{example.ml:2,22-28} "camlExample__fail_267" x/272 val) y/273)
+     -1)
+ with exn/276
+   (if (== exn/276 (load_mut val (+a "camlStdlib" 16))) x/272
+     (if (== exn/276 (load_mut val (+a "camlStdlib" 56))) y/273
+       (raise_notrace exn/276)))))
+
+(function camlExample__entry ()
+ (let fail/267 "camlExample__2"
+   (store val(root-init) "camlExample" fail/267))
+ (let compute/270 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 8) compute/270))
+ 1)
+
+(data)

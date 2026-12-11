@@ -1,0 +1,2 @@
+val fail : int -> 'a
+val compute : int -> int -> int

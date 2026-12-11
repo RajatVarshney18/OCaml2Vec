@@ -1,0 +1,1 @@
+(library (name closure_06_shared_reference) (modules example))

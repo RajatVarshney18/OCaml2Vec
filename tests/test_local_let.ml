@@ -100,8 +100,8 @@ entry:
   bad "RHS inner binding does not escape into body" (Clet (a,Clet (b,c 1,var b),var b));
   bad "duplicate active local identity" (Clet (a,c 1,Clet (a,c 2,var a)));
   bad "duplicate parameter identity" (Clet (x,c 1,var x));
-  bad "mutable let remains unsupported" (Clet_mut (a,Cmm.typ_int,c 1,var a));
-  bad "assignment remains unsupported" (Cassign (Backend_var.With_provenance.var x,c 1));
+  bad "float mutable let remains unsupported" (Clet_mut (a,Cmm.typ_float,c 1,var a));
+  bad "assignment to immutable parameter" (Cassign (Backend_var.With_provenance.var x,c 1));
   bad "unsupported unused RHS cannot disappear" (Clet (a,Cop (Cdivi,[c 3;c 1],d),c 9));
   bad "unsupported let body" (Clet (a,c 1,Cop (Cdivi,[var a;c 1],d)));
   (* Check the self-reference diagnostic includes a function, child path and identity. *)

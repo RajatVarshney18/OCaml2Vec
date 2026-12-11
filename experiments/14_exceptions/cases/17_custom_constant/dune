@@ -1,0 +1,1 @@
+(library (name exception_17_custom_constant) (modules example))

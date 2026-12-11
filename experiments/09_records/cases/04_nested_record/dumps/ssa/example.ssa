@@ -1,9 +1,9 @@
 define @camlExample__compute_273(%x_275 {mach_type: val}, %y_276 {mach_type: val}) -> {mach_type: val} {
 entry:
-    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_275, %y_276
-    %t1 {mach_type: int} = Clsl %t0, 1
-    %t2 {mach_type: int} = Caddi %t1, 1
-    %t3 {mach_type: val} = Calloc 2048, %x_275, %y_276
-    %t4 {mach_type: val} = Calloc 2048, %t3, %t2
+    %t0 {mach_type: val} = Calloc 2048, %x_275, %y_276
+    %t1 {mach_type: int} = Ccmpi [predicate=Clt] %x_275, %y_276
+    %t2 {mach_type: int} = Clsl %t1, 1
+    %t3 {mach_type: int} = Caddi %t2, 1
+    %t4 {mach_type: val} = Calloc 2048, %t0, %t3
     ret %t4
 }

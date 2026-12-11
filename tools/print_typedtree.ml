@@ -5,8 +5,8 @@ let rec expression indent (e : Typedtree.expression) =
   match e.exp_desc with
   | Texp_ident (path, _, _) -> line ("Texp_ident " ^ Path.name path)
   | Texp_constant (Asttypes.Const_int n) -> line (Printf.sprintf "Texp_constant %d" n)
-  | Texp_let (Asttypes.Nonrecursive, bindings, body) ->
-      line "Texp_let Nonrecursive";
+  | Texp_let (flag, bindings, body) ->
+      line (match flag with Asttypes.Nonrecursive -> "Texp_let Nonrecursive" | Recursive -> "Texp_let Recursive");
       List.iter (fun (b : Typedtree.value_binding) ->
         pattern (indent + 2) b.vb_pat;
         expression (indent + 4) b.vb_expr) bindings;
@@ -25,6 +25,10 @@ let rec expression indent (e : Typedtree.expression) =
         computation_pattern (indent+2) c.c_lhs;
         Option.iter (expression (indent+2)) c.c_guard;
         expression (indent+2) c.c_rhs) cases
+  | Texp_try (body,cases) ->
+      line "Texp_try"; expression (indent+2) body;
+      List.iter(fun (c:Typedtree.value Typedtree.case)->pattern (indent+2) c.c_lhs;
+        Option.iter(expression (indent+2)) c.c_guard;expression (indent+2) c.c_rhs) cases
   | Texp_sequence (first, second) ->
       line "Texp_sequence"; expression (indent+2) first; expression (indent+2) second
   | Texp_ifthenelse (condition, ifso, ifnot) ->
@@ -95,6 +99,7 @@ let () =
     | Implementation structure ->
         List.iter (fun (item : Typedtree.structure_item) ->
           match item.str_desc with
+          | Tstr_exception e -> Format.printf "Tstr_exception %s@." e.tyexn_constructor.ext_name.txt
           | Tstr_type (_,declarations) ->
               List.iter (fun (d:Typedtree.type_declaration) ->
                 Format.printf "Tstr_type %a@." (Printtyp.type_declaration d.typ_id) d.typ_type) declarations

@@ -188,3 +188,71 @@ The existing OCaml 4.14.2 non-Flambda amd64 setup is retained. Source files unde
 
 Actual reference fixtures ground void direct-call support: the set body returns
 unit (machine 1), but its discarded call uses a zero-component Capply result.
+
+## Experiment 13 — source audit for local-reference promotion
+
+Inspected the pinned OCaml 4.14.2 sources under
+~/.opam/4.14.2/.opam-switch/sources/ocaml-base-compiler.4.14.2/:
+
+- lambda/simplif.ml:23–52 eliminate_ref maps field-zero reads to Lmutvar,
+  assignments to Lassign, and incr/decr to assignments using Poffsetint. Escaping
+  references or capture by a function raise Real_reference inside the compiler's
+  analysis and prevent this optimization.
+- asmcomp/cmm.mli:176–180: Clet_mut carries binding, machtype, initializer and
+  body; Cassign carries the mutable identity and RHS and must target Clet_mut.
+- asmcomp/selectgen.ml:640–659: mutable definitions bind registers, assignments
+  move RHS values into those registers and produce zero components.
+- asmcomp/selectgen.ml:857–862: bind_let_mut allocates registers of the declared
+  type and moves initializer results into them. Actual fixtures initialize an
+  Int local from a Val parameter; our SSA keeps existing operand types and joins.
+- asmcomp/selectgen.ml:864 onward explicitly documents right-to-left evaluation.
+
+Main actual Cmm has Clet_mut r:int, Cassign and Caddi; no allocation/load/store.
+The while-loop boundary demonstrates recursive Ccatch, requiring a later cyclic
+SSA extension. No runtime exception lowering was added in this milestone.
+
+## Experiment 14 source audit
+
+Inspected the installed pinned source tree (not a newer online version):
+
+- `asmcomp/cmm.mli:160,195`: `Craise of Lambda.raise_kind` and
+  `Ctrywith of expression * Backend_var.With_provenance.t * expression * Debuginfo.t`.
+- `asmcomp/selectgen.ml:86,666–674`: Craise has void result, moves its operand into
+  the exception bucket, emits `Iraise k`, and supplies no normal continuation.
+- `asmcomp/selectgen.ml:829–841`: the handler binds the exception bucket as Val;
+  normal body and handler results join.
+- `asmcomp/selectgen.ml:312–378,863–965`: syntactic simplicity, effects/coeffects,
+  operand staging and final right-to-left evaluation. Cvar has no coeffect even
+  for mutable local registers. This finding motivated `lib/cmm_arguments.ml`.
+- `asmcomp/cmmgen.ml:607`: source try/with lowers directly to Ctrywith.
+- `lambda/lambda.mli`: Raise_regular, Raise_reraise and Raise_notrace.
+- `asmcomp/compilenv.mli`: `make_symbol None` provides the current module root;
+  the translator accepts it only through the caller-supplied data-symbol context.
+
+Actual stock output confirms built-in exception table loads, custom descriptor
+root stores, ordinary tag-0 payload allocation, identity comparisons and reraises.
+The test runtime examines structured module-entry expressions to locate custom
+slots; module entry and its descriptor allocation remain outside translation.
+
+## Experiment 15 source audit — closures
+
+Reverified OCaml 4.14.2, non-Flambda amd64 Linux, word_size 64 and int_size 63.
+Inspected the installed pinned sources and compiler-libs interfaces:
+
+- `asmcomp/cmmgen.ml:378–408`: Uclosure becomes Calloc, with code/info words,
+  optional curry/direct entries, infix headers for groups, and captured values.
+- `asmcomp/cmm_helpers.ml:73–88`: closure_info places arity in the high eight bits
+  and startenv in the remaining bits above the low tag bit.
+- `runtime/caml/mlvalues.h:244–261`: Closure_tag 247, Code_val field 0,
+  Closinfo_val field 1, Arity_closinfo and Start_env_closinfo definitions.
+- `asmcomp/cmm.mli:210–230`: structured Cdata items (Cint, Cdefine_symbol,
+  Csymbol_address) used to extract static unary closures without text parsing.
+- `asmcomp/cmm_helpers.ml:apply_function_body`: a unary application loads the
+  closure's code and supplies the argument followed by the closure itself.
+- `asmcomp/cmm_helpers.ml:2733–2760`: static closure layout and info words.
+
+Actual stock dumps confirm dynamic header 3319 (three fields/tag 247), info
+72057594037927941 (arity 1/startenv 2), capture offset 16, and a Cload Word_val
+followed by Capply with both user argument and environment. Static no-capture
+closures use header 3063 with black color bits; their code may omit the unused
+environment formal. Native tests cover that calling convention explicitly.

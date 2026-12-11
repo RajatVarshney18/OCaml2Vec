@@ -48,21 +48,27 @@ let () =
   let native=open_in "dumps/validation/native.txt" in
   List.iter(fun(x,y)->
     let expected=int_of_string(input_line native) in
+    let hc=Tuple_heap.create() and hs=Tuple_heap.create() in
     let tc=ref [] and ts=ref [] in
     let op trace name path=trace:=(name,path,None):: !trace in
     let branch trace name path taken=trace:=(name,path,Some taken):: !trace in
-    let rec cmm name args=cmm_eval ~call:cmm
+    let rec cmm name args=cmm_eval ~memory:(Ref_heap.operation hc) ~call:cmm
       ~on_operation:(op tc name) ~on_branch:(branch tc name)
       (List.find(fun f->f.Cmm.fun_name=name)functions)args in
-    let rec ssa name args=ssa_eval ~call:ssa
+    let rec ssa name args=ssa_eval ~memory:(Ref_heap.operation hs) ~call:ssa
       ~on_operation:(op ts name) ~on_branch:(branch ts name)
       (List.find(fun f->f.Ssa.symbol=name)irs)args in
     let vc=cmm entry.symbol [tag x;tag y] and vs=ssa entry.symbol [tag x;tag y] in
     require(vc=tag expected && vs=tag expected) ("local reference native mismatch "^case);
-    require(!tc= !ts) "local reference operation/branch trace mismatch") pairs;
+    require(!tc= !ts) "local reference operation/branch trace mismatch";
+    let allocations=if case="16_mixed_heap" then 1 else 0 in
+    require(Hashtbl.length hc.sizes=allocations && Hashtbl.length hs.sizes=allocations) "local/heap allocation count";
+    require(Hashtbl.length hc.words=Hashtbl.length hs.words) "heap size mismatch";
+    Hashtbl.iter(fun address word->require(Hashtbl.find hs.words address=word) "heap contents mismatch") hc.words) pairs;
   require(try ignore(input_line native);false with End_of_file->true) "extra native output";close_in native;
   (* These source fixtures should be promoted: no heap operations may remain. *)
-  List.iter(fun ir ->List.iter(fun(b:Ssa.block)->List.iter(fun(i:Ssa.instruction)->
+  if case<>"16_mixed_heap" then List.iter(fun ir ->List.iter(fun(b:Ssa.block)->List.iter(fun(i:Ssa.instruction)->
     match i.opcode with Cmm.Calloc|Cload _|Cstore _ ->failwith "unexpected heap operation after promotion"
     | _ ->())b.instructions)(Ssa.all_blocks ir))irs;
-  Printf.printf "PASS %s: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; no heap operations in promoted fixtures.\n" case
+  if case="main" then Local_ref_rules.check (List.hd functions);
+  Printf.printf "PASS %s: 1100 native/Cmm/SSA comparisons; exact operation/attribute/literal/debug paths and execution traces; validated dominance/phis; allocation/heap checks; no heap operations in fully promoted fixtures.\n" case

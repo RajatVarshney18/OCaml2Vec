@@ -35,7 +35,7 @@ let () =
   let definitions = Hashtbl.create 8 in
   let expand = function
     | Ssa.Native_constant (n,dbg) -> Cmm.Cconst_natint(n,dbg)
-    | Ssa.Symbol _ -> failwith "unexpected symbol"
+    | Ssa.Symbol _ | Ssa.Data_symbol _ -> failwith "unexpected symbol"
     | Ssa.Constant (n, dbg) -> Cmm.Cconst_int (n, dbg)
     | Value (Parameter v) -> Cmm.Cvar v
     | Value (Temporary id) -> Hashtbl.find definitions id in

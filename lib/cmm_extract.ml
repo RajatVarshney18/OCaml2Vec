@@ -61,3 +61,8 @@ let find_function ~symbol phrases =
 let print_phrases ppf phrases =
   Format.fprintf ppf "@.cmm:@.";
   List.iter (fun p -> Format.fprintf ppf "%a@." Printcmm.phrase p) phrases
+
+(* Explicit external data context for selected functions only. Module startup is
+   not lowered; clients must provide initialized tables. Static object symbols
+   such as camlExample__1 are deliberately not authorized here. *)
+let exception_data_symbols () = ["camlStdlib"; Compilenv.make_symbol None]

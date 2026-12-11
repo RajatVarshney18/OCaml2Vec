@@ -174,3 +174,10 @@ Each positive case saves compiler configuration, parse/typed trees, Lambda,
 Clambda, Cmm, Linear, assembly, .cmt, compact Cmm and SSA for selected functions.
 Native build artifacts remain in dumps/compiled. Stop here for review before
 extending reference support or advancing to closures.
+
+## Update in Experiment 13
+
+The promoted-local gap described above is now supported for acyclic scalar
+control flow; see [the new report](../13_local_references/README.md). The original
+Experiment 12 scope/results are retained as historical documentation. Loops and
+pointer write barriers remain separate limits.

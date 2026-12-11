@@ -1,0 +1,34 @@
+define @camlExample__compute_270(%x_272 {mach_type: val}, %y_273 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__fail_267, %x_272 normal b2 exception %t1 {mach_type: val} b3
+b1:
+    %t4 {mach_type: addr} = Cadda &camlStdlib, 16
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    %t6 {mach_type: int} = Ccmpi [predicate=Ceq] %t1, %t5
+    condbr %t6, b5, b6
+b2:
+    %t2 {mach_type: int} = Caddi %t0, %y_273
+    %t3 {mach_type: int} = Caddi %t2, -1
+    br b4
+b3:
+    br b1
+b4:
+    %t11 {mach_type: val} = phi [b2: %t3], [b7: %t10]
+    ret %t11
+b5:
+    br b7
+b6:
+    %t7 {mach_type: addr} = Cadda &camlStdlib, 56
+    %t8 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t7
+    %t9 {mach_type: int} = Ccmpi [predicate=Ceq] %t1, %t8
+    condbr %t9, b8, b9
+b7:
+    %t10 {mach_type: val} = phi [b5: %x_272], [b10: %y_273]
+    br b4
+b8:
+    br b10
+b9:
+    Craise [kind=Raise_notrace] %t1 propagate
+b10:
+    br b7
+}

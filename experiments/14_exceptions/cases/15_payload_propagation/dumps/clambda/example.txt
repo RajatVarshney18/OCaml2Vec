@@ -1,0 +1,19 @@
+
+clambda:
+(seq
+  (let
+    (E/267 (makeblock 248 "camlExample__1"="Example.E" (caml_fresh_oo_id 0)))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) E/267))
+  (let
+    (compute/268
+       (closure 
+         (fun camlExample__compute_268:int 2  x/270[int] y/271[int]
+           (if (< x/270 0)
+             (raise
+               (makeblock 0 (*,int) (field 0 (read_symbol camlExample))
+                 (+ x/270 y/271)))
+             (+ x/270 y/271))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/268))
+  0)
+camlExample__1:
+"Example.E"

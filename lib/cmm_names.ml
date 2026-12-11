@@ -28,7 +28,10 @@ let path p = "body" ^ String.concat "" (List.map (Printf.sprintf ".arg%d") p)
 let comparison = function
   | Cmm.Ceq -> "Ceq" | Cne -> "Cne" | Clt -> "Clt"
   | Cgt -> "Cgt" | Cle -> "Cle" | Cge -> "Cge"
+let raise_kind = function
+  | Lambda.Raise_regular -> "Raise_regular" | Raise_reraise -> "Raise_reraise" | Raise_notrace -> "Raise_notrace"
 let operation_with_attributes op = match op with
+  | Cmm.Craise kind -> "Craise [kind=" ^ raise_kind kind ^ "]"
   | (Cmm.Ccmpi predicate | Ccmpa predicate) -> operation op ^ " [predicate=" ^ comparison predicate ^ "]"
   | Cmm.Cload ((Word_val | Word_int | Byte_unsigned) as chunk, mutability) -> "Cload [chunk=" ^
       (match chunk with Cmm.Word_val -> "Word_val" | Word_int -> "Word_int" | _ -> "Byte_unsigned") ^ ", mutability=" ^

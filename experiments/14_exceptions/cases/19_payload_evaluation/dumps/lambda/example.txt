@@ -1,0 +1,21 @@
+(seq
+  (let (E/267 = (makeblock 248 "Example.E" (caml_fresh_oo_id 0)))
+    (setfield_ptr(root-init) 0 (global Example!) E/267))
+  (let
+    (check/268 =
+       (function x/270[int] never_inline : int
+         (if (< x/270 0) (raise (field 2 (global Stdlib!))) x/270)))
+    (setfield_ptr(root-init) 1 (global Example!) check/268))
+  (let
+    (compute/271 =
+       (function x/273[int] y/274[int] : int
+         (try
+           (raise
+             (makeblock 0 (*,int) (field 0 (global Example!))
+               (apply (field 1 (global Example!)) x/273)))
+          with exn/279
+           (if (== exn/279 (field 2 (global Stdlib!))) y/274
+             (if (== (field 0 exn/279) (field 0 (global Example!)))
+               (+ (field 1 exn/279) y/274) (reraise exn/279))))))
+    (setfield_ptr(root-init) 2 (global Example!) compute/271))
+  0)

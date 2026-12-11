@@ -182,7 +182,7 @@ recorded in [compiler_sources.md](../../docs/compiler_sources.md).
 Validated scope: dynamic finite integer lists and the selected direct recursive
 operations; generic source construction is tested at that concrete instantiation.
 Static list constants require returned data-symbol support and remain rejected.
-Nonexhaustive matches require Craise/exception behavior and remain rejected.
+Experiment 14 adds Craise/exception behavior; this nonexhaustive fixture still rejects its static location payload.
 The two actual boundary examples save exact diagnostics and no partial SSA.
 
 Higher-order List.map/fold callbacks, arbitrary standard-library resolution,
