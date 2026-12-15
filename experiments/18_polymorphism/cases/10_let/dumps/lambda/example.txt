@@ -1,0 +1,9 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] y/270[int] : int
+         (let (local/271 = (function z/273 never_inline z/273))
+           (if (apply local/271 (< x/269 y/270)) (apply local/271 x/269)
+             (apply local/271 y/270)))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

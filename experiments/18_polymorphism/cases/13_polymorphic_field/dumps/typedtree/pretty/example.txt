@@ -1,0 +1,43 @@
+Typedtree module Example (inspection only)
+Tstr_type type ops = { run : 'a. 'a -> 'a; }
+Tstr_value Nonrecursive
+  Tpat_var test_269 : ops -> int -> int -> int
+    Texp_function parameter ops_271 : ops -> int -> int -> int
+      Tpat_var ops_271 : ops
+      Texp_function parameter x_272 : int -> int -> int
+        Tpat_var x_272 : int
+        Texp_function parameter y_273 : int -> int
+          Tpat_var y_273 : int
+          Texp_let Nonrecursive : int
+            Tpat_var p_274 : int * int
+              Texp_apply : int * int
+                Texp_field run : int * int -> int * int
+                  Texp_ident ops : ops
+                Texp_tuple : int * int
+                  Texp_ident x : int
+                  Texp_ident y : int
+            body:
+              Texp_apply : int
+                Texp_ident Stdlib.- : int -> int -> int
+                Texp_apply : int
+                  Texp_field run : int -> int
+                    Texp_ident ops : ops
+                  Texp_ident x : int
+                Texp_apply : int
+                  Texp_ident Stdlib.snd : int * int -> int
+                  Texp_ident p : int * int
+Tstr_value Nonrecursive
+  Tpat_var compute_275 : int -> int -> int
+    Texp_function parameter x_277 : int -> int -> int
+      Tpat_var x_277 : int
+      Texp_function parameter y_278 : int -> int
+        Tpat_var y_278 : int
+        Texp_apply : int
+          Texp_ident test : ops -> int -> int -> int
+          Texp_record : ops
+            field run (position 0):
+              Texp_function parameter a_279 : 'a -> 'a
+                Tpat_var a_279 : 'a
+                Texp_ident a : 'a
+          Texp_ident x : int
+          Texp_ident y : int

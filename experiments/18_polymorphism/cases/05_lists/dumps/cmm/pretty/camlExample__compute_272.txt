@@ -1,0 +1,46 @@
+Clet (a/276,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__head_267", dbg);
+     Cvar y/275;
+     Cifthenelse (
+       Cop (Ccmpi Clt,
+         [Cvar x/274; Cconst_int (1, dbg)],
+         dbg),
+       dbg,
+       Cconst_int (1, dbg),
+       dbg,
+       Cop (Calloc,
+         [Cconst_natint (2048n, dbg);
+          Cvar x/274;
+          Cconst_int (1, dbg)],
+         dbg),
+       dbg)],
+    dbg),
+  Cop (Caddi,
+    [Cop (Csubi,
+       [Cvar a/276;
+        Cop (Cload (Word_val, Mutable),
+          [Cop (Cadda,
+             [Cop (Capply val,
+                [Cconst_symbol ("camlExample__head_267", dbg);
+                 Cop (Calloc,
+                   [Cconst_natint (2048n, dbg);
+                    Cvar x/274;
+                    Cvar x/274],
+                   dbg);
+                 Cop (Calloc,
+                   [Cconst_natint (2048n, dbg);
+                    Cop (Calloc,
+                      [Cconst_natint (2048n, dbg);
+                       Cvar x/274;
+                       Cvar y/275],
+                      dbg);
+                    Cconst_int (1, dbg)],
+                   dbg)],
+                dbg);
+              Cconst_int (8, dbg)],
+             dbg)],
+          dbg)],
+       dbg);
+     Cconst_int (1, dbg)],
+    dbg))

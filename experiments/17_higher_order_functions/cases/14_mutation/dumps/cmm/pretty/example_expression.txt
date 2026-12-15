@@ -1,0 +1,19 @@
+Clet (r/275,
+  Cop (Calloc,
+    [Cconst_natint (1024n, dbg);
+     Cvar x/273],
+    dbg),
+  Csequence (
+    Cop (Capply unit,
+      [Cconst_symbol ("camlExample__twice_267", dbg);
+       Cop (Calloc,
+         [Cconst_natint (3319n, dbg);
+          Cconst_symbol ("camlExample__fun_281", dbg);
+          Cconst_natint (72057594037927941n, dbg);
+          Cvar r/275],
+         dbg);
+       Cvar y/274],
+      dbg),
+    Cop (Cload (Word_val, Mutable),
+      [Cvar r/275],
+      dbg)))

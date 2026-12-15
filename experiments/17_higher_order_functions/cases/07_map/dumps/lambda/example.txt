@@ -1,0 +1,28 @@
+(seq
+  (letrec
+    (map/267
+       (function f/268 param/271
+         (if (isint param/271) 0
+           (makeblock 0 (apply f/268 (field 0 param/271))
+             (apply map/267 f/268 (field 1 param/271))))))
+    (setfield_ptr(root-init) 0 (global Example!) map/267))
+  (letrec
+    (sum/272
+       (function param/275 : int
+         (if (isint param/275) 0
+           (+ (field 0 param/275) (apply sum/272 (field 1 param/275))))))
+    (setfield_ptr(root-init) 1 (global Example!) sum/272))
+  (let
+    (compute/276 =
+       (function x/278[int] y/279[int] : int
+         (let
+           (xs/280 =
+              (if (< x/278 0) 0
+                (makeblock 0 (int,*) x/278
+                  (makeblock 0 (int,*) y/279
+                    (makeblock 0 (int,*) (+ x/278 y/279) 0)))))
+           (apply (field 1 (global Example!))
+             (apply (field 0 (global Example!))
+               (function a/281[int] : int (+ a/281 y/279)) xs/280)))))
+    (setfield_ptr(root-init) 2 (global Example!) compute/276))
+  0)

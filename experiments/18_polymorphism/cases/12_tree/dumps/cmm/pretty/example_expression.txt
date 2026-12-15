@@ -1,0 +1,43 @@
+Clet (t/278,
+  Cifthenelse (
+    Cop (Ccmpi Clt,
+      [Cvar x/276; Cvar y/277],
+      dbg),
+    dbg,
+    Cop (Calloc,
+      [Cconst_natint (1024n, dbg);
+       Cvar x/276],
+      dbg),
+    dbg,
+    Cop (Calloc,
+      [Cconst_natint (2049n, dbg);
+       Cop (Calloc,
+         [Cconst_natint (1024n, dbg);
+          Cvar x/276],
+         dbg);
+       Cop (Calloc,
+         [Cconst_natint (1024n, dbg);
+          Cvar y/277],
+         dbg)],
+      dbg),
+    dbg),
+  Cop (Caddi,
+    [Cop (Caddi,
+       [Cop (Capply val,
+          [Cconst_symbol ("camlExample__count_270", dbg);
+           Cvar t/278],
+          dbg);
+        Cop (Capply val,
+          [Cconst_symbol ("camlExample__count_270", dbg);
+           Cop (Calloc,
+             [Cconst_natint (1024n, dbg);
+              Cop (Calloc,
+                [Cconst_natint (2048n, dbg);
+                 Cvar x/276;
+                 Cvar y/277],
+                dbg)],
+             dbg)],
+          dbg)],
+       dbg);
+     Cconst_int (-1, dbg)],
+    dbg))

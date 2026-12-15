@@ -492,3 +492,12 @@ runtime initializes known module closure slots from structured root stores.
 Static and dynamic layouts retain the optional direct entry. Group checks
 resolve candidate names, while execution checks the actual entry and environment.
 No general points-to analysis or module initialization is claimed.
+
+## Experiments 17 and 18 — higher-order functions and polymorphism
+
+The shared closure runner also exercises higher-order calls and polymorphic
+uses. Ssa_program.check_closed accepts optional static closure declarations
+and checks their entry points and arities against the selected function group.
+The evaluator checks the actual target at runtime. The main identity test checks
+word preservation across immediate and heap inputs. Inferred signatures and
+Typedtree artifacts remain separate from machine SSA.

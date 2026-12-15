@@ -1,0 +1,3 @@
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_272, camlExample__head_267
+PASS poly_05_lists: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.

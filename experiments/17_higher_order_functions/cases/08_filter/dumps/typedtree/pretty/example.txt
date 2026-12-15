@@ -1,0 +1,65 @@
+Typedtree module Example (inspection only)
+Tstr_value Recursive
+  Tpat_var filter_267 : ('a -> bool) -> 'a list -> 'a list
+    Texp_function parameter p_268 : ('a -> bool) -> 'a list -> 'a list
+      Tpat_var p_268 : 'a -> bool
+      Texp_function parameter param_271 : 'a list -> 'a list
+        Tpat_construct []
+        Texp_construct [] : 'a list
+        Tpat_construct ::
+          Tpat_var h_269 : 'a
+          Tpat_var t_270 : 'a list
+        Texp_ifthenelse : 'a list
+          Texp_apply : bool
+            Texp_ident p : 'a -> bool
+            Texp_ident h : 'a
+          Texp_construct :: : 'a list
+            Texp_ident h : 'a
+            Texp_apply : 'a list
+              Texp_ident filter : ('a -> bool) -> 'a list -> 'a list
+              Texp_ident p : 'a -> bool
+              Texp_ident t : 'a list
+          Texp_apply : 'a list
+            Texp_ident filter : ('a -> bool) -> 'a list -> 'a list
+            Texp_ident p : 'a -> bool
+            Texp_ident t : 'a list
+Tstr_value Recursive
+  Tpat_var sum_272 : int list -> int
+    Texp_function parameter param_275 : int list -> int
+      Tpat_construct []
+      Texp_constant 0 : int
+      Tpat_construct ::
+        Tpat_var h_273 : int
+        Tpat_var t_274 : int list
+      Texp_apply : int
+        Texp_ident Stdlib.+ : int -> int -> int
+        Texp_ident h : int
+        Texp_apply : int
+          Texp_ident sum : int list -> int
+          Texp_ident t : int list
+Tstr_value Nonrecursive
+  Tpat_var compute_276 : int -> int -> int
+    Texp_function parameter x_278 : int -> int -> int
+      Tpat_var x_278 : int
+      Texp_function parameter y_279 : int -> int
+        Tpat_var y_279 : int
+        Texp_apply : int
+          Texp_ident sum : int list -> int
+          Texp_apply : int list
+            Texp_ident filter : (int -> bool) -> int list -> int list
+            Texp_function parameter a_280 : int -> bool
+              Tpat_var a_280 : int
+              Texp_apply : bool
+                Texp_ident Stdlib.> : int -> int -> bool
+                Texp_ident a : int
+                Texp_constant 0 : int
+            Texp_construct :: : int list
+              Texp_ident x : int
+              Texp_construct :: : int list
+                Texp_ident y : int
+                Texp_construct :: : int list
+                  Texp_apply : int
+                    Texp_ident Stdlib.- : int -> int -> int
+                    Texp_ident x : int
+                    Texp_ident y : int
+                  Texp_construct [] : int list

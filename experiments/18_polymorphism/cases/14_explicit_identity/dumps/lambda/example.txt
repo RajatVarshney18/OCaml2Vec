@@ -1,0 +1,13 @@
+(seq
+  (let (identity/267 = (function a/269 never_inline a/269))
+    (setfield_ptr(root-init) 0 (global Example!) identity/267))
+  (let
+    (compute/270 =
+       (function x/272[int] y/273[int] : int
+         (let
+           (a/274 =
+              (apply (field 0 (global Example!)) (makeblock 0 (int) x/272)))
+           (if (isint a/274) y/273
+             (- (field 0 a/274) (apply (field 0 (global Example!)) y/273))))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/270))
+  0)

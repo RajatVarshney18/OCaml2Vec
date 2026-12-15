@@ -1,0 +1,11 @@
+define @camlExample__run_267(%pair_269 {mach_type: val}, %z_270 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %pair_269
+    %t1 {mach_type: addr} = Cadda %pair_269, 8
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t2
+    %t4 {mach_type: val} = Capply %t3, %z_270, %t2
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t6 {mach_type: val} = Capply %t5, %t4, %t0
+    ret %t6
+}

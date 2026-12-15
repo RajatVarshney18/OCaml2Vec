@@ -1,0 +1,18 @@
+define @camlExample__compute_270(%x_272 {mach_type: val}, %y_273 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_272, %y_273
+    %t1 {mach_type: int} = Clsl %t0, 1
+    %t2 {mach_type: int} = Caddi %t1, 1
+    %t3 {mach_type: val} = Capply @camlExample__id_267, %t2
+    %t4 {mach_type: int} = Ccmpi [predicate=Cne] %t3, 1
+    condbr %t4, b1, b2
+b1:
+    %t5 {mach_type: val} = Capply @camlExample__id_267, %x_272
+    br b3
+b2:
+    %t6 {mach_type: val} = Capply @camlExample__id_267, %y_273
+    br b3
+b3:
+    %t7 {mach_type: val} = phi [b1: %t5], [b2: %t6]
+    ret %t7
+}

@@ -1,0 +1,41 @@
+
+clambda:
+(seq
+  (let
+    (clos/289
+       (closure 
+         (fun camlExample__map_267 2  f/268 param/271
+           (if (isint param/271) 0
+             (makeblock 0 (apply f/268 (field 0 param/271))
+               (apply* camlExample__map_267  f/268 (field 1 param/271))))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/289 0)))
+  (let
+    (clos/291
+       (closure 
+         (fun camlExample__sum_272:int 1  param/275
+           (if (isint param/275) 0
+             (+ (field 0 param/275)
+               (apply* camlExample__sum_272  (field 1 param/275))))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) (offset clos/291 0)))
+  (let
+    (add/276
+       (closure 
+         (fun camlExample__add_276:int 2  a/278[int] b/279[int]
+           (+ a/278 b/279)) ))
+    (setfield_ptr(root-init) 2 (read_symbol camlExample) add/276))
+  (let
+    (compute/280
+       (closure 
+         (fun camlExample__compute_280:int 2  x/282[int] y/283[int]
+           (apply* camlExample__sum_272 
+             (apply* camlExample__map_267 
+               (let
+                 (arg/294 x/282
+                  funct/296 (field 2 (read_symbol camlExample)))
+                 (closure 
+                   (fun camlExample__fun_297 1  arg/295 env/299
+                     (apply* camlExample__add_276  (field 2 env/299) arg/295)) 
+                   arg/294 funct/296))
+               (makeblock 0 (int,*) x/282 (makeblock 0 (int,*) y/283 0))))) ))
+    (setfield_ptr(root-init) 3 (read_symbol camlExample) compute/280))
+  0)

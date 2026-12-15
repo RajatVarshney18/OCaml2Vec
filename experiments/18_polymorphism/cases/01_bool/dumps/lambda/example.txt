@@ -1,0 +1,11 @@
+(seq
+  (let (id/267 = (function x/269 never_inline x/269))
+    (setfield_ptr(root-init) 0 (global Example!) id/267))
+  (let
+    (compute/270 =
+       (function x/272[int] y/273[int] : int
+         (if (apply (field 0 (global Example!)) (< x/272 y/273))
+           (apply (field 0 (global Example!)) x/272)
+           (apply (field 0 (global Example!)) y/273))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/270))
+  0)

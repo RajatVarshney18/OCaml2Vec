@@ -1,0 +1,16 @@
+Cop (Caddi,
+  [Cop (Caddi,
+     [Cop (Capply val,
+        [Cconst_symbol ("camlExample__apply_twice_267", dbg);
+         Cop (Cload (Word_val, Mutable),
+           [Cop (Cadda,
+              [Cconst_symbol ("camlExample", dbg);
+               Cconst_int (8, dbg)],
+              dbg)],
+           dbg);
+         Cvar x/276],
+        dbg);
+      Cvar y/277],
+     dbg);
+   Cconst_int (-1, dbg)],
+  dbg)

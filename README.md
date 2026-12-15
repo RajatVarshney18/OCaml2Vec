@@ -1,6 +1,6 @@
 # OCaml2Vec
 
-Experiments 01–16 are implemented and validated using the existing **OCaml 4.14.2,
+Experiments 01–18 are implemented and validated using the existing **OCaml 4.14.2,
 non-Flambda, amd64** compiler. [OCaml2Vec_PROJECT.md](docs/OCaml2Vec_PROJECT.md)
 is the authoritative specification; it has not been changed.
 
@@ -145,3 +145,11 @@ groups remain future work. No semantic enrichment or embeddings. Stop for review
 [Experiment 16](experiments/16_partial_application/README.md) covers currying
 and partial application. The main example and 14 cases pass 16,500 native/Cmm/SSA
 comparisons. See the [case index](experiments/16_partial_application/cases/README.md).
+
+## Experiments 17 and 18 — higher-order functions and polymorphism
+
+[Experiment 17](experiments/17_higher_order_functions/README.md) covers
+callbacks, composition, recursive list functions and callback effects.
+[Experiment 18](experiments/18_polymorphism/README.md) exercises the same
+polymorphic function at different concrete types. Both remain in Phase I.
+The two suites add 34,100 native/Cmm/SSA comparisons.

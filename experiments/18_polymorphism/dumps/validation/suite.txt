@@ -1,0 +1,60 @@
+Identity preserved 1100 tagged integers and 1100 original pair pointers.
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_270, camlExample__id_267
+PASS poly_main: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_270, camlExample__id_267
+PASS poly_01_bool: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_271, camlExample__const_267
+PASS poly_02_const: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_272, camlExample__swap_267
+PASS poly_03_swap: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_272, camlExample__default_267
+PASS poly_04_option: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_272, camlExample__head_267
+PASS poly_05_lists: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_272, camlExample__unbox_269
+PASS poly_06_record: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_275, camlExample__get_270
+PASS poly_07_variant: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 4400
+Executed functions: camlExample__compute_276, camlExample__fun_291, camlExample__fun_294, camlExample__map_267, camlExample__sum_272
+PASS poly_08_map: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 1100
+Executed functions: camlExample__apply_270, camlExample__compute_274, camlExample__fun_285, camlExample__id_267
+PASS poly_09_function: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_267, camlExample__local_271
+PASS poly_10_let: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__cell_267, camlExample__compute_270
+PASS poly_11_ref: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_274, camlExample__count_270
+PASS poly_12_tree: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__compute_275, camlExample__fun_286, camlExample__test_269
+PASS poly_13_polymorphic_field: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_270, camlExample__identity_267
+PASS poly_14_explicit_identity: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.

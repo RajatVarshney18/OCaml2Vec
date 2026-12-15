@@ -1,0 +1,12 @@
+(seq
+  (let (const/267 = (function x/269 param/270 never_inline x/269))
+    (setfield_ptr(root-init) 0 (global Example!) const/267))
+  (let
+    (compute/271 =
+       (function x/273[int] y/274[int] : int
+         (if (apply (field 0 (global Example!)) (< x/273 y/274) x/273)
+           (apply (field 0 (global Example!)) x/273
+             (makeblock 0 (int,int) x/273 y/274))
+           y/274)))
+    (setfield_ptr(root-init) 1 (global Example!) compute/271))
+  0)

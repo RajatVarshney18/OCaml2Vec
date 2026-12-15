@@ -1,0 +1,18 @@
+(seq
+  (let
+    (run/267 =
+       (function f/269 x/270 never_inline
+         (try (apply f/269 x/270) with exn/278
+           (if (== exn/278 (field 2 (global Stdlib!))) x/270
+             (reraise exn/278)))))
+    (setfield_ptr(root-init) 0 (global Example!) run/267))
+  (let
+    (compute/271 =
+       (function x/273[int] y/274[int] : int
+         (apply (field 0 (global Example!))
+           (function z/275[int] : int
+             (if (< z/275 0) (raise (field 2 (global Stdlib!)))
+               (+ z/275 y/274)))
+           x/273)))
+    (setfield_ptr(root-init) 1 (global Example!) compute/271))
+  0)

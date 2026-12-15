@@ -253,3 +253,10 @@ Indirect Capply accepts multiple arguments before the environment. caml_applyN
 and caml_curryN name compiler-generated functions. Their bodies use the existing
 computational vocabulary, including Cload, Cadda, Casr, Ccmpi, Calloc and Capply.
 Closure-info words remain literal operands and source types remain deferred.
+
+## Experiments 17 and 18 — higher-order functions and polymorphism
+
+No new computational tokens. Callback calls use Capply and compiler-generated
+helpers, and a polymorphic identity needs only structural ret. Word_val and
+Val do not distinguish source integers, closures and pair pointers. The
+generic comparison boundary does not register Cextcall as supported.

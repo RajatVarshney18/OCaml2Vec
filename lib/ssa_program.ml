@@ -4,7 +4,7 @@
 (* Indirect calls cannot be proved closed by symbol lookup. Callers must supply
    an explicit candidate set and validate the environment/code relationship at
    runtime (as the closure fixture evaluator does). *)
-let check_closed ?indirect_targets functions =
+let check_closed ?(statics=[]) ?indirect_targets functions =
   let symbols = Hashtbl.create 16 in
   List.iter (fun (f:Ssa.func) ->
     Ssa_validate.check f;
@@ -17,6 +17,10 @@ let check_closed ?indirect_targets functions =
         let count=List.length f.Ssa.parameters in
         if count<>arity && count<>arity+1 then
           raise(Ssa_validate.Error("closure code arity mismatch: "^name)) in
+  (* Callbacks can enter through static data without any Calloc in a body. *)
+  List.iter (fun (s:Cmm_closure.static) ->
+    check_code 1 s.code;
+    Option.iter (check_code (Cmm_closure.arity s.info)) s.direct) statics;
   List.iter (fun f -> List.iter (fun (block:Ssa.block) ->
     List.iter (fun (i:Ssa.instruction) -> match i.opcode,i.operands with
       | Cmm.Capply _, Ssa.Symbol(name,_)::args ->

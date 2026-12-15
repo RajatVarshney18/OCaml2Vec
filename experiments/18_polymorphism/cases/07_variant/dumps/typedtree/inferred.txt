@@ -1,0 +1,3 @@
+type 'a item = Empty | Item of 'a
+val get : 'a -> 'a item -> 'a
+val compute : int -> int -> int

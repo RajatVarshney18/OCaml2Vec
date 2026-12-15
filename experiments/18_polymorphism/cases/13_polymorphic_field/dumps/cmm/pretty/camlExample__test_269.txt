@@ -1,0 +1,37 @@
+Clet (p/274,
+  Clet (fun/288,
+    Cop (Cload (Word_val, Mutable),
+      [Cvar ops/271],
+      dbg),
+    Cop (Capply val,
+      [Cop (Cload (Word_val, Mutable),
+         [Cvar fun/288],
+         dbg);
+       Cop (Calloc,
+         [Cconst_natint (2048n, dbg);
+          Cvar x/272;
+          Cvar y/273],
+         dbg);
+       Cvar fun/288],
+      dbg)),
+  Cop (Caddi,
+    [Cop (Csubi,
+       [Clet (fun/289,
+          Cop (Cload (Word_val, Mutable),
+            [Cvar ops/271],
+            dbg),
+          Cop (Capply val,
+            [Cop (Cload (Word_val, Mutable),
+               [Cvar fun/289],
+               dbg);
+             Cvar x/272;
+             Cvar fun/289],
+            dbg));
+        Cop (Cload (Word_val, Mutable),
+          [Cop (Cadda,
+             [Cvar p/274; Cconst_int (8, dbg)],
+             dbg)],
+          dbg)],
+       dbg);
+     Cconst_int (1, dbg)],
+    dbg))

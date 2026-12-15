@@ -1,0 +1,22 @@
+
+clambda:
+(seq
+  (let
+    (clos/282
+       (closure 
+         (fun camlExample__fold_left_267 3  f/268 acc/269 param/272
+           (if (isint param/272) acc/269
+             (apply* camlExample__fold_left_267  f/268
+               (apply f/268 acc/269 (field 0 param/272)) (field 1 param/272)))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/282 0)))
+  (let
+    (compute/273
+       (closure 
+         (fun camlExample__compute_273:int 2  x/275[int] y/276[int]
+           (apply* camlExample__fold_left_267 
+             (closure 
+               (fun camlExample__fun_284:int 2  a/277[int] b/278[int]
+                 (- (+ a/277 a/277) b/278)) )
+             1 (makeblock 0 (int,*) x/275 (makeblock 0 (int,*) y/276 0)))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/273))
+  0)

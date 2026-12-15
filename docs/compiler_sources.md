@@ -266,3 +266,13 @@ arity dispatch, final_curry_function and intermediate_curry_functions around
 and compilenv.mli exports current_unit_infos. Passing true suppresses default
 apply helpers that would otherwise be added independently of the unit.
 asmcomp/cmmgen.ml around 378–408 supplies dynamic code/info/direct fields.
+
+## Experiments 17 and 18 — higher-order functions and polymorphism
+
+The installed OCaml 4.14.2 lambda/translcore.ml handles Texp_ident,
+Texp_let and Texp_apply around lines 254–309. The pinned Cmm and closure
+conventions audited for Experiments 15–16 still apply. Compare the actual
+[callback Cmm](../experiments/17_higher_order_functions/dumps/cmm/pretty/camlExample__apply_twice_267.txt)
+with the [identity caller](../experiments/18_polymorphism/dumps/cmm/pretty/example_expression.txt).
+The latter supplies two representations to one code symbol. The saved
+Typedtree evidence is for inspection only.

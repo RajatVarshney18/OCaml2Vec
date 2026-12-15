@@ -1,0 +1,41 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var cell_267 : 'a -> 'a ref
+    Texp_function parameter x_269 : 'a -> 'a ref
+      Tpat_var x_269 : 'a
+      Texp_apply : 'a ref
+        Texp_ident Stdlib.ref : 'a -> 'a ref
+        Texp_ident x : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_270 : int -> int -> int
+    Texp_function parameter x_272 : int -> int -> int
+      Tpat_var x_272 : int
+      Texp_function parameter y_273 : int -> int
+        Tpat_var y_273 : int
+        Texp_let Nonrecursive : int
+          Tpat_var a_274 : int ref
+            Texp_apply : int ref
+              Texp_ident cell : int -> int ref
+              Texp_ident x : int
+          Tpat_var b_275 : (int * int) ref
+            Texp_apply : (int * int) ref
+              Texp_ident cell : int * int -> (int * int) ref
+              Texp_tuple : int * int
+                Texp_ident x : int
+                Texp_ident y : int
+          body:
+            Texp_sequence : int
+              Texp_apply : unit
+                Texp_ident Stdlib.:= : int ref -> int -> unit
+                Texp_ident a : int ref
+                Texp_ident y : int
+              Texp_apply : int
+                Texp_ident Stdlib.- : int -> int -> int
+                Texp_apply : int
+                  Texp_ident Stdlib.! : int ref -> int
+                  Texp_ident a : int ref
+                Texp_apply : int
+                  Texp_ident Stdlib.fst : int * int -> int
+                  Texp_apply : int * int
+                    Texp_ident Stdlib.! : (int * int) ref -> int * int
+                    Texp_ident b : (int * int) ref

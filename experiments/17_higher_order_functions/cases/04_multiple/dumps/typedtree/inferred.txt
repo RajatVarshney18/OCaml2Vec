@@ -1,0 +1,2 @@
+val compare_results : ('a -> int) -> ('a -> int) -> 'a -> int
+val compute : int -> int -> int

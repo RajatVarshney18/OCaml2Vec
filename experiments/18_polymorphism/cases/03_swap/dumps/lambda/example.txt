@@ -1,0 +1,22 @@
+(seq
+  (let
+    (swap/267 =
+       (function p/269 never_inline
+         (makeblock 0 (field 1 p/269) (field 0 p/269))))
+    (setfield_ptr(root-init) 0 (global Example!) swap/267))
+  (let
+    (compute/272 =
+       (function x/274[int] y/275[int] : int
+         (let
+           (*match*/291 =
+              (apply (field 0 (global Example!))
+                (makeblock 0 (int,int) x/274 (< x/274 y/275)))
+            *match*/287 =
+              (apply (field 0 (global Example!))
+                (makeblock 0 (*,int) (makeblock 0 (int,int) x/274 y/275)
+                  y/275)))
+           (if (field 0 *match*/291)
+             (- (field 1 *match*/291) (field 0 *match*/287))
+             (field 1 (field 1 *match*/287))))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/272))
+  0)

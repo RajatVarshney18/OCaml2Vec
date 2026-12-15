@@ -1,0 +1,9 @@
+Cop (Capply val,
+  [Cconst_symbol ("camlExample__add_276", dbg);
+   Cop (Cload (Word_val, Immutable),
+     [Cop (Cadda,
+        [Cvar env/299; Cconst_int (16, dbg)],
+        dbg)],
+     dbg);
+   Cvar arg/295],
+  dbg)

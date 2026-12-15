@@ -4,6 +4,8 @@ if [ "$#" -ne 2 ]; then echo "Usage: generate_closures_ir.sh EXPERIMENT_DIR CASE
 root=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 case_id=$2
 case "$case_id" in
+  hof_*) experiment=17; layout=curried ;;
+  poly_*) experiment=18; layout=curried ;;
   partial_*) experiment=16; layout=curried ;;
   *) experiment=15; layout=unary ;;
 esac
@@ -21,7 +23,7 @@ ocamlopt -bin-annot -S -dcmm -dcmm-invariants -c example.ml -o dumps/compiled/ex
 cp dumps/compiled/example.s dumps/assembly/example.s
 ocamlopt -I dumps/compiled -c native_harness.ml -o dumps/compiled/native_harness.cmx
 ocamlopt -I dumps/compiled dumps/compiled/example.cmx dumps/compiled/native_harness.cmx -o dumps/compiled/native
-(cd "$root" && dune build)
+if [ "${OCAML2VEC_BUILT:-0}" != 1 ]; then (cd "$root" && dune build); fi
 mkdir -p dumps/typedtree/pretty
 "$root/_build/default/tools/print_typedtree.exe" dumps/compiled/example.cmt > dumps/typedtree/pretty/example.txt
 "$root/_build/default/tests/test_closures.exe" "$case_id" > dumps/validation/results.txt

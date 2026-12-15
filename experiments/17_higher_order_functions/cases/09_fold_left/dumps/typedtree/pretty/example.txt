@@ -1,0 +1,47 @@
+Typedtree module Example (inspection only)
+Tstr_value Recursive
+  Tpat_var fold_left_267 : ('a -> 'b -> 'a) -> 'a -> 'b list -> 'a
+    Texp_function parameter f_268 : ('a -> 'b -> 'a) -> 'a -> 'b list -> 'a
+      Tpat_var f_268 : 'a -> 'b -> 'a
+      Texp_function parameter acc_269 : 'a -> 'b list -> 'a
+        Tpat_var acc_269 : 'a
+        Texp_function parameter param_272 : 'a list -> 'b
+          Tpat_construct []
+          Texp_ident acc : 'a
+          Tpat_construct ::
+            Tpat_var h_270 : 'a
+            Tpat_var t_271 : 'a list
+          Texp_apply : 'a
+            Texp_ident fold_left : ('a -> 'b -> 'a) -> 'a -> 'b list -> 'a
+            Texp_ident f : 'a -> 'b -> 'a
+            Texp_apply : 'a
+              Texp_ident f : 'a -> 'b -> 'a
+              Texp_ident acc : 'a
+              Texp_ident h : 'a
+            Texp_ident t : 'a list
+Tstr_value Nonrecursive
+  Tpat_var compute_273 : int -> int -> int
+    Texp_function parameter x_275 : int -> int -> int
+      Tpat_var x_275 : int
+      Texp_function parameter y_276 : int -> int
+        Tpat_var y_276 : int
+        Texp_apply : int
+          Texp_ident fold_left : (int -> int -> int) ->
+                                 int -> int list -> int
+          Texp_function parameter a_277 : int -> int -> int
+            Tpat_var a_277 : int
+            Texp_function parameter b_278 : int -> int
+              Tpat_var b_278 : int
+              Texp_apply : int
+                Texp_ident Stdlib.- : int -> int -> int
+                Texp_apply : int
+                  Texp_ident Stdlib.+ : int -> int -> int
+                  Texp_ident a : int
+                  Texp_ident a : int
+                Texp_ident b : int
+          Texp_constant 1 : int
+          Texp_construct :: : int list
+            Texp_ident x : int
+            Texp_construct :: : int list
+              Texp_ident y : int
+              Texp_construct [] : int list

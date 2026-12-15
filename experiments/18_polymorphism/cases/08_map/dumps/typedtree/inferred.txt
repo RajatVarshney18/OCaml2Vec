@@ -1,0 +1,3 @@
+val map : ('a -> 'b) -> 'a list -> 'b list
+val sum : int list -> int
+val compute : int -> int -> int

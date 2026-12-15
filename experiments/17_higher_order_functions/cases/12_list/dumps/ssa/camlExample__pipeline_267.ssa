@@ -1,0 +1,18 @@
+define @camlExample__pipeline_267(%fs_268 {mach_type: val}, %x_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Cand %fs_268, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %fs_268
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: val} = Capply %t2, %x_269, %t1
+    %t4 {mach_type: addr} = Cadda %fs_268, 8
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    %t6 {mach_type: val} = Capply @camlExample__pipeline_267, %t5, %t3
+    br b3
+b3:
+    %t7 {mach_type: val} = phi [b1: %x_269], [b2: %t6]
+    ret %t7
+}

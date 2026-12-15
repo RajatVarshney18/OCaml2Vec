@@ -1,0 +1,40 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var run_267 : ('a -> 'b) * ('c -> 'a) -> 'c -> 'b
+    Texp_function parameter pair_269 : ('a -> 'b) * ('c -> 'a) -> 'c -> 'b
+      Tpat_var pair_269 : ('a -> 'b) * ('c -> 'a)
+      Texp_function parameter z_270 : 'a -> 'b
+        Tpat_var z_270 : 'a
+        Texp_let Nonrecursive : 'a
+          Tpat_tuple
+            Tpat_var f_271 : 'a -> 'b
+            Tpat_var g_272 : 'a -> 'b
+            Texp_ident pair : ('a -> 'b) * ('c -> 'a)
+          body:
+            Texp_apply : 'a
+              Texp_ident f : 'a -> 'b
+              Texp_apply : 'a
+                Texp_ident g : 'a -> 'b
+                Texp_ident z : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_273 : int -> int -> int
+    Texp_function parameter x_275 : int -> int -> int
+      Tpat_var x_275 : int
+      Texp_function parameter y_276 : int -> int
+        Tpat_var y_276 : int
+        Texp_apply : int
+          Texp_ident run : (int -> int) * (int -> int) -> int -> int
+          Texp_tuple : (int -> int) * (int -> int)
+            Texp_function parameter z_277 : int -> int
+              Tpat_var z_277 : int
+              Texp_apply : int
+                Texp_ident Stdlib.+ : int -> int -> int
+                Texp_ident x : int
+                Texp_ident z : int
+            Texp_function parameter z_278 : int -> int
+              Tpat_var z_278 : int
+              Texp_apply : int
+                Texp_ident Stdlib.- : int -> int -> int
+                Texp_ident z : int
+                Texp_ident y : int
+          Texp_ident x : int

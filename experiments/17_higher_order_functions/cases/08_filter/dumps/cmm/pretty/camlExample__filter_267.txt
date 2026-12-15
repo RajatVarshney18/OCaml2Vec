@@ -1,0 +1,46 @@
+Cifthenelse (
+  Cop (Cand,
+    [Cvar param/271; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cconst_int (1, dbg),
+  dbg,
+  Clet (t/270,
+    Cop (Cload (Word_val, Mutable),
+      [Cop (Cadda,
+         [Cvar param/271; Cconst_int (8, dbg)],
+         dbg)],
+      dbg),
+    Clet (h/269,
+      Cop (Cload (Word_val, Mutable),
+        [Cvar param/271],
+        dbg),
+      Cifthenelse (
+        Cop (Ccmpi Cne,
+          [Cop (Capply val,
+             [Cop (Cload (Word_val, Mutable),
+                [Cvar p/268],
+                dbg);
+              Cvar h/269;
+              Cvar p/268],
+             dbg);
+           Cconst_int (1, dbg)],
+          dbg),
+        dbg,
+        Cop (Calloc,
+          [Cconst_natint (2048n, dbg);
+           Cvar h/269;
+           Cop (Capply val,
+             [Cconst_symbol ("camlExample__filter_267", dbg);
+              Cvar p/268;
+              Cvar t/270],
+             dbg)],
+          dbg),
+        dbg,
+        Cop (Capply val,
+          [Cconst_symbol ("camlExample__filter_267", dbg);
+           Cvar p/268;
+           Cvar t/270],
+          dbg),
+        dbg))),
+  dbg)

@@ -1,0 +1,2 @@
+val fold_left : ('a -> 'b -> 'a) -> 'a -> 'b list -> 'a
+val compute : int -> int -> int

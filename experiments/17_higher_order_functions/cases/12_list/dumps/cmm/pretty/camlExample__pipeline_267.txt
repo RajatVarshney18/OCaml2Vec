@@ -1,0 +1,27 @@
+Cifthenelse (
+  Cop (Cand,
+    [Cvar fs/268; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cvar x/269,
+  dbg,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__pipeline_267", dbg);
+     Cop (Cload (Word_val, Mutable),
+       [Cop (Cadda,
+          [Cvar fs/268; Cconst_int (8, dbg)],
+          dbg)],
+       dbg);
+     Clet (fun/289,
+       Cop (Cload (Word_val, Mutable),
+         [Cvar fs/268],
+         dbg),
+       Cop (Capply val,
+         [Cop (Cload (Word_val, Mutable),
+            [Cvar fun/289],
+            dbg);
+          Cvar x/269;
+          Cvar fun/289],
+         dbg))],
+    dbg),
+  dbg)

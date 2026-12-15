@@ -1,0 +1,3 @@
+type ops = { run : 'a. 'a -> 'a; }
+val test : ops -> int -> int -> int
+val compute : int -> int -> int

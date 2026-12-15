@@ -1,0 +1,53 @@
+
+cmm:
+(data)
+(data
+ int 4087
+ "camlExample__3":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__fun_284")
+(data
+ int 4087
+ "camlExample__2":
+ addr "caml_curry3"
+ int 216172782113783815
+ addr "camlExample__fold_left_267")
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_273")
+(data int 2816 global "camlExample" "camlExample": int 1 int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,18-86} camlExample__fold_left_267
+     (f/268: val acc/269: val param/272: val)
+ (if (and param/272 1) acc/269
+   (app{example.ml:3,14-37} "camlExample__fold_left_267" f/268
+     (app{example.ml:3,26-35} "caml_apply2" acc/269 (load_mut val param/272)
+       f/268 val)
+     (load_mut val (+a param/272 8)) val)))
+
+(function{example.ml:5,28-50} camlExample__fun_284 (a/277: val b/278: val)
+ (- (+ a/277 a/277) b/278))
+
+(function{example.ml:5,12-59} camlExample__compute_273
+     (x/275: val y/276: val)
+ (app{example.ml:5,18-59} "camlExample__fold_left_267" "camlExample__3" 3
+   (alloc{example.ml:5,53-59} 2048 x/275
+     (alloc{example.ml:5,57-59} 2048 y/276 1))
+   val))
+
+(function camlExample__entry ()
+ (let clos/282 "camlExample__2"
+   (store val(root-init) "camlExample" clos/282))
+ (let compute/273 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 8) compute/273))
+ 1)
+
+(data)

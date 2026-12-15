@@ -826,3 +826,103 @@
 
 (rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/14_underapply_two/example.ml ../experiments/16_partial_application/cases/14_underapply_two/native_harness.ml)
  (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/14_underapply_two/example.ml} %{dep:../experiments/16_partial_application/cases/14_underapply_two/native_harness.ml} partial_14_underapply_two)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/example.ml ../experiments/17_higher_order_functions/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/example.ml} %{dep:../experiments/17_higher_order_functions/native_harness.ml} hof_main)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/01_apply/example.ml ../experiments/17_higher_order_functions/cases/01_apply/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/01_apply/example.ml} %{dep:../experiments/17_higher_order_functions/cases/01_apply/native_harness.ml} hof_01_apply)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/02_composition/example.ml ../experiments/17_higher_order_functions/cases/02_composition/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/02_composition/example.ml} %{dep:../experiments/17_higher_order_functions/cases/02_composition/native_harness.ml} hof_02_composition)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/03_return/example.ml ../experiments/17_higher_order_functions/cases/03_return/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/03_return/example.ml} %{dep:../experiments/17_higher_order_functions/cases/03_return/native_harness.ml} hof_03_return)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/04_multiple/example.ml ../experiments/17_higher_order_functions/cases/04_multiple/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/04_multiple/example.ml} %{dep:../experiments/17_higher_order_functions/cases/04_multiple/native_harness.ml} hof_04_multiple)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/05_choice/example.ml ../experiments/17_higher_order_functions/cases/05_choice/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/05_choice/example.ml} %{dep:../experiments/17_higher_order_functions/cases/05_choice/native_harness.ml} hof_05_choice)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/06_anonymous/example.ml ../experiments/17_higher_order_functions/cases/06_anonymous/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/06_anonymous/example.ml} %{dep:../experiments/17_higher_order_functions/cases/06_anonymous/native_harness.ml} hof_06_anonymous)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/07_map/example.ml ../experiments/17_higher_order_functions/cases/07_map/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/07_map/example.ml} %{dep:../experiments/17_higher_order_functions/cases/07_map/native_harness.ml} hof_07_map)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/08_filter/example.ml ../experiments/17_higher_order_functions/cases/08_filter/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/08_filter/example.ml} %{dep:../experiments/17_higher_order_functions/cases/08_filter/native_harness.ml} hof_08_filter)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/09_fold_left/example.ml ../experiments/17_higher_order_functions/cases/09_fold_left/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/09_fold_left/example.ml} %{dep:../experiments/17_higher_order_functions/cases/09_fold_left/native_harness.ml} hof_09_fold_left)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/10_tuple/example.ml ../experiments/17_higher_order_functions/cases/10_tuple/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/10_tuple/example.ml} %{dep:../experiments/17_higher_order_functions/cases/10_tuple/native_harness.ml} hof_10_tuple)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/11_record/example.ml ../experiments/17_higher_order_functions/cases/11_record/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/11_record/example.ml} %{dep:../experiments/17_higher_order_functions/cases/11_record/native_harness.ml} hof_11_record)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/12_list/example.ml ../experiments/17_higher_order_functions/cases/12_list/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/12_list/example.ml} %{dep:../experiments/17_higher_order_functions/cases/12_list/native_harness.ml} hof_12_list)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/13_partial_map/example.ml ../experiments/17_higher_order_functions/cases/13_partial_map/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/13_partial_map/example.ml} %{dep:../experiments/17_higher_order_functions/cases/13_partial_map/native_harness.ml} hof_13_partial_map)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/14_mutation/example.ml ../experiments/17_higher_order_functions/cases/14_mutation/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/14_mutation/example.ml} %{dep:../experiments/17_higher_order_functions/cases/14_mutation/native_harness.ml} hof_14_mutation)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/17_higher_order_functions/cases/15_exception/example.ml ../experiments/17_higher_order_functions/cases/15_exception/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/17_higher_order_functions/cases/15_exception/example.ml} %{dep:../experiments/17_higher_order_functions/cases/15_exception/native_harness.ml} hof_15_exception)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/example.ml ../experiments/18_polymorphism/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/example.ml} %{dep:../experiments/18_polymorphism/native_harness.ml} poly_main)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/01_bool/example.ml ../experiments/18_polymorphism/cases/01_bool/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/01_bool/example.ml} %{dep:../experiments/18_polymorphism/cases/01_bool/native_harness.ml} poly_01_bool)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/02_const/example.ml ../experiments/18_polymorphism/cases/02_const/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/02_const/example.ml} %{dep:../experiments/18_polymorphism/cases/02_const/native_harness.ml} poly_02_const)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/03_swap/example.ml ../experiments/18_polymorphism/cases/03_swap/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/03_swap/example.ml} %{dep:../experiments/18_polymorphism/cases/03_swap/native_harness.ml} poly_03_swap)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/04_option/example.ml ../experiments/18_polymorphism/cases/04_option/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/04_option/example.ml} %{dep:../experiments/18_polymorphism/cases/04_option/native_harness.ml} poly_04_option)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/05_lists/example.ml ../experiments/18_polymorphism/cases/05_lists/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/05_lists/example.ml} %{dep:../experiments/18_polymorphism/cases/05_lists/native_harness.ml} poly_05_lists)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/06_record/example.ml ../experiments/18_polymorphism/cases/06_record/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/06_record/example.ml} %{dep:../experiments/18_polymorphism/cases/06_record/native_harness.ml} poly_06_record)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/07_variant/example.ml ../experiments/18_polymorphism/cases/07_variant/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/07_variant/example.ml} %{dep:../experiments/18_polymorphism/cases/07_variant/native_harness.ml} poly_07_variant)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/08_map/example.ml ../experiments/18_polymorphism/cases/08_map/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/08_map/example.ml} %{dep:../experiments/18_polymorphism/cases/08_map/native_harness.ml} poly_08_map)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/09_function/example.ml ../experiments/18_polymorphism/cases/09_function/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/09_function/example.ml} %{dep:../experiments/18_polymorphism/cases/09_function/native_harness.ml} poly_09_function)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/10_let/example.ml ../experiments/18_polymorphism/cases/10_let/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/10_let/example.ml} %{dep:../experiments/18_polymorphism/cases/10_let/native_harness.ml} poly_10_let)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/11_ref/example.ml ../experiments/18_polymorphism/cases/11_ref/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/11_ref/example.ml} %{dep:../experiments/18_polymorphism/cases/11_ref/native_harness.ml} poly_11_ref)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/12_tree/example.ml ../experiments/18_polymorphism/cases/12_tree/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/12_tree/example.ml} %{dep:../experiments/18_polymorphism/cases/12_tree/native_harness.ml} poly_12_tree)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/13_polymorphic_field/example.ml ../experiments/18_polymorphism/cases/13_polymorphic_field/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/13_polymorphic_field/example.ml} %{dep:../experiments/18_polymorphism/cases/13_polymorphic_field/native_harness.ml} poly_13_polymorphic_field)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/18_polymorphism/cases/14_explicit_identity/example.ml ../experiments/18_polymorphism/cases/14_explicit_identity/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/18_polymorphism/cases/14_explicit_identity/example.ml} %{dep:../experiments/18_polymorphism/cases/14_explicit_identity/native_harness.ml} poly_14_explicit_identity)))
+
+(rule
+ (alias runtest)
+ (action
+  (run sh %{dep:check_poly_boundaries.sh} %{exe:../bin/main.exe}
+   %{dep:../experiments/18_polymorphism/boundaries/generic_comparison/example.ml}
+   %{dep:../experiments/18_polymorphism/boundaries/value_restriction.ml.in})))

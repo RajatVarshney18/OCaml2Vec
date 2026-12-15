@@ -1,0 +1,2 @@
+val run : ('a -> 'b) * ('c -> 'a) -> 'c -> 'b
+val compute : int -> int -> int

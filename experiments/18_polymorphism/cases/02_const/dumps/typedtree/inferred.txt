@@ -1,0 +1,2 @@
+val const : 'a -> 'b -> 'a
+val compute : int -> int -> int

@@ -1,0 +1,16 @@
+(seq
+  (letrec
+    (fold_left/267
+       (function f/268 acc/269 param/272
+         (if (isint param/272) acc/269
+           (apply fold_left/267 f/268
+             (apply f/268 acc/269 (field 0 param/272)) (field 1 param/272)))))
+    (setfield_ptr(root-init) 0 (global Example!) fold_left/267))
+  (let
+    (compute/273 =
+       (function x/275[int] y/276[int] : int
+         (apply (field 0 (global Example!))
+           (function a/277[int] b/278[int] : int (- (+ a/277 a/277) b/278)) 1
+           (makeblock 0 (int,*) x/275 (makeblock 0 (int,*) y/276 0)))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/273))
+  0)

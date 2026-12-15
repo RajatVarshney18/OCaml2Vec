@@ -1,0 +1,10 @@
+define @camlExample__compare_results_267(%f_269 {mach_type: val}, %g_270 {mach_type: val}, %a_271 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %g_270
+    %t1 {mach_type: val} = Capply %t0, %a_271, %g_270
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %f_269
+    %t3 {mach_type: val} = Capply %t2, %a_271, %f_269
+    %t4 {mach_type: int} = Csubi %t3, %t1
+    %t5 {mach_type: int} = Caddi %t4, 1
+    ret %t5
+}

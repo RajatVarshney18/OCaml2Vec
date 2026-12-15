@@ -1,0 +1,4 @@
+static &camlExample__4: header=4087n; fields=[@caml_curry2, 144115188075855879n, @camlExample__map_267]
+static &camlExample__3: header=3063n; fields=[@camlExample__sum_272, 72057594037927941n]
+static &camlExample__2: header=4087n; fields=[@caml_curry2, 144115188075855879n, @camlExample__add_276]
+static &camlExample__1: header=4087n; fields=[@caml_curry2, 144115188075855879n, @camlExample__compute_280]

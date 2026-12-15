@@ -1,0 +1,46 @@
+Typedtree module Example (inspection only)
+Tstr_type type 'a item = Empty | Item of 'a
+Tstr_value Nonrecursive
+  Tpat_var get_270 : 'a -> 'a item -> 'a
+    Texp_function parameter d_272 : 'a -> 'a item -> 'a
+      Tpat_var d_272 : 'a
+      Texp_function parameter param_274 : 'a item -> 'a
+        Tpat_construct Empty
+        Texp_ident d : 'a
+        Tpat_construct Item
+          Tpat_var x_273 : 'a
+        Texp_ident x : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_275 : int -> int -> int
+    Texp_function parameter x_277 : int -> int -> int
+      Tpat_var x_277 : int
+      Texp_function parameter y_278 : int -> int
+        Tpat_var y_278 : int
+        Texp_let Nonrecursive : int
+          Tpat_var a_279 : int
+            Texp_apply : int
+              Texp_ident get : int -> int item -> int
+              Texp_ident x : int
+              Texp_ifthenelse : int item
+                Texp_apply : bool
+                  Texp_ident Stdlib.< : int -> int -> bool
+                  Texp_ident y : int
+                  Texp_constant 0 : int
+                Texp_construct Empty : int item
+                Texp_construct Item : int item
+                  Texp_ident y : int
+          body:
+            Texp_apply : int
+              Texp_ident Stdlib.- : int -> int -> int
+              Texp_ident a : int
+              Texp_apply : int
+                Texp_ident Stdlib.fst : int * int -> int
+                Texp_apply : int * int
+                  Texp_ident get : int * int -> (int * int) item -> int * int
+                  Texp_tuple : int * int
+                    Texp_ident x : int
+                    Texp_ident y : int
+                  Texp_construct Item : (int * int) item
+                    Texp_tuple : int * int
+                      Texp_ident y : int
+                      Texp_ident x : int

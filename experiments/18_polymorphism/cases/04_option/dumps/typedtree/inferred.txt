@@ -1,0 +1,2 @@
+val default : 'a -> 'a option -> 'a
+val compute : int -> int -> int

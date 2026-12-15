@@ -72,6 +72,9 @@ let create phrases =
     let count=List.length f.fun_args in
     require(count=n || count=n+1) "callee parameter mismatch";
     call f.fun_name (if count=n then actuals else args) in
-  let outcome run=try "ok:"^string_of_int(untag(run())) with
+  let outcome run=try
+    let value=run() in
+    require(Int64.logand value 1L=1L) "expected a tagged integer result";
+    "ok:"^string_of_int(untag value) with
     Raised 16777216L -> "raise:Exit" in
   heap,symbol,memory,dispatch,outcome,allocations

@@ -437,3 +437,12 @@ keep startenv 2. Indirect Capply accepts one or more arguments plus the final
 environment. Lower the compiler's helper bodies through existing operations,
 branch joins and exception edges. Preserve specialized wrappers even when they
 retain an unused original closure field.
+
+## Experiments 17 and 18 — higher-order functions and polymorphism
+
+Pass callback values through ordinary operands, captures and heap fields.
+Lower each code-field load and Capply exactly as emitted, including repeated
+loads, explicit environment operands and exception edges. For a generic
+identity Cvar, return the existing parameter. Preserve each caller's actual
+Capply and machine type. No type instantiation rule is needed for these Cmm
+bodies. A generic comparison that emits Cextcall still fails explicitly.

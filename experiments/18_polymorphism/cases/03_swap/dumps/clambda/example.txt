@@ -1,0 +1,26 @@
+
+clambda:
+(seq
+  (let
+    (swap/267
+       (closure 
+         (fun camlExample__swap_267 1  p/269
+           (makeblock 0 (field 1 p/269) (field 0 p/269))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) swap/267))
+  (let
+    (compute/272
+       (closure 
+         (fun camlExample__compute_272:int 2  x/274[int] y/275[int]
+           (let
+             (*match*/291
+                (apply* camlExample__swap_267 
+                  (makeblock 0 (int,int) x/274 (< x/274 y/275)))
+              *match*/287
+                (apply* camlExample__swap_267 
+                  (makeblock 0 (*,int) (makeblock 0 (int,int) x/274 y/275)
+                    y/275)))
+             (if (field 0 *match*/291)
+               (- (field 1 *match*/291) (field 0 *match*/287))
+               (field 1 (field 1 *match*/287))))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/272))
+  0)

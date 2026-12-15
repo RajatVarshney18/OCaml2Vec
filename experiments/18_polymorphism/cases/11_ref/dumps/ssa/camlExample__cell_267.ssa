@@ -1,0 +1,5 @@
+define @camlExample__cell_267(%x_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 1024, %x_269
+    ret %t0
+}

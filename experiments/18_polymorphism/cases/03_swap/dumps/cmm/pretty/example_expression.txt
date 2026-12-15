@@ -1,0 +1,63 @@
+Clet (*match*/291,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__swap_267", dbg);
+     Cop (Calloc,
+       [Cconst_natint (2048n, dbg);
+        Cvar x/274;
+        Cop (Caddi,
+          [Cop (Clsl,
+             [Cop (Ccmpi Clt,
+                [Cvar x/274; Cvar y/275],
+                dbg);
+              Cconst_int (1, dbg)],
+             dbg);
+           Cconst_int (1, dbg)],
+          dbg)],
+       dbg)],
+    dbg),
+  Clet (*match*/287,
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__swap_267", dbg);
+       Cop (Calloc,
+         [Cconst_natint (2048n, dbg);
+          Cop (Calloc,
+            [Cconst_natint (2048n, dbg);
+             Cvar x/274;
+             Cvar y/275],
+            dbg);
+          Cvar y/275],
+         dbg)],
+      dbg),
+    Cifthenelse (
+      Cop (Ccmpi Cne,
+        [Cop (Cload (Word_val, Mutable),
+           [Cvar *match*/291],
+           dbg);
+         Cconst_int (1, dbg)],
+        dbg),
+      dbg,
+      Cop (Caddi,
+        [Cop (Csubi,
+           [Cop (Cload (Word_val, Mutable),
+              [Cop (Cadda,
+                 [Cvar *match*/291; Cconst_int (8, dbg)],
+                 dbg)],
+              dbg);
+            Cop (Cload (Word_val, Mutable),
+              [Cvar *match*/287],
+              dbg)],
+           dbg);
+         Cconst_int (1, dbg)],
+        dbg),
+      dbg,
+      Cop (Cload (Word_val, Mutable),
+        [Cop (Cadda,
+           [Cop (Cload (Word_val, Mutable),
+              [Cop (Cadda,
+                 [Cvar *match*/287; Cconst_int (8, dbg)],
+                 dbg)],
+              dbg);
+            Cconst_int (8, dbg)],
+           dbg)],
+        dbg),
+      dbg)))

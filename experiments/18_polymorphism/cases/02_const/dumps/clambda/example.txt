@@ -1,0 +1,17 @@
+
+clambda:
+(seq
+  (let
+    (const/267
+       (closure  (fun camlExample__const_267 2  x/269 param/270 x/269) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) const/267))
+  (let
+    (compute/271
+       (closure 
+         (fun camlExample__compute_271:int 2  x/273[int] y/274[int]
+           (if (apply* camlExample__const_267  (< x/273 y/274) x/273)
+             (apply* camlExample__const_267  x/273
+               (makeblock 0 (int,int) x/273 y/274))
+             y/274)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/271))
+  0)

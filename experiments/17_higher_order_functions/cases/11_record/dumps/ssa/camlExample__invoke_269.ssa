@@ -1,0 +1,7 @@
+define @camlExample__invoke_269(%op_271 {mach_type: val}, %x_272 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %op_271
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t2 {mach_type: val} = Capply %t1, %x_272, %t0
+    ret %t2
+}

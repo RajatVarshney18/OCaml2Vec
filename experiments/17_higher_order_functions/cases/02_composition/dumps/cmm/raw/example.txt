@@ -1,0 +1,77 @@
+
+cmm:
+(data)
+(data
+ int 3063
+ "camlExample__4":
+ addr "camlExample__fun_294"
+ int 72057594037927941)
+(data
+ int 4087
+ "camlExample__3":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__apply_267")
+(data
+ int 4087
+ "camlExample__2":
+ addr "caml_curry3"
+ int 216172782113783815
+ addr "camlExample__compose_271")
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_278")
+(data int 3840 global "camlExample" "camlExample": int 1 int 1 int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,25-34} camlExample__apply_267 (f/269: val x/270: val)
+ (app{example.ml:1,31-34} (load_mut val f/269) x/270 f/269 val))
+
+(function{example.ml:2,39-50} camlExample__compose_271
+     (f/273: val g/274: val z/277: val)
+ (app{example.ml:2,43-50} (load_mut val f/273)
+   (app{example.ml:2,45-50} (load_mut val g/274) z/277 g/274 val) f/273 val))
+
+(function{example.ml:3,12-84} camlExample__compute_278
+     (x/280: val y/281: val)
+ (let
+   h/282
+     (let
+       (arg/297 "camlExample__4"
+        arg/296
+          (alloc{example.ml:4,18-34} 3319 "camlExample__fun_291"
+            72057594037927941 x/280)
+        funct/299 (load_mut val (+a "camlExample" 8)))
+       (alloc{example.ml:4,10-51} 5367 "camlExample__fun_300"
+         72057594037927941 arg/296 arg/297 funct/299))
+   (app{example.ml:5,2-11} "camlExample__apply_267" h/282 y/281 val)))
+
+(function{example.ml:4,18-34} camlExample__fun_291 (a/283: val env/293: val)
+ (+ (+ a/283 (load val (+a env/293 16))) -1))
+
+(function{example.ml:4,10-51} camlExample__fun_300
+     (arg/298: val env/304: val)
+ (let (g/305 (load val (+a env/304 24)) f/306 (load val (+a env/304 16)))
+   (app{example.ml:2,43-50} (load_mut val f/306)
+     (app{example.ml:2,45-50} (load_mut val g/305) arg/298 g/305 val) f/306
+     val)))
+
+(function{example.ml:4,35-51} camlExample__fun_294 (b/284: val)
+ (+ (+ b/284 b/284) -1))
+
+(function camlExample__entry ()
+ (let apply/267 "camlExample__3"
+   (store val(root-init) "camlExample" apply/267))
+ (let compose/271 "camlExample__2"
+   (store val(root-init) (+a "camlExample" 8) compose/271))
+ (let compute/278 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 16) compute/278))
+ 1)
+
+(data)

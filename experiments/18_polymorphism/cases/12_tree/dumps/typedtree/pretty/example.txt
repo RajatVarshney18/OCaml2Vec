@@ -1,0 +1,52 @@
+Typedtree module Example (inspection only)
+Tstr_type type 'a tree = Leaf of 'a | Node of 'a tree * 'a tree
+Tstr_value Recursive
+  Tpat_var count_270 : 'a tree -> int
+    Texp_function parameter param_273 : 'a tree -> int
+      Tpat_construct Leaf
+        Tpat_any : 'a
+      Texp_constant 1 : int
+      Tpat_construct Node
+        Tpat_var l_271 : 'a tree
+        Tpat_var r_272 : 'a tree
+      Texp_apply : int
+        Texp_ident Stdlib.+ : int -> int -> int
+        Texp_apply : int
+          Texp_ident count : 'a tree -> int
+          Texp_ident l : 'a tree
+        Texp_apply : int
+          Texp_ident count : 'a tree -> int
+          Texp_ident r : 'a tree
+Tstr_value Nonrecursive
+  Tpat_var compute_274 : int -> int -> int
+    Texp_function parameter x_276 : int -> int -> int
+      Tpat_alias x_276 : int
+        Tpat_any : int
+      Texp_function parameter y_277 : int -> int
+        Tpat_var y_277 : int
+        Texp_let Nonrecursive : int
+          Tpat_var t_278 : int tree
+            Texp_ifthenelse : int tree
+              Texp_apply : bool
+                Texp_ident Stdlib.< : int -> int -> bool
+                Texp_ident x : int
+                Texp_ident y : int
+              Texp_construct Leaf : int tree
+                Texp_ident x : int
+              Texp_construct Node : int tree
+                Texp_construct Leaf : int tree
+                  Texp_ident x : int
+                Texp_construct Leaf : int tree
+                  Texp_ident y : int
+          body:
+            Texp_apply : int
+              Texp_ident Stdlib.+ : int -> int -> int
+              Texp_apply : int
+                Texp_ident count : int tree -> int
+                Texp_ident t : int tree
+              Texp_apply : int
+                Texp_ident count : (int * int) tree -> int
+                Texp_construct Leaf : (int * int) tree
+                  Texp_tuple : int * int
+                    Texp_ident x : int
+                    Texp_ident y : int

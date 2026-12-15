@@ -1,0 +1,11 @@
+define @camlExample__compute_276(%x_278 {mach_type: val}, %y_279 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Csubi %x_278, %y_279
+    %t1 {mach_type: int} = Caddi %t0, 1
+    %t2 {mach_type: val} = Calloc 2048, %t1, 1
+    %t3 {mach_type: val} = Calloc 2048, %y_279, %t2
+    %t4 {mach_type: val} = Calloc 2048, %x_278, %t3
+    %t5 {mach_type: val} = Capply @camlExample__filter_267, &camlExample__4, %t4
+    %t6 {mach_type: val} = Capply @camlExample__sum_272, %t5
+    ret %t6
+}

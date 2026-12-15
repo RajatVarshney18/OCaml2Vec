@@ -1,0 +1,27 @@
+Clet (pairs/280,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__map_267", dbg);
+     Cop (Calloc,
+       [Cconst_natint (3319n, dbg);
+        Cconst_symbol ("camlExample__fun_291", dbg);
+        Cconst_natint (72057594037927941n, dbg);
+        Cvar y/279],
+       dbg);
+     Cop (Calloc,
+       [Cconst_natint (2048n, dbg);
+        Cvar x/278;
+        Cop (Calloc,
+          [Cconst_natint (2048n, dbg);
+           Cvar y/279;
+           Cconst_int (1, dbg)],
+          dbg)],
+       dbg)],
+    dbg),
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__sum_272", dbg);
+     Cop (Capply val,
+       [Cconst_symbol ("camlExample__map_267", dbg);
+        Cconst_symbol ("camlExample__4", dbg);
+        Cvar pairs/280],
+       dbg)],
+    dbg))

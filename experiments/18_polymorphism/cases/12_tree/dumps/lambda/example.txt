@@ -1,0 +1,23 @@
+(seq
+  (letrec
+    (count/270
+       (function param/273 : int
+         (switch* param/273
+          case tag 0: 1
+          case tag 1:
+           (+ (apply count/270 (field 0 param/273))
+             (apply count/270 (field 1 param/273))))))
+    (setfield_ptr(root-init) 0 (global Example!) count/270))
+  (let
+    (compute/274 =
+       (function x/276[int] y/277[int] : int
+         (let
+           (t/278 =
+              (if (< x/276 y/277) (makeblock 0 (int) x/276)
+                (makeblock 1 (makeblock 0 (int) x/276)
+                  (makeblock 0 (int) y/277))))
+           (+ (apply (field 0 (global Example!)) t/278)
+             (apply (field 0 (global Example!))
+               (makeblock 0 (makeblock 0 (int,int) x/276 y/277)))))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/274))
+  0)

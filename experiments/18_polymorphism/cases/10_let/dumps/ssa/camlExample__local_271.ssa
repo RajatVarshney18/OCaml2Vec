@@ -1,0 +1,4 @@
+define @camlExample__local_271(%z_273 {mach_type: val}) -> {mach_type: val} {
+entry:
+    ret %z_273
+}

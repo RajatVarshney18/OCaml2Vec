@@ -1,0 +1,13 @@
+Cop (Capply val,
+  [Cconst_symbol ("camlExample__invoke_269", dbg);
+   Cop (Calloc,
+     [Cconst_natint (1024n, dbg);
+      Cop (Calloc,
+        [Cconst_natint (3319n, dbg);
+         Cconst_symbol ("camlExample__fun_284", dbg);
+         Cconst_natint (72057594037927941n, dbg);
+         Cvar x/275],
+        dbg)],
+     dbg);
+   Cvar y/276],
+  dbg)

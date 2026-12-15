@@ -1,0 +1,61 @@
+*** Linearized code
+camlExample__test_269: {example.ml:3,24-80}
+  prologue
+  L100:
+  spilled-ops/44[s0] := ops/29[%rax] (spill)
+  spilled-x/43[s1] := x/30[%rbx] (spill)
+  fun/32[%rsi] := val mut[ops/29[%rax]] {example.ml:4,10-17}
+  {x/30[%rbx]* y/31[%rdi]* fun/32[%rsi]* spilled-x/43[s1]*
+   spilled-ops/44[s0]*}
+  V/33[%rax] := alloc 24 {example.ml:4,18-23}
+  [V/33[%rax] + -8] := 2048 (init)
+  val[V/33[%rax]] := x/30[%rbx] (init)
+  val[V/33[%rax] + 8] := y/31[%rdi] (init)
+  V/34[%rdi] := val mut[fun/32[%rsi]] {example.ml:4,10-23}
+  R/1[%rbx] := fun/32[%rsi]
+  {spilled-x/43[s1]* spilled-ops/44[s0]*}
+  R/0[%rax] := call V/34[%rdi] R/0[%rax] R/1[%rbx] {example.ml:4,10-23}
+  V/36[%rax] := val mut[p/35[%rax] + 8] {example.ml:5,14-19}
+  V/42[s2] := V/36[%rax] (spill)
+  ops/45[%rax] := spilled-ops/44[s0] (reload)
+  fun/37[%rbx] := val mut[ops/45[%rax]] {example.ml:5,2-9}
+  V/38[%rdi] := val mut[fun/37[%rbx]] {example.ml:5,2-11}
+  x/46[%rax] := spilled-x/43[s1] (reload)
+  {V/42[s2]*}
+  R/0[%rax] := call V/38[%rdi] R/0[%rax] R/1[%rbx] {example.ml:5,2-11}
+  V/47[%rbx] := V/42[s2] (reload)
+  I/40[%rax] := I/40[%rax] - V/47[%rbx] {example.ml:5,2-19}
+  I/41[%rax] := I/41[%rax] + 1 {example.ml:5,2-19}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__fun_286: {example.ml:7,31-43}
+  L106:
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_275: {example.ml:7,12-49}
+  prologue
+  L107:
+  x/29[%rsi] := R/0[%rax]
+  y/30[%rdi] := R/1[%rbx]
+  {x/29[%rsi]* y/30[%rdi]*}
+  V/31[%rax] := alloc 16 {example.ml:7,23-45}
+  [V/31[%rax] + -8] := 1024 (init)
+  I/32[%rbx] := "camlExample__3"
+  val[V/31[%rax]] := I/32[%rbx] (init)
+  R/1[%rbx] := x/29[%rsi]
+  tailcall "camlExample__test_269" R/0[%rax] R/1[%rbx] R/2[%rdi] {example.ml:7,18-49}
+  
+*** Linearized code
+camlExample__entry:
+  L111:
+  test/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := test/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

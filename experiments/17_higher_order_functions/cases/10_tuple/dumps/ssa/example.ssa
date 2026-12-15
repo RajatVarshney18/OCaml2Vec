@@ -1,0 +1,8 @@
+define @camlExample__compute_273(%x_275 {mach_type: val}, %y_276 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 3319, @camlExample__fun_288, 72057594037927941, %y_276
+    %t1 {mach_type: val} = Calloc 3319, @camlExample__fun_285, 72057594037927941, %x_275
+    %t2 {mach_type: val} = Calloc 2048, %t1, %t0
+    %t3 {mach_type: val} = Capply @camlExample__run_267, %t2, %x_275
+    ret %t3
+}

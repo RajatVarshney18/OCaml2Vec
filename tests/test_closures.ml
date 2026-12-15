@@ -5,15 +5,17 @@ let () =
   let case=Sys.argv.(1) in
   let phrases=Cmm_extract.from_file ~source_file:"example.ml" ~output_prefix:"dumps/compiled/extracted/example" in
   require(Format.asprintf "%a" Cmm_extract.print_phrases phrases=read_file "dumps/cmm/raw/example.txt") "stock Cmm mismatch";
-  let partial=String.starts_with ~prefix:"partial_" case in
+  let higher=String.starts_with ~prefix:"hof_" case in
+  let poly=String.starts_with ~prefix:"poly_" case in
+  let include_helpers=higher || poly || String.starts_with ~prefix:"partial_" case in
   let helpers=Cmm_extract.application_helpers () in
   let phrases=phrases @ helpers in
-  if partial then begin
+  if include_helpers then begin
     let out=open_out "dumps/cmm/raw/helpers.txt" in
     output_string out (Format.asprintf "%a" Cmm_extract.print_phrases helpers);close_out out
   end;
-  let functions=List.filter_map(function Cmm.Cfunction f when f.fun_args<>[] && (partial || not(String.starts_with ~prefix:"caml_" f.fun_name))->Some f|_->None) phrases in
-  let statics=List.filter(fun (s:Cmm_closure.static)->partial || s.direct=None)(Cmm_closure.statics phrases) in
+  let functions=List.filter_map(function Cmm.Cfunction f when f.fun_args<>[] && (include_helpers || not(String.starts_with ~prefix:"caml_" f.fun_name))->Some f|_->None) phrases in
+  let statics=List.filter(fun (s:Cmm_closure.static)->include_helpers || s.direct=None)(Cmm_closure.statics phrases) in
   let irs=List.map (Cmm_to_ssa.lower ~code_symbols:(Cmm_closure.code_symbols phrases)
     ~data_symbols:(Cmm_extract.exception_data_symbols() @ Cmm_closure.data_symbols phrases)) functions in
   let targets=List.concat_map(fun(s:Cmm_closure.static)->s.code::Option.to_list s.direct)statics @
@@ -22,8 +24,12 @@ let () =
       | Cmm.Calloc,_::Ssa.Symbol(code,_)::_::Symbol(direct,_)::_->[code;direct]
       | Cmm.Calloc,_::Ssa.Symbol(name,_)::_->[name]
       | _->[])b.instructions)(Ssa.all_blocks ir))irs in
-  Ssa_program.check_closed ~indirect_targets:targets irs;
-  List.iter(fun(s:Cmm_closure.static)->require(List.exists(fun f->f.Cmm.fun_name=s.code) functions) "unresolved static closure code")statics;
+  Ssa_program.check_closed ~statics ~indirect_targets:targets irs;
+  if case="hof_main" then begin
+    let missing={ (List.hd statics) with code="missing_callback" } in
+    reject "unresolved static callback" (fun () ->
+      Ssa_program.check_closed ~statics:[missing] ~indirect_targets:targets irs)
+  end;
   let ch=open_out "dumps/ssa/static_closures.txt" in
   List.iter(fun s->output_string ch (Format.asprintf "%a" Cmm_closure.print_static s))statics;close_out ch;
   let entry_name="compute" in
@@ -70,6 +76,7 @@ let () =
   List.iter(fun(x,y)->Printf.fprintf out "%d %d\n" x y) pairs;close_out out;
   require(Sys.command "./dumps/compiled/native < dumps/validation/inputs.txt > dumps/validation/native.txt"=0) "native failure";
   let native=open_in "dumps/validation/native.txt" in
+  let callback_count=ref 0 in
   let executed=Hashtbl.create 16 in
   List.iter(fun(x,y)->
     let expected=input_line native in
@@ -77,25 +84,53 @@ let () =
     let tc=ref [] and ts=ref [] in
     let op trace name path=trace:=(name,path,None):: !trace in
     let branch trace name path taken=trace:=(name,path,Some taken):: !trace in
+    let callbacks=ref 0 in
+    let id_inputs=ref [] in
     let rec cmm name args=cmm_eval ~symbol:sc ~memory:mc ~call:cmm ~indirect:(dc cmm)
       ~on_operation:(op tc name) ~on_branch:(branch tc name)
       (List.find(fun f->f.Cmm.fun_name=name)functions)args in
-    let rec ssa name args=Hashtbl.replace executed name ();ssa_eval ~symbol:ss ~memory:ms ~call:ssa ~indirect:(ds ssa)
+    let rec ssa name args=Hashtbl.replace executed name ();
+      let result=ssa_eval ~symbol:ss ~memory:ms ~call:ssa ~indirect:(fun target args -> incr callbacks; ds ssa target args)
       ~on_operation:(op ts name) ~on_branch:(branch ts name)
       (List.find(fun f->f.Ssa.symbol=name)irs)args in
+      if case="poly_main" && String.starts_with ~prefix:"camlExample__id_" name then begin
+        require(args=[result]) "identity changed the original word";
+        id_inputs:=result:: !id_inputs
+      end;
+      result in
     let vc=oc(fun()->cmm entry.symbol [tag x;tag y]) and vs=os(fun()->ssa entry.symbol [tag x;tag y]) in
     require(vc=expected && vs=expected) (Printf.sprintf "closure native mismatch %s x=%d y=%d native=%s cmm=%s ssa=%s" case x y expected vc vs);
+    if case="poly_main" then begin
+      match !id_inputs with
+      | [pair;word] ->
+          require(word=tag x && Hashtbl.find hs.sizes pair=2 &&
+            Hashtbl.find hs.words pair=tag x && Hashtbl.find hs.words (Int64.add pair 8L)=tag y)
+            "identity must preserve the integer and the original pair"
+      | _ -> failwith "expected two calls to the shared identity body"
+    end;
+    callback_count:= !callback_count + !callbacks;
+    if higher then begin
+      let count=match case with
+        | "hof_main" | "hof_04_multiple" | "hof_09_fold_left"
+        | "hof_10_tuple" | "hof_12_list" | "hof_13_partial_map" | "hof_14_mutation" -> 2
+        | "hof_07_map" -> if x<0 then 0 else 3
+        | "hof_08_filter" | "hof_02_composition" -> 3
+        | _ -> 1 in
+      require(!callbacks=count)(Printf.sprintf "%s expected %d indirect calls, saw %d" case count !callbacks)
+    end;
     require(!tc= !ts) "closure operation/branch trace mismatch";
     let expected_allocations=match case with
       | "09_static" | "partial_13_apply_three" -> 0
       | "partial_11_argument_raise" when x < 0 -> 0
       | "02_two_instances" | "08_nested" | "partial_04_staged" | "partial_14_underapply_two" -> 2
       | _ -> 1 in
-    require(!ac= !ass && !ac=expected_allocations) "unexpected dynamic closure allocation count";
+    require(!ac= !ass && (higher || poly || !ac=expected_allocations)) "unexpected dynamic closure allocation count";
     require(Hashtbl.length hc.words=Hashtbl.length hs.words) "heap size mismatch";
     Hashtbl.iter(fun address word->require(Hashtbl.find hs.words address=word) "heap contents mismatch") hc.words) pairs;
   require(try ignore(input_line native);false with End_of_file->true) "extra native output";close_in native;
-  if partial then begin
+  if include_helpers then begin
+    if case="poly_main" then print_endline "Identity preserved 1100 tagged integers and 1100 original pair pointers.";
+    if higher || poly then Printf.printf "Indirect calls executed in SSA: %d\n" !callback_count;
     let ran=Hashtbl.fold(fun name () names->name::names)executed [] |> List.sort compare in
     Printf.printf "Executed functions: %s\n" (String.concat ", " ran);
     List.iter(fun name->require(Hashtbl.mem executed name)("helper not exercised: "^name))

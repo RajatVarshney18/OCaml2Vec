@@ -1,0 +1,17 @@
+
+clambda:
+(seq
+  (let
+    (identity/267 (closure  (fun camlExample__identity_267 1  a/269 a/269) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) identity/267))
+  (let
+    (compute/270
+       (closure 
+         (fun camlExample__compute_270:int 2  x/272[int] y/273[int]
+           (let
+             (a/274
+                (apply* camlExample__identity_267  (makeblock 0 (int) x/272)))
+             (if (isint a/274) y/273
+               (- (field 0 a/274) (apply* camlExample__identity_267  y/273))))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/270))
+  0)

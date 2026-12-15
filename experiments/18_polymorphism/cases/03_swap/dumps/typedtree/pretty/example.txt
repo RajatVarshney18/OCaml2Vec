@@ -1,0 +1,54 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var swap_267 : 'a * 'b -> 'b * 'a
+    Texp_function parameter p_269 : 'a * 'b -> 'b * 'a
+      Tpat_var p_269 : 'a * 'b
+      Texp_let Nonrecursive : 'a * 'b
+        Tpat_tuple
+          Tpat_var a_270 : 'a
+          Tpat_var b_271 : 'a
+          Texp_ident p : 'a * 'b
+        body:
+          Texp_tuple : 'a * 'b
+            Texp_ident b : 'a
+            Texp_ident a : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_272 : int -> int -> int
+    Texp_function parameter x_274 : int -> int -> int
+      Tpat_var x_274 : int
+      Texp_function parameter y_275 : int -> int
+        Tpat_var y_275 : int
+        Texp_let Nonrecursive : int
+          Tpat_tuple
+            Tpat_var flag_276 : bool
+            Tpat_var a_277 : int
+            Texp_apply : bool * int
+              Texp_ident swap : int * bool -> bool * int
+              Texp_tuple : int * bool
+                Texp_ident x : int
+                Texp_apply : bool
+                  Texp_ident Stdlib.< : int -> int -> bool
+                  Texp_ident x : int
+                  Texp_ident y : int
+          body:
+            Texp_let Nonrecursive : int
+              Tpat_tuple
+                Tpat_var b_278 : int
+                Tpat_var pair_279 : int * int
+                Texp_apply : int * (int * int)
+                  Texp_ident swap : (int * int) * int -> int * (int * int)
+                  Texp_tuple : (int * int) * int
+                    Texp_tuple : int * int
+                      Texp_ident x : int
+                      Texp_ident y : int
+                    Texp_ident y : int
+              body:
+                Texp_ifthenelse : int
+                  Texp_ident flag : bool
+                  Texp_apply : int
+                    Texp_ident Stdlib.- : int -> int -> int
+                    Texp_ident a : int
+                    Texp_ident b : int
+                  Texp_apply : int
+                    Texp_ident Stdlib.snd : int * int -> int
+                    Texp_ident pair : int * int

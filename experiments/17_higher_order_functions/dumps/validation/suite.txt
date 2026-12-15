@@ -1,0 +1,63 @@
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__apply_twice_267, camlExample__compute_274, camlExample__increment_271
+PASS hof_main: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 1100
+Executed functions: camlExample__apply_267, camlExample__compute_274, camlExample__double_271
+PASS hof_01_apply: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 3300
+Executed functions: camlExample__apply_267, camlExample__compute_278, camlExample__fun_291, camlExample__fun_294, camlExample__fun_300
+PASS hof_02_composition: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 1100
+Executed functions: camlExample__apply_267, camlExample__compute_276, camlExample__fun_285, camlExample__make_271
+PASS hof_03_return: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__compare_results_267, camlExample__compute_272, camlExample__fun_282, camlExample__fun_285
+PASS hof_04_multiple: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 1100
+Executed functions: camlExample__apply_267, camlExample__compute_271, camlExample__fun_282, camlExample__fun_285
+PASS hof_05_choice: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 1100
+Executed functions: camlExample__apply_267, camlExample__compute_271, camlExample__fun_280
+PASS hof_06_anonymous: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 1770
+Executed functions: camlExample__compute_276, camlExample__fun_290, camlExample__map_267, camlExample__sum_272
+PASS hof_07_map: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 3300
+Executed functions: camlExample__compute_276, camlExample__filter_267, camlExample__fun_289, camlExample__sum_272
+PASS hof_08_filter: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__compute_273, camlExample__fold_left_267, camlExample__fun_284, caml_apply2
+PASS hof_09_fold_left: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__compute_273, camlExample__fun_285, camlExample__fun_288, camlExample__run_267
+PASS hof_10_tuple: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 1100
+Executed functions: camlExample__compute_273, camlExample__fun_284, camlExample__invoke_269
+PASS hof_11_record: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__compute_272, camlExample__fun_283, camlExample__fun_286, camlExample__pipeline_267
+PASS hof_12_list: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__add_276, camlExample__compute_280, camlExample__fun_297, camlExample__map_267, camlExample__sum_272
+PASS hof_13_partial_map: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__compute_271, camlExample__fun_281, camlExample__twice_267
+PASS hof_14_mutation: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.
+
+Indirect calls executed in SSA: 1100
+Executed functions: camlExample__compute_271, camlExample__fun_281, camlExample__run_267
+PASS hof_15_exception: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.

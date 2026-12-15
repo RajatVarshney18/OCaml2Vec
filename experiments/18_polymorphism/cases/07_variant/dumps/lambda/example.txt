@@ -1,0 +1,20 @@
+(seq
+  (let
+    (get/270 =
+       (function d/272 param/274 never_inline
+         (if (isint param/274) d/272 (field 0 param/274))))
+    (setfield_ptr(root-init) 0 (global Example!) get/270))
+  (let
+    (compute/275 =
+       (function x/277[int] y/278[int] : int
+         (let
+           (a/279 =[int]
+              (apply (field 0 (global Example!)) x/277
+                (if (< y/278 0) 0 (makeblock 0 (int) y/278))))
+           (- a/279
+             (field 0
+               (apply (field 0 (global Example!))
+                 (makeblock 0 (int,int) x/277 y/278)
+                 (makeblock 0 (makeblock 0 (int,int) y/278 x/277))))))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/275))
+  0)

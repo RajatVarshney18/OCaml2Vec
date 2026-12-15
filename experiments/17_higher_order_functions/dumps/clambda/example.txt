@@ -1,0 +1,24 @@
+
+clambda:
+(seq
+  (let
+    (apply_twice/267
+       (closure 
+         (fun camlExample__apply_twice_267 2  f/269 x/270
+           (apply f/269 (apply f/269 x/270))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) apply_twice/267))
+  (let
+    (increment/271
+       (closure 
+         (fun camlExample__increment_271:int 1  x/273[int] (+ x/273 1)) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) increment/271))
+  (let
+    (compute/274
+       (closure 
+         (fun camlExample__compute_274:int 2  x/276[int] y/277[int]
+           (+
+             (apply* camlExample__apply_twice_267 
+               (field 1 (read_symbol camlExample)) x/276)
+             y/277)) ))
+    (setfield_ptr(root-init) 2 (read_symbol camlExample) compute/274))
+  0)

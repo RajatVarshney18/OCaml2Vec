@@ -1,0 +1,3 @@
+Indirect calls executed in SSA: 2200
+Executed functions: camlExample__apply_twice_267, camlExample__compute_274, camlExample__increment_271
+PASS hof_main: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.

@@ -367,3 +367,12 @@ future work. No semantic enrichment or embeddings. Stopped for researcher review
 files reproduced unchanged. The former binary boundary is covered in case 12.
 Mutually recursive infix closures and tupled application remain outside scope.
 Stopped after this milestone for review.
+
+## Experiments 17 and 18 — higher-order functions and polymorphism
+
+2026-12-15. Higher-order functions passed 17,600 comparisons across 16
+programs. Polymorphism passed 16,500 across 15 programs. The cumulative
+native comparison count is 235,754. Dune build and the forced full test
+suite passed. Static callback validation now checks entry arity. Two boundary
+checks cover the value restriction and generic comparison. Stopped after
+Experiment 18 before selecting any semantic type mapping strategy.

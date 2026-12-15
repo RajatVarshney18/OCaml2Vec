@@ -1,0 +1,30 @@
+define @camlExample__compute_272(%x_274 {mach_type: val}, %y_275 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_274, %y_275
+    %t1 {mach_type: int} = Clsl %t0, 1
+    %t2 {mach_type: int} = Caddi %t1, 1
+    %t3 {mach_type: val} = Calloc 2048, %x_274, %t2
+    %t4 {mach_type: val} = Capply @camlExample__swap_267, %t3
+    %t5 {mach_type: val} = Calloc 2048, %x_274, %y_275
+    %t6 {mach_type: val} = Calloc 2048, %t5, %y_275
+    %t7 {mach_type: val} = Capply @camlExample__swap_267, %t6
+    %t8 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    %t9 {mach_type: int} = Ccmpi [predicate=Cne] %t8, 1
+    condbr %t9, b1, b2
+b1:
+    %t10 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t7
+    %t11 {mach_type: addr} = Cadda %t4, 8
+    %t12 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t11
+    %t13 {mach_type: int} = Csubi %t12, %t10
+    %t14 {mach_type: int} = Caddi %t13, 1
+    br b3
+b2:
+    %t15 {mach_type: addr} = Cadda %t7, 8
+    %t16 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t15
+    %t17 {mach_type: addr} = Cadda %t16, 8
+    %t18 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t17
+    br b3
+b3:
+    %t19 {mach_type: val} = phi [b1: %t14], [b2: %t18]
+    ret %t19
+}

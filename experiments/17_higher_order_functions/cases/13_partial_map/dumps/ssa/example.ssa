@@ -1,0 +1,11 @@
+define @camlExample__compute_280(%x_282 {mach_type: val}, %y_283 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 2048, %y_283, 1
+    %t1 {mach_type: val} = Calloc 2048, %x_282, %t0
+    %t2 {mach_type: addr} = Cadda &camlExample, 16
+    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t2
+    %t4 {mach_type: val} = Calloc 4343, @camlExample__fun_297, 72057594037927941, %x_282, %t3
+    %t5 {mach_type: val} = Capply @camlExample__map_267, %t4, %t1
+    %t6 {mach_type: val} = Capply @camlExample__sum_272, %t5
+    ret %t6
+}

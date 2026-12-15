@@ -1,0 +1,2 @@
+static &camlExample__2: header=3063n; fields=[@camlExample__swap_267, 72057594037927941n]
+static &camlExample__1: header=4087n; fields=[@caml_curry2, 144115188075855879n, @camlExample__compute_272]

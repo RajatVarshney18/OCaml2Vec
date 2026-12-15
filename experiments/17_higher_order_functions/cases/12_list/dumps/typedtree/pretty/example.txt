@@ -1,0 +1,44 @@
+Typedtree module Example (inspection only)
+Tstr_value Recursive
+  Tpat_var pipeline_267 : ('a -> 'a) list -> 'a -> 'a
+    Texp_function parameter fs_268 : ('a -> 'a) list -> 'a -> 'a
+      Tpat_var fs_268 : ('a -> 'a) list
+      Texp_function parameter x_269 : 'a -> 'a
+        Tpat_var x_269 : 'a
+        Texp_match : 'a
+          Texp_ident fs : ('a -> 'a) list
+          Tpat_construct []
+          Texp_ident x : 'a
+          Tpat_construct ::
+            Tpat_var f_270 : 'a -> 'a
+            Tpat_var rest_271 : ('a -> 'a) list
+          Texp_apply : 'a
+            Texp_ident pipeline : ('a -> 'a) list -> 'a -> 'a
+            Texp_ident rest : ('a -> 'a) list
+            Texp_apply : 'a
+              Texp_ident f : 'a -> 'a
+              Texp_ident x : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_272 : int -> int -> int
+    Texp_function parameter x_274 : int -> int -> int
+      Tpat_var x_274 : int
+      Texp_function parameter y_275 : int -> int
+        Tpat_var y_275 : int
+        Texp_apply : int
+          Texp_ident pipeline : (int -> int) list -> int -> int
+          Texp_construct :: : (int -> int) list
+            Texp_function parameter z_276 : int -> int
+              Tpat_var z_276 : int
+              Texp_apply : int
+                Texp_ident Stdlib.+ : int -> int -> int
+                Texp_ident z : int
+                Texp_ident x : int
+            Texp_construct :: : (int -> int) list
+              Texp_function parameter z_277 : int -> int
+                Tpat_var z_277 : int
+                Texp_apply : int
+                  Texp_ident Stdlib.- : int -> int -> int
+                  Texp_ident z : int
+                  Texp_ident y : int
+              Texp_construct [] : (int -> int) list
+          Texp_ident x : int

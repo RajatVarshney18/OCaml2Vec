@@ -1,0 +1,13 @@
+(seq
+  (let
+    (invoke/269 =
+       (function op/271 x/272[int] never_inline : int
+         (apply (field 0 op/271) x/272)))
+    (setfield_ptr(root-init) 0 (global Example!) invoke/269))
+  (let
+    (compute/273 =
+       (function x/275[int] y/276[int] : int
+         (apply (field 0 (global Example!))
+           (makeblock 0 (function z/277[int] : int (- x/275 z/277))) y/276)))
+    (setfield_ptr(root-init) 1 (global Example!) compute/273))
+  0)

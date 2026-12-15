@@ -1,0 +1,8 @@
+define @camlExample__swap_267(%p_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %p_269
+    %t1 {mach_type: addr} = Cadda %p_269, 8
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: val} = Calloc 2048, %t2, %t0
+    ret %t3
+}

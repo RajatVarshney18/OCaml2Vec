@@ -1,0 +1,8 @@
+define @camlExample__compose_271(%f_273 {mach_type: val}, %g_274 {mach_type: val}, %z_277 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %g_274
+    %t1 {mach_type: val} = Capply %t0, %z_277, %g_274
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %f_273
+    %t3 {mach_type: val} = Capply %t2, %t1, %f_273
+    ret %t3
+}

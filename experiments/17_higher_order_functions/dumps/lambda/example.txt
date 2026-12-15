@@ -1,0 +1,16 @@
+(seq
+  (let
+    (apply_twice/267 =
+       (function f/269 x/270 never_inline (apply f/269 (apply f/269 x/270))))
+    (setfield_ptr(root-init) 0 (global Example!) apply_twice/267))
+  (let (increment/271 = (function x/273[int] : int (+ x/273 1)))
+    (setfield_ptr(root-init) 1 (global Example!) increment/271))
+  (let
+    (compute/274 =
+       (function x/276[int] y/277[int] : int
+         (+
+           (apply (field 0 (global Example!)) (field 1 (global Example!))
+             x/276)
+           y/277)))
+    (setfield_ptr(root-init) 2 (global Example!) compute/274))
+  0)

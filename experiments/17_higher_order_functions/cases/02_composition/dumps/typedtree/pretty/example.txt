@@ -1,0 +1,54 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var apply_267 : ('a -> 'b) -> 'a -> 'b
+    Texp_function parameter f_269 : ('a -> 'b) -> 'a -> 'b
+      Tpat_var f_269 : 'a -> 'b
+      Texp_function parameter x_270 : 'a -> 'b
+        Tpat_var x_270 : 'a
+        Texp_apply : 'a
+          Texp_ident f : 'a -> 'b
+          Texp_ident x : 'a
+Tstr_value Nonrecursive
+  Tpat_var compose_271 : ('a -> 'b) -> ('c -> 'a) -> 'c -> 'b
+    Texp_function parameter f_273 : ('a -> 'b) -> ('c -> 'a) -> 'c -> 'b
+      Tpat_var f_273 : 'a -> 'b
+      Texp_function parameter g_274 : ('a -> 'b) -> 'a -> 'c
+        Tpat_var g_274 : 'a -> 'b
+        Texp_let Nonrecursive : 'a -> 'b
+          Tpat_var h_275 : 'a -> 'b
+            Texp_function parameter z_277 : 'a -> 'b
+              Tpat_var z_277 : 'a
+              Texp_apply : 'a
+                Texp_ident f : 'a -> 'b
+                Texp_apply : 'a
+                  Texp_ident g : 'a -> 'b
+                  Texp_ident z : 'a
+          body:
+            Texp_ident h : 'a -> 'b
+Tstr_value Nonrecursive
+  Tpat_var compute_278 : int -> int -> int
+    Texp_function parameter x_280 : int -> int -> int
+      Tpat_var x_280 : int
+      Texp_function parameter y_281 : int -> int
+        Tpat_var y_281 : int
+        Texp_let Nonrecursive : int
+          Tpat_var h_282 : int -> int
+            Texp_apply : int -> int
+              Texp_ident compose : (int -> int) -> (int -> int) -> int -> int
+              Texp_function parameter a_283 : int -> int
+                Tpat_var a_283 : int
+                Texp_apply : int
+                  Texp_ident Stdlib.+ : int -> int -> int
+                  Texp_ident a : int
+                  Texp_ident x : int
+              Texp_function parameter b_284 : int -> int
+                Tpat_var b_284 : int
+                Texp_apply : int
+                  Texp_ident Stdlib.+ : int -> int -> int
+                  Texp_ident b : int
+                  Texp_ident b : int
+          body:
+            Texp_apply : int
+              Texp_ident apply : (int -> int) -> int -> int
+              Texp_ident h : int -> int
+              Texp_ident y : int

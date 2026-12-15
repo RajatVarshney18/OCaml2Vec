@@ -1,0 +1,15 @@
+define @camlExample__test_269(%ops_271 {mach_type: val}, %x_272 {mach_type: val}, %y_273 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %ops_271
+    %t1 {mach_type: val} = Calloc 2048, %x_272, %y_273
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t3 {mach_type: val} = Capply %t2, %t1, %t0
+    %t4 {mach_type: addr} = Cadda %t3, 8
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    %t6 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %ops_271
+    %t7 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t6
+    %t8 {mach_type: val} = Capply %t7, %x_272, %t6
+    %t9 {mach_type: int} = Csubi %t8, %t5
+    %t10 {mach_type: int} = Caddi %t9, 1
+    ret %t10
+}

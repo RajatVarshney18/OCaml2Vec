@@ -1,0 +1,6 @@
+define @camlExample__add_276(%a_278 {mach_type: val}, %b_279 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Caddi %a_278, %b_279
+    %t1 {mach_type: int} = Caddi %t0, -1
+    ret %t1
+}

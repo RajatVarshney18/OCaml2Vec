@@ -1,0 +1,25 @@
+Clet (a/274,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__id_267", dbg);
+     Cvar x/272],
+    dbg),
+  Clet (p/275,
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__id_267", dbg);
+       Cop (Calloc,
+         [Cconst_natint (2048n, dbg);
+          Cvar x/272;
+          Cvar y/273],
+         dbg)],
+      dbg),
+    Cop (Caddi,
+      [Cop (Csubi,
+         [Cvar a/274;
+          Cop (Cload (Word_val, Mutable),
+            [Cop (Cadda,
+               [Cvar p/275; Cconst_int (8, dbg)],
+               dbg)],
+            dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg)))

@@ -1,0 +1,2 @@
+val identity : 'a -> 'a
+val compute : int -> int -> int

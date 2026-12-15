@@ -1,0 +1,60 @@
+*** Linearized code
+camlExample__fold_left_267: {example.ml:1,18-86}
+  prologue
+  L101:
+  f/29[%rsi] := R/0[%rax]
+  acc/30[%rax] := R/1[%rbx]
+  {f/29[%rsi]* acc/30[%rax]* param/31[%rdi]*}
+  poll call {example.ml:1,18-86}
+  if param/31[%rdi] & 1 == 0 goto L100
+  reload retaddr
+  return R/0[%rax]
+  L100:
+  spilled-f/36[s0] := f/29[%rsi] (spill)
+  V/32[%rbx] := val mut[param/31[%rdi] + 8] {example.ml:3,4-10}
+  V/35[s1] := V/32[%rbx] (spill)
+  V/33[%rbx] := val mut[param/31[%rdi]] {example.ml:3,4-10}
+  R/2[%rdi] := f/29[%rsi]
+  {V/35[s1]* spilled-f/36[s0]*}
+  R/0[%rax] := call "caml_apply2" R/0[%rax] R/1[%rbx] R/2[%rdi] {example.ml:3,26-35}
+  V/34[%rbx] := R/0[%rax]
+  f/37[%rax] := spilled-f/36[s0] (reload)
+  V/38[%rdi] := V/35[s1] (reload)
+  tailcall "camlExample__fold_left_267" R/0[%rax] R/1[%rbx] R/2[%rdi] {example.ml:3,14-37}
+  
+*** Linearized code
+camlExample__fun_284: {example.ml:5,28-50}
+  L106: {example.ml:5,40-45}
+  I/31[%rax] := I/31[%rax] + a/29[%rax] {example.ml:5,40-45}
+  I/32[%rax] := I/32[%rax] - b/30[%rbx] {example.ml:5,40-49}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_273: {example.ml:5,12-59}
+  prologue {example.ml:5,57-59}
+  L107: {example.ml:5,57-59}
+  {x/29[%rax]* y/30[%rbx]*}
+  V/31[%rsi] := alloc 48 {example.ml:5,57-59}
+  V/31[%rsi] := V/31[%rsi] + 24 {example.ml:5,57-59}
+  [V/31[%rsi] + -8] := 2048 (init)
+  val[V/31[%rsi]] := y/30[%rbx] (init)
+  [V/31[%rsi] + 8] := 1 (init)
+  V/32[%rdi] := V/31[%rsi] + -24 {example.ml:5,53-59}
+  [V/32[%rdi] + -8] := 2048 (init)
+  val[V/32[%rdi]] := x/29[%rax] (init)
+  val[V/32[%rdi] + 8] := V/31[%rsi] (init)
+  I/33[%rbx] := 3
+  I/34[%rax] := "camlExample__3"
+  tailcall "camlExample__fold_left_267" R/0[%rax] R/1[%rbx] R/2[%rdi] {example.ml:5,18-59}
+  
+*** Linearized code
+camlExample__entry:
+  L111:
+  clos/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := clos/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

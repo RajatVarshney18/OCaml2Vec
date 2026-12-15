@@ -1,0 +1,56 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var default_267 : 'a -> 'a option -> 'a
+    Texp_function parameter d_269 : 'a -> 'a option -> 'a
+      Tpat_var d_269 : 'a
+      Texp_function parameter param_271 : 'a option -> 'a
+        Tpat_construct None
+        Texp_ident d : 'a
+        Tpat_construct Some
+          Tpat_var a_270 : 'a
+        Texp_ident a : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_272 : int -> int -> int
+    Texp_function parameter x_274 : int -> int -> int
+      Tpat_var x_274 : int
+      Texp_function parameter y_275 : int -> int
+        Tpat_var y_275 : int
+        Texp_let Nonrecursive : int
+          Tpat_var a_276 : int
+            Texp_apply : int
+              Texp_ident default : int -> int option -> int
+              Texp_ident y : int
+              Texp_ifthenelse : int option
+                Texp_apply : bool
+                  Texp_ident Stdlib.< : int -> int -> bool
+                  Texp_ident x : int
+                  Texp_constant 0 : int
+                Texp_construct None : int option
+                Texp_construct Some : int option
+                  Texp_ident x : int
+          body:
+            Texp_let Nonrecursive : int
+              Tpat_var p_277 : int * int
+                Texp_apply : int * int
+                  Texp_ident default : int * int ->
+                                       (int * int) option -> int * int
+                  Texp_tuple : int * int
+                    Texp_ident x : int
+                    Texp_ident y : int
+                  Texp_ifthenelse : (int * int) option
+                    Texp_apply : bool
+                      Texp_ident Stdlib.< : int -> int -> bool
+                      Texp_ident y : int
+                      Texp_constant 0 : int
+                    Texp_construct None : (int * int) option
+                    Texp_construct Some : (int * int) option
+                      Texp_tuple : int * int
+                        Texp_ident y : int
+                        Texp_ident x : int
+              body:
+                Texp_apply : int
+                  Texp_ident Stdlib.- : int -> int -> int
+                  Texp_ident a : int
+                  Texp_apply : int
+                    Texp_ident Stdlib.fst : int * int -> int
+                    Texp_ident p : int * int

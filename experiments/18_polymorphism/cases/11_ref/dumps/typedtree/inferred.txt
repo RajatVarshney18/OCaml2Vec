@@ -1,0 +1,2 @@
+val cell : 'a -> 'a ref
+val compute : int -> int -> int

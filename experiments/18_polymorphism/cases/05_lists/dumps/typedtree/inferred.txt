@@ -1,0 +1,2 @@
+val head : 'a -> 'a list -> 'a
+val compute : int -> int -> int

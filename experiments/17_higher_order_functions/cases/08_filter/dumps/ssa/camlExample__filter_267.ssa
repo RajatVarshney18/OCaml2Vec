@@ -1,0 +1,28 @@
+define @camlExample__filter_267(%p_268 {mach_type: val}, %param_271 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Cand %param_271, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: addr} = Cadda %param_271, 8
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_271
+    %t4 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %p_268
+    %t5 {mach_type: val} = Capply %t4, %t3, %p_268
+    %t6 {mach_type: int} = Ccmpi [predicate=Cne] %t5, 1
+    condbr %t6, b4, b5
+b3:
+    %t11 {mach_type: val} = phi [b1: 1], [b6: %t10]
+    ret %t11
+b4:
+    %t7 {mach_type: val} = Capply @camlExample__filter_267, %p_268, %t2
+    %t8 {mach_type: val} = Calloc 2048, %t3, %t7
+    br b6
+b5:
+    %t9 {mach_type: val} = Capply @camlExample__filter_267, %p_268, %t2
+    br b6
+b6:
+    %t10 {mach_type: val} = phi [b4: %t8], [b5: %t9]
+    br b3
+}

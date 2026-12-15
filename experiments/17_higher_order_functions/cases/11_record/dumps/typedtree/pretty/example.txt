@@ -1,0 +1,29 @@
+Typedtree module Example (inspection only)
+Tstr_type type operation = { run : int -> int; }
+Tstr_value Nonrecursive
+  Tpat_var invoke_269 : operation -> int -> int
+    Texp_function parameter op_271 : operation -> int -> int
+      Tpat_var op_271 : operation
+      Texp_function parameter x_272 : int -> int
+        Tpat_var x_272 : int
+        Texp_apply : int
+          Texp_field run : int -> int
+            Texp_ident op : operation
+          Texp_ident x : int
+Tstr_value Nonrecursive
+  Tpat_var compute_273 : int -> int -> int
+    Texp_function parameter x_275 : int -> int -> int
+      Tpat_var x_275 : int
+      Texp_function parameter y_276 : int -> int
+        Tpat_var y_276 : int
+        Texp_apply : int
+          Texp_ident invoke : operation -> int -> int
+          Texp_record : operation
+            field run (position 0):
+              Texp_function parameter z_277 : int -> int
+                Tpat_var z_277 : int
+                Texp_apply : int
+                  Texp_ident Stdlib.- : int -> int -> int
+                  Texp_ident x : int
+                  Texp_ident z : int
+          Texp_ident y : int

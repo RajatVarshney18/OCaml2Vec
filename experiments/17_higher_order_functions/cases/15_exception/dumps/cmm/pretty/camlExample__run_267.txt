@@ -1,0 +1,27 @@
+Ctrywith (
+  Cop (Capply val,
+    [Cop (Cload (Word_val, Mutable),
+       [Cvar f/269],
+       dbg);
+     Cvar x/270;
+     Cvar f/269],
+    dbg),
+  exn/278,
+  Cifthenelse (
+    Cop (Ccmpi Ceq,
+      [Cvar exn/278;
+       Cop (Cload (Word_val, Mutable),
+         [Cop (Cadda,
+            [Cconst_symbol ("camlStdlib", dbg);
+             Cconst_int (16, dbg)],
+            dbg)],
+         dbg)],
+      dbg),
+    dbg,
+    Cvar x/270,
+    dbg,
+    Cop (Craise Raise_notrace,
+      [Cvar exn/278],
+      dbg),
+    dbg),
+  dbg)

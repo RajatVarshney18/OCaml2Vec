@@ -1,0 +1,10 @@
+
+cmm:
+(function caml_curry2 (arg/288: val clos/289: val)
+ (alloc 4343 "caml_curry2_1" 72057594037927941 arg/288 clos/289))
+
+(function caml_curry2_1 (arg/290: val clos/291: val)
+ (let clos/292 (load_mut val (+a clos/291 24))
+   (app (load_mut val (+a clos/292 16)) (load_mut val (+a clos/291 16))
+     arg/290 clos/292 val)))
+

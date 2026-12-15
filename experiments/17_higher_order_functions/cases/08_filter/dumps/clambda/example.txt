@@ -1,0 +1,35 @@
+
+clambda:
+(seq
+  (let
+    (clos/285
+       (closure 
+         (fun camlExample__filter_267 2  p/268 param/271
+           (if (isint param/271) 0
+             (let (t/270 (field 1 param/271) h/269 (field 0 param/271))
+               (if (apply p/268 h/269)
+                 (makeblock 0 h/269
+                   (apply* camlExample__filter_267  p/268 t/270))
+                 (apply* camlExample__filter_267  p/268 t/270))))) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) (offset clos/285 0)))
+  (let
+    (clos/287
+       (closure 
+         (fun camlExample__sum_272:int 1  param/275
+           (if (isint param/275) 0
+             (+ (field 0 param/275)
+               (apply* camlExample__sum_272  (field 1 param/275))))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) (offset clos/287 0)))
+  (let
+    (compute/276
+       (closure 
+         (fun camlExample__compute_276:int 2  x/278[int] y/279[int]
+           (apply* camlExample__sum_272 
+             (apply* camlExample__filter_267 
+               (closure 
+                 (fun camlExample__fun_289:int 1  a/280[int] (> a/280 0)) )
+               (makeblock 0 (int,*) x/278
+                 (makeblock 0 (int,*) y/279
+                   (makeblock 0 (int,*) (- x/278 y/279) 0)))))) ))
+    (setfield_ptr(root-init) 2 (read_symbol camlExample) compute/276))
+  0)

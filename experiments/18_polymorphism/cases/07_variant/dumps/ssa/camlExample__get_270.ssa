@@ -1,0 +1,13 @@
+define @camlExample__get_270(%d_272 {mach_type: val}, %param_274 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Cand %param_274, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %param_274
+    br b3
+b3:
+    %t2 {mach_type: val} = phi [b1: %d_272], [b2: %t1]
+    ret %t2
+}

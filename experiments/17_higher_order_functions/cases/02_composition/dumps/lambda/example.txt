@@ -1,0 +1,18 @@
+(seq
+  (let (apply/267 = (function f/269 x/270 never_inline (apply f/269 x/270)))
+    (setfield_ptr(root-init) 0 (global Example!) apply/267))
+  (let
+    (compose/271 =
+       (function f/273 g/274 z/277 (apply f/273 (apply g/274 z/277))))
+    (setfield_ptr(root-init) 1 (global Example!) compose/271))
+  (let
+    (compute/278 =
+       (function x/280[int] y/281[int] : int
+         (let
+           (h/282 =
+              (apply (field 1 (global Example!))
+                (function a/283[int] : int (+ a/283 x/280))
+                (function b/284[int] : int (+ b/284 b/284))))
+           (apply (field 0 (global Example!)) h/282 y/281))))
+    (setfield_ptr(root-init) 2 (global Example!) compute/278))
+  0)

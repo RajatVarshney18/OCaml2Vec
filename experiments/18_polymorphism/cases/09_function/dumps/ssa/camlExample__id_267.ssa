@@ -1,0 +1,4 @@
+define @camlExample__id_267(%x_269 {mach_type: val}) -> {mach_type: val} {
+entry:
+    ret %x_269
+}

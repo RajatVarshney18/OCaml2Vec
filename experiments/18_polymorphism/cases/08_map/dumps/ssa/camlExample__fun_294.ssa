@@ -1,0 +1,9 @@
+define @camlExample__fun_294(%p_282 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: addr} = Cadda %p_282, 8
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %p_282
+    %t3 {mach_type: int} = Csubi %t2, %t1
+    %t4 {mach_type: int} = Caddi %t3, 1
+    ret %t4
+}

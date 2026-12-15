@@ -1,0 +1,3 @@
+let cell = ref None
+let () = cell := Some 42
+let () = cell := Some true

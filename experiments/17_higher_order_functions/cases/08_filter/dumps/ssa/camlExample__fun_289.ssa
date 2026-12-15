@@ -1,0 +1,7 @@
+define @camlExample__fun_289(%a_280 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Cgt] %a_280, 1
+    %t1 {mach_type: int} = Clsl %t0, 1
+    %t2 {mach_type: int} = Caddi %t1, 1
+    ret %t2
+}

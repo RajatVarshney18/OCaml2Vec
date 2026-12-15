@@ -1,0 +1,49 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var head_267 : 'a -> 'a list -> 'a
+    Texp_function parameter d_269 : 'a -> 'a list -> 'a
+      Tpat_var d_269 : 'a
+      Texp_function parameter param_271 : 'a list -> 'a
+        Tpat_construct []
+        Texp_ident d : 'a
+        Tpat_construct ::
+          Tpat_var h_270 : 'a
+          Tpat_any : 'a list
+        Texp_ident h : 'a
+Tstr_value Nonrecursive
+  Tpat_var compute_272 : int -> int -> int
+    Texp_function parameter x_274 : int -> int -> int
+      Tpat_var x_274 : int
+      Texp_function parameter y_275 : int -> int
+        Tpat_var y_275 : int
+        Texp_let Nonrecursive : int
+          Tpat_var a_276 : int
+            Texp_apply : int
+              Texp_ident head : int -> int list -> int
+              Texp_ident y : int
+              Texp_ifthenelse : int list
+                Texp_apply : bool
+                  Texp_ident Stdlib.< : int -> int -> bool
+                  Texp_ident x : int
+                  Texp_constant 0 : int
+                Texp_construct [] : int list
+                Texp_construct :: : int list
+                  Texp_ident x : int
+                  Texp_construct [] : int list
+          body:
+            Texp_apply : int
+              Texp_ident Stdlib.- : int -> int -> int
+              Texp_ident a : int
+              Texp_apply : int
+                Texp_ident Stdlib.snd : int * int -> int
+                Texp_apply : int * int
+                  Texp_ident head : int * int ->
+                                    (int * int) list -> int * int
+                  Texp_tuple : int * int
+                    Texp_ident x : int
+                    Texp_ident x : int
+                  Texp_construct :: : (int * int) list
+                    Texp_tuple : int * int
+                      Texp_ident x : int
+                      Texp_ident y : int
+                    Texp_construct [] : (int * int) list

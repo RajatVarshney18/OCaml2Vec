@@ -1,0 +1,172 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[3,49+37])
+    Tstr_value Rec
+    [
+      <def>
+        pattern (example.ml[1,0+8]..example.ml[1,0+17])
+          Tpat_var "fold_left/267"
+        expression (example.ml[1,0+18]..example.ml[3,49+37]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[1,0+18]..example.ml[1,0+19])
+                Tpat_var "f/268"
+              expression (example.ml[1,0+20]..example.ml[3,49+37]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[1,0+20]..example.ml[1,0+23])
+                      Tpat_var "acc/269"
+                    expression (example.ml[1,0+26]..example.ml[3,49+37])
+                      Texp_function
+                      Nolabel
+                      [
+                        <case>
+                          pattern (example.ml[2,35+4]..example.ml[2,35+6])
+                            Tpat_construct "[]"
+                            []
+                            None
+                          expression (example.ml[2,35+10]..example.ml[2,35+13])
+                            Texp_ident "acc/269"
+                        <case>
+                          pattern (example.ml[3,49+4]..example.ml[3,49+10])
+                            Tpat_construct "::"
+                            [
+                              pattern (example.ml[3,49+4]..example.ml[3,49+5])
+                                Tpat_var "h/270"
+                              pattern (example.ml[3,49+9]..example.ml[3,49+10])
+                                Tpat_var "t/271"
+                            ]
+                            None
+                          expression (example.ml[3,49+14]..example.ml[3,49+37])
+                            Texp_apply
+                            expression (example.ml[3,49+14]..example.ml[3,49+23])
+                              Texp_ident "fold_left/267"
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[3,49+24]..example.ml[3,49+25])
+                                  Texp_ident "f/268"
+                              <arg>
+                                Nolabel
+                                expression (example.ml[3,49+26]..example.ml[3,49+35])
+                                  Texp_apply
+                                  expression (example.ml[3,49+27]..example.ml[3,49+28])
+                                    Texp_ident "f/268"
+                                  [
+                                    <arg>
+                                      Nolabel
+                                      expression (example.ml[3,49+29]..example.ml[3,49+32])
+                                        Texp_ident "acc/269"
+                                    <arg>
+                                      Nolabel
+                                      expression (example.ml[3,49+33]..example.ml[3,49+34])
+                                        Texp_ident "h/270"
+                                  ]
+                              <arg>
+                                Nolabel
+                                expression (example.ml[3,49+36]..example.ml[3,49+37])
+                                  Texp_ident "t/271"
+                            ]
+                      ]
+                ]
+          ]
+    ]
+  structure_item (example.ml[5,88+0]..example.ml[5,88+59])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[5,88+4]..example.ml[5,88+11])
+          Tpat_var "compute/273"
+        expression (example.ml[5,88+12]..example.ml[5,88+59]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[5,88+12]..example.ml[5,88+13])
+                Tpat_var "x/275"
+              expression (example.ml[5,88+14]..example.ml[5,88+59]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[5,88+14]..example.ml[5,88+15])
+                      Tpat_var "y/276"
+                    expression (example.ml[5,88+18]..example.ml[5,88+59])
+                      Texp_apply
+                      expression (example.ml[5,88+18]..example.ml[5,88+27])
+                        Texp_ident "fold_left/267"
+                      [
+                        <arg>
+                          Nolabel
+                          expression (example.ml[5,88+28]..example.ml[5,88+50])
+                            Texp_function
+                            Nolabel
+                            [
+                              <case>
+                                pattern (example.ml[5,88+33]..example.ml[5,88+34])
+                                  Tpat_var "a/277"
+                                expression (example.ml[5,88+35]..example.ml[5,88+49]) ghost
+                                  Texp_function
+                                  Nolabel
+                                  [
+                                    <case>
+                                      pattern (example.ml[5,88+35]..example.ml[5,88+36])
+                                        Tpat_var "b/278"
+                                      expression (example.ml[5,88+40]..example.ml[5,88+49])
+                                        Texp_apply
+                                        expression (example.ml[5,88+46]..example.ml[5,88+47])
+                                          Texp_ident "Stdlib!.-"
+                                        [
+                                          <arg>
+                                            Nolabel
+                                            expression (example.ml[5,88+40]..example.ml[5,88+45])
+                                              Texp_apply
+                                              expression (example.ml[5,88+42]..example.ml[5,88+43])
+                                                Texp_ident "Stdlib!.+"
+                                              [
+                                                <arg>
+                                                  Nolabel
+                                                  expression (example.ml[5,88+40]..example.ml[5,88+41])
+                                                    Texp_ident "a/277"
+                                                <arg>
+                                                  Nolabel
+                                                  expression (example.ml[5,88+44]..example.ml[5,88+45])
+                                                    Texp_ident "a/277"
+                                              ]
+                                          <arg>
+                                            Nolabel
+                                            expression (example.ml[5,88+48]..example.ml[5,88+49])
+                                              Texp_ident "b/278"
+                                        ]
+                                  ]
+                            ]
+                        <arg>
+                          Nolabel
+                          expression (example.ml[5,88+51]..example.ml[5,88+52])
+                            Texp_constant Const_int 1
+                        <arg>
+                          Nolabel
+                          expression (example.ml[5,88+53]..example.ml[5,88+59])
+                            Texp_construct "::"
+                            [
+                              expression (example.ml[5,88+54]..example.ml[5,88+55])
+                                Texp_ident "x/275"
+                              expression (example.ml[5,88+57]..example.ml[5,88+59]) ghost
+                                Texp_construct "::"
+                                [
+                                  expression (example.ml[5,88+57]..example.ml[5,88+58])
+                                    Texp_ident "y/276"
+                                  expression (example.ml[5,88+58]..example.ml[5,88+59]) ghost
+                                    Texp_construct "[]"
+                                    []
+                                ]
+                            ]
+                      ]
+                ]
+          ]
+    ]
+]
+

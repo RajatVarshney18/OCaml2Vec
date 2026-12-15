@@ -1,0 +1,17 @@
+define @camlExample__fun_281(%z_275 {mach_type: val}, %env_283 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %z_275, 1
+    condbr %t0, b1, b2
+b1:
+    %t1 {mach_type: addr} = Cadda &camlStdlib, 16
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    Craise [kind=Raise_notrace] %t2 propagate
+b2:
+    %t3 {mach_type: addr} = Cadda %env_283, 16
+    %t4 {mach_type: val} = Cload [chunk=Word_val, mutability=Immutable] %t3
+    %t5 {mach_type: int} = Caddi %z_275, %t4
+    %t6 {mach_type: int} = Caddi %t5, -1
+    br b3
+b3:
+    ret %t6
+}

@@ -1,0 +1,29 @@
+Clet (local/271,
+  Cconst_symbol ("camlExample__2", dbg),
+  Cifthenelse (
+    Cop (Ccmpi Cne,
+      [Cop (Capply val,
+         [Cconst_symbol ("camlExample__local_271", dbg);
+          Cop (Caddi,
+            [Cop (Clsl,
+               [Cop (Ccmpi Clt,
+                  [Cvar x/269; Cvar y/270],
+                  dbg);
+                Cconst_int (1, dbg)],
+               dbg);
+             Cconst_int (1, dbg)],
+            dbg)],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg),
+    dbg,
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__local_271", dbg);
+       Cvar x/269],
+      dbg),
+    dbg,
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__local_271", dbg);
+       Cvar y/270],
+      dbg),
+    dbg))

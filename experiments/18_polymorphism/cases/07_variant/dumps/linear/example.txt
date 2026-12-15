@@ -1,0 +1,64 @@
+*** Linearized code
+camlExample__get_270: {example.ml:2,23-60}
+  L101:
+  if param/30[%rbx] & 1 == 0 goto L100
+  return R/0[%rax]
+  L100:
+  V/31[%rax] := val mut[param/30[%rbx]] {example.ml:2,49-55}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_275: {example.ml:3,12-105}
+  prologue
+  L104:
+  spilled-x/42[s1] := x/29[%rax] (spill)
+  spilled-y/43[s0] := y/30[%rbx] (spill)
+  if y/30[%rbx] >=s 1 goto L103
+  I/31[%rbx] := 1
+  V/32[%rdi] := I/31[%rbx]
+  goto L102
+  L103:
+  {x/29[%rax]* y/30[%rbx]* spilled-x/42[s1]* spilled-y/43[s0]*}
+  V/32[%rdi] := alloc 16 {example.ml:4,42-48}
+  [V/32[%rdi] + -8] := 1024 (init)
+  val[V/32[%rdi]] := y/30[%rbx] (init)
+  L102:
+  R/1[%rbx] := V/32[%rdi]
+  {spilled-x/42[s1]* spilled-y/43[s0]*}
+  R/0[%rax] := call "camlExample__get_270" R/0[%rax] R/1[%rbx] {example.ml:4,10-49}
+  spilled-a/41[s2] := a/33[%rax] (spill)
+  {spilled-a/41[s2]* spilled-x/42[s1]* spilled-y/43[s0]*}
+  V/34[%rax] := alloc 64 {example.ml:5,27-32}
+  V/34[%rax] := V/34[%rax] + 40 {example.ml:5,27-32}
+  [V/34[%rax] + -8] := 2048 (init)
+  y/44[%rdi] := spilled-y/43[s0] (reload)
+  val[V/34[%rax]] := y/44[%rdi] (init)
+  x/45[%rsi] := spilled-x/42[s1] (reload)
+  val[V/34[%rax] + 8] := x/45[%rsi] (init)
+  V/35[%rbx] := V/34[%rax] + -16 {example.ml:5,21-33}
+  [V/35[%rbx] + -8] := 1024 (init)
+  val[V/35[%rbx]] := V/34[%rax] (init)
+  V/36[%rax] := V/35[%rbx] + -24 {example.ml:5,15-20}
+  [V/36[%rax] + -8] := 2048 (init)
+  val[V/36[%rax]] := x/45[%rsi] (init)
+  val[V/36[%rax] + 8] := y/44[%rdi] (init)
+  {spilled-a/41[s2]*}
+  R/0[%rax] := call "camlExample__get_270" R/0[%rax] R/1[%rbx] {example.ml:5,10-34}
+  V/38[%rbx] := val mut[V/37[%rax]] {example.ml:5,6-34}
+  a/46[%rax] := spilled-a/41[s2] (reload)
+  I/39[%rax] := I/39[%rax] - V/38[%rbx] {example.ml:5,2-34}
+  I/40[%rax] := I/40[%rax] + 1 {example.ml:5,2-34}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L113:
+  get/29[%rax] := "camlExample__2"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := get/29[%rax] (init)
+  compute/31[%rax] := "camlExample__1"
+  val[I/32[%rbx] + 8] := compute/31[%rax] (init)
+  I/33[%rax] := 1
+  return R/0[%rax]
+  

@@ -1,0 +1,11 @@
+Cop (Caddi,
+  [Cop (Caddi,
+     [Cvar a/281;
+      Cop (Cload (Word_val, Immutable),
+        [Cop (Cadda,
+           [Cvar env/292; Cconst_int (16, dbg)],
+           dbg)],
+        dbg)],
+     dbg);
+   Cconst_int (-1, dbg)],
+  dbg)

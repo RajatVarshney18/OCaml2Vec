@@ -1,0 +1,15 @@
+(seq
+  (let (cell/267 = (function x/269 never_inline (makemutable 0 x/269)))
+    (setfield_ptr(root-init) 0 (global Example!) cell/267))
+  (let
+    (compute/270 =
+       (function x/272[int] y/273[int] : int
+         (let
+           (a/274 = (apply (field 0 (global Example!)) x/272)
+            b/275 =
+              (apply (field 0 (global Example!))
+                (makeblock 0 (int,int) x/272 y/273)))
+           (seq (setfield_imm 0 a/274 y/273)
+             (- (field 0 a/274) (field 0 (field 0 b/275)))))))
+    (setfield_ptr(root-init) 1 (global Example!) compute/270))
+  0)

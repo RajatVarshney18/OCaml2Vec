@@ -1,0 +1,6 @@
+define @camlExample__fun_284(%a_277 {mach_type: val}, %b_278 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Caddi %a_277, %a_277
+    %t1 {mach_type: int} = Csubi %t0, %b_278
+    ret %t1
+}

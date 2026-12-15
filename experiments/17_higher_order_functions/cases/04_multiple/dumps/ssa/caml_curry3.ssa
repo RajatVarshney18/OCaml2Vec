@@ -1,0 +1,5 @@
+define @caml_curry3(%arg_292 {mach_type: val}, %clos_293 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 5367, @caml_curry3_1, 144115188075855879, @caml_curry3_1_app, %arg_292, %clos_293
+    ret %t0
+}

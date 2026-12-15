@@ -1,0 +1,128 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+27])
+    Pstr_value Nonrec
+    [
+      <def>
+          attribute "inline"
+            [
+              structure_item (example.ml[1,0+12]..[1,0+17])
+                Pstr_eval
+                expression (example.ml[1,0+12]..[1,0+17])
+                  Pexp_ident "never" (example.ml[1,0+12]..[1,0+17])
+            ]
+        pattern (example.ml[1,0+19]..[1,0+21])
+          Ppat_var "id" (example.ml[1,0+19]..[1,0+21])
+        expression (example.ml[1,0+22]..[1,0+27]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+22]..[1,0+23])
+            Ppat_var "x" (example.ml[1,0+22]..[1,0+23])
+          expression (example.ml[1,0+26]..[1,0+27])
+            Pexp_ident "x" (example.ml[1,0+26]..[1,0+27])
+    ]
+  structure_item (example.ml[2,28+0]..[2,28+34])
+    Pstr_value Nonrec
+    [
+      <def>
+          attribute "inline"
+            [
+              structure_item (example.ml[2,28+12]..[2,28+17])
+                Pstr_eval
+                expression (example.ml[2,28+12]..[2,28+17])
+                  Pexp_ident "never" (example.ml[2,28+12]..[2,28+17])
+            ]
+        pattern (example.ml[2,28+19]..[2,28+24])
+          Ppat_var "apply" (example.ml[2,28+19]..[2,28+24])
+        expression (example.ml[2,28+25]..[2,28+34]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[2,28+25]..[2,28+26])
+            Ppat_var "f" (example.ml[2,28+25]..[2,28+26])
+          expression (example.ml[2,28+27]..[2,28+34]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[2,28+27]..[2,28+28])
+              Ppat_var "x" (example.ml[2,28+27]..[2,28+28])
+            expression (example.ml[2,28+31]..[2,28+34])
+              Pexp_apply
+              expression (example.ml[2,28+31]..[2,28+32])
+                Pexp_ident "f" (example.ml[2,28+31]..[2,28+32])
+              [
+                <arg>
+                Nolabel
+                  expression (example.ml[2,28+33]..[2,28+34])
+                    Pexp_ident "x" (example.ml[2,28+33]..[2,28+34])
+              ]
+    ]
+  structure_item (example.ml[3,63+0]..[3,63+52])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[3,63+4]..[3,63+11])
+          Ppat_var "compute" (example.ml[3,63+4]..[3,63+11])
+        expression (example.ml[3,63+12]..[3,63+52]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[3,63+12]..[3,63+13])
+            Ppat_var "x" (example.ml[3,63+12]..[3,63+13])
+          expression (example.ml[3,63+14]..[3,63+52]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[3,63+14]..[3,63+15])
+              Ppat_var "y" (example.ml[3,63+14]..[3,63+15])
+            expression (example.ml[3,63+18]..[3,63+52])
+              Pexp_apply
+              expression (example.ml[3,63+18]..[3,63+23])
+                Pexp_ident "apply" (example.ml[3,63+18]..[3,63+23])
+              [
+                <arg>
+                Nolabel
+                  expression (example.ml[3,63+24]..[3,63+45])
+                    Pexp_apply
+                    expression (example.ml[3,63+25]..[3,63+27])
+                      Pexp_ident "id" (example.ml[3,63+25]..[3,63+27])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[3,63+28]..[3,63+44])
+                          Pexp_fun
+                          Nolabel
+                          None
+                          pattern (example.ml[3,63+33]..[3,63+34])
+                            Ppat_var "z" (example.ml[3,63+33]..[3,63+34])
+                          expression (example.ml[3,63+38]..[3,63+43])
+                            Pexp_apply
+                            expression (example.ml[3,63+40]..[3,63+41])
+                              Pexp_ident "-" (example.ml[3,63+40]..[3,63+41])
+                            [
+                              <arg>
+                              Nolabel
+                                expression (example.ml[3,63+38]..[3,63+39])
+                                  Pexp_ident "x" (example.ml[3,63+38]..[3,63+39])
+                              <arg>
+                              Nolabel
+                                expression (example.ml[3,63+42]..[3,63+43])
+                                  Pexp_ident "z" (example.ml[3,63+42]..[3,63+43])
+                            ]
+                    ]
+                <arg>
+                Nolabel
+                  expression (example.ml[3,63+46]..[3,63+52])
+                    Pexp_apply
+                    expression (example.ml[3,63+47]..[3,63+49])
+                      Pexp_ident "id" (example.ml[3,63+47]..[3,63+49])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[3,63+50]..[3,63+51])
+                          Pexp_ident "y" (example.ml[3,63+50]..[3,63+51])
+                    ]
+              ]
+    ]
+]
+

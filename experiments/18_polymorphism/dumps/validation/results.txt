@@ -1,0 +1,4 @@
+Identity preserved 1100 tagged integers and 1100 original pair pointers.
+Indirect calls executed in SSA: 0
+Executed functions: camlExample__compute_270, camlExample__id_267
+PASS poly_main: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.

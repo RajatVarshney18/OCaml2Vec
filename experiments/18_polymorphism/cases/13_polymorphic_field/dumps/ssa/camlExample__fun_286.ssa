@@ -1,0 +1,4 @@
+define @camlExample__fun_286(%a_279 {mach_type: val}) -> {mach_type: val} {
+entry:
+    ret %a_279
+}
