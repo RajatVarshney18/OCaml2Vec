@@ -66,3 +66,10 @@ let print_phrases ppf phrases =
    not lowered; clients must provide initialized tables. Static object symbols
    such as camlExample__1 are deliberately not authorized here. *)
 let exception_data_symbols () = ["camlStdlib"; Compilenv.make_symbol None]
+
+(* The linker normally generates these separately. Request only helpers
+   recorded for this unit, keeping the stock compilation-unit dump intact. *)
+let application_helpers () =
+  let unit_info = Compilenv.current_unit_infos () in
+  Cmm_helpers.generic_functions true
+    [{unit_info with ui_send_fun=[]; ui_curry_fun=List.filter ((<) 0) unit_info.ui_curry_fun}]

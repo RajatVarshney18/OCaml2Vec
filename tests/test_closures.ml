@@ -5,13 +5,23 @@ let () =
   let case=Sys.argv.(1) in
   let phrases=Cmm_extract.from_file ~source_file:"example.ml" ~output_prefix:"dumps/compiled/extracted/example" in
   require(Format.asprintf "%a" Cmm_extract.print_phrases phrases=read_file "dumps/cmm/raw/example.txt") "stock Cmm mismatch";
-  let functions=List.filter_map(function Cmm.Cfunction f when f.fun_args<>[]->Some f|_->None) phrases in
-  let statics=Cmm_closure.statics phrases in
+  let partial=String.starts_with ~prefix:"partial_" case in
+  let helpers=Cmm_extract.application_helpers () in
+  let phrases=phrases @ helpers in
+  if partial then begin
+    let out=open_out "dumps/cmm/raw/helpers.txt" in
+    output_string out (Format.asprintf "%a" Cmm_extract.print_phrases helpers);close_out out
+  end;
+  let functions=List.filter_map(function Cmm.Cfunction f when f.fun_args<>[] && (partial || not(String.starts_with ~prefix:"caml_" f.fun_name))->Some f|_->None) phrases in
+  let statics=List.filter(fun (s:Cmm_closure.static)->partial || s.direct=None)(Cmm_closure.statics phrases) in
   let irs=List.map (Cmm_to_ssa.lower ~code_symbols:(Cmm_closure.code_symbols phrases)
     ~data_symbols:(Cmm_extract.exception_data_symbols() @ Cmm_closure.data_symbols phrases)) functions in
-  let targets=List.map(fun(s:Cmm_closure.static)->s.code)statics @
-    List.concat_map(fun ir->List.concat_map(fun(b:Ssa.block)->List.filter_map(fun(i:Ssa.instruction)->
-      match i.opcode,i.operands with Cmm.Calloc,_::Ssa.Symbol(name,_)::_->Some name | _->None)b.instructions)(Ssa.all_blocks ir))irs in
+  let targets=List.concat_map(fun(s:Cmm_closure.static)->s.code::Option.to_list s.direct)statics @
+    List.concat_map(fun ir->List.concat_map(fun(b:Ssa.block)->List.concat_map(fun(i:Ssa.instruction)->
+      match i.opcode,i.operands with
+      | Cmm.Calloc,_::Ssa.Symbol(code,_)::_::Symbol(direct,_)::_->[code;direct]
+      | Cmm.Calloc,_::Ssa.Symbol(name,_)::_->[name]
+      | _->[])b.instructions)(Ssa.all_blocks ir))irs in
   Ssa_program.check_closed ~indirect_targets:targets irs;
   List.iter(fun(s:Cmm_closure.static)->require(List.exists(fun f->f.Cmm.fun_name=s.code) functions) "unresolved static closure code")statics;
   let ch=open_out "dumps/ssa/static_closures.txt" in
@@ -60,6 +70,7 @@ let () =
   List.iter(fun(x,y)->Printf.fprintf out "%d %d\n" x y) pairs;close_out out;
   require(Sys.command "./dumps/compiled/native < dumps/validation/inputs.txt > dumps/validation/native.txt"=0) "native failure";
   let native=open_in "dumps/validation/native.txt" in
+  let executed=Hashtbl.create 16 in
   List.iter(fun(x,y)->
     let expected=input_line native in
     let hc,sc,mc,dc,oc,ac=Closure_runtime.create phrases and hs,ss,ms,ds,os,ass=Closure_runtime.create phrases in
@@ -69,16 +80,33 @@ let () =
     let rec cmm name args=cmm_eval ~symbol:sc ~memory:mc ~call:cmm ~indirect:(dc cmm)
       ~on_operation:(op tc name) ~on_branch:(branch tc name)
       (List.find(fun f->f.Cmm.fun_name=name)functions)args in
-    let rec ssa name args=ssa_eval ~symbol:ss ~memory:ms ~call:ssa ~indirect:(ds ssa)
+    let rec ssa name args=Hashtbl.replace executed name ();ssa_eval ~symbol:ss ~memory:ms ~call:ssa ~indirect:(ds ssa)
       ~on_operation:(op ts name) ~on_branch:(branch ts name)
       (List.find(fun f->f.Ssa.symbol=name)irs)args in
     let vc=oc(fun()->cmm entry.symbol [tag x;tag y]) and vs=os(fun()->ssa entry.symbol [tag x;tag y]) in
     require(vc=expected && vs=expected) (Printf.sprintf "closure native mismatch %s x=%d y=%d native=%s cmm=%s ssa=%s" case x y expected vc vs);
     require(!tc= !ts) "closure operation/branch trace mismatch";
-    let expected_allocations=match case with "09_static"->0 | "02_two_instances"|"08_nested"->2 | _->1 in
-    require(!ac=expected_allocations && !ass=expected_allocations) "unexpected dynamic closure allocation count";
+    let expected_allocations=match case with
+      | "09_static" | "partial_13_apply_three" -> 0
+      | "partial_11_argument_raise" when x < 0 -> 0
+      | "02_two_instances" | "08_nested" | "partial_04_staged" | "partial_14_underapply_two" -> 2
+      | _ -> 1 in
+    require(!ac= !ass && !ac=expected_allocations) "unexpected dynamic closure allocation count";
     require(Hashtbl.length hc.words=Hashtbl.length hs.words) "heap size mismatch";
     Hashtbl.iter(fun address word->require(Hashtbl.find hs.words address=word) "heap contents mismatch") hc.words) pairs;
   require(try ignore(input_line native);false with End_of_file->true) "extra native output";close_in native;
+  if partial then begin
+    let ran=Hashtbl.fold(fun name () names->name::names)executed [] |> List.sort compare in
+    Printf.printf "Executed functions: %s\n" (String.concat ", " ran);
+    List.iter(fun name->require(Hashtbl.mem executed name)("helper not exercised: "^name))
+      (match case with
+       | "partial_03_unknown" -> ["caml_curry2";"caml_curry2_1"]
+       | "partial_04_staged" -> ["caml_curry3";"caml_curry3_1";"caml_curry3_2"]
+       | "partial_05_shortcut" -> ["caml_apply2";"caml_curry3_1_app"]
+       | "partial_06_fallback" -> ["caml_apply2"]
+       | "partial_13_apply_three" -> ["caml_apply3"]
+       | "partial_14_underapply_two" -> ["caml_apply2";"caml_curry3_2"]
+       | _ -> [])
+  end;
   if case="main" then Closure_rules.check (List.hd functions);
   Printf.printf "PASS %s: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.\n" case

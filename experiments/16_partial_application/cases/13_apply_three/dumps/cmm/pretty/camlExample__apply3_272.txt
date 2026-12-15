@@ -1,0 +1,7 @@
+Cop (Capply val,
+  [Cconst_symbol ("caml_apply3", dbg);
+   Cvar a/275;
+   Cvar b/276;
+   Cvar c/277;
+   Cvar f/274],
+  dbg)

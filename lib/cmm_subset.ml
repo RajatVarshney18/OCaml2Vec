@@ -23,7 +23,12 @@ let check_operands opcode operands =
                Cmm_closure.dynamic_header header (List.length fields) &&
                literal info = Some Cmm_closure.unary_info &&
                not(List.exists(function Ssa.Symbol _ -> true | _ -> false) captures) -> Ok Cmm.typ_val
-           | _ -> Error "Calloc closure requires unary code/info fields, startenv=2, and a matching tag-247 header")
+           | Ssa.Symbol(code,_) :: Ssa.Native_constant(info,_) :: Ssa.Symbol(direct,_) :: captures
+             when Cmm_closure.dynamic_header header (List.length fields) &&
+                  Cmm_closure.multi_layout code info direct &&
+                  not (List.exists (function Ssa.Symbol _ -> true | _ -> false) captures) ->
+               Ok Cmm.typ_val
+           | _ -> Error "Calloc requires a matching single-closure header, code entries and environment offset")
         else
         (* Low 8 bits are the constructor tag; bits 8..9 must be zero.
            246 and above are reserved runtime tags, not ordinary variants. *)
@@ -45,13 +50,13 @@ let check_operands opcode operands =
         else if List.exists (function Ssa.Symbol _ -> true | _ -> false) args then
           Error "symbol arguments are unsupported"
         else Ok ty
-    | Capply ty, Ssa.Value _ :: [_; _] ->
+    | Capply ty, Ssa.Value _ :: _ :: _ :: _ ->
         if ty<>Cmm.typ_val && ty<>Cmm.typ_int && ty<>Cmm.typ_void then
           Error "Capply requires scalar int/val or void result"
         else if List.exists(function Ssa.Symbol _->true | _->false) operands then
           Error "symbol arguments are unsupported"
         else Ok ty
-    | Capply _, _ -> Error "Capply requires a direct symbol or a unary indirect target with argument and environment"
+    | Capply _, _ -> Error "Capply requires a direct symbol or an indirect target with arguments and environment"
     | _, operands when List.exists (function Ssa.Symbol _ -> true | _ -> false) operands ->
         Error "symbol is only allowed as a direct callee"
     | _, operands -> match operands with

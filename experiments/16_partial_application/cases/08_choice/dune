@@ -1,0 +1,1 @@
+(library (name partial_08_choice) (modules example))

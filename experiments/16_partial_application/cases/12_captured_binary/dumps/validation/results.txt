@@ -1,0 +1,2 @@
+Executed functions: camlExample__compute_273, camlExample__make_267
+PASS partial_12_captured_binary: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.

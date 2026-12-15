@@ -1,0 +1,6 @@
+Cop (Caddi,
+  [Cop (Csubi,
+     [Cvar a/269; Cvar b/270],
+     dbg);
+   Cvar c/271],
+  dbg)

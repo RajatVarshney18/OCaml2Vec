@@ -1,0 +1,2 @@
+Executed functions: camlExample__add_267, camlExample__apply_275, camlExample__compute_279, camlExample__sub_271, caml_curry2, caml_curry2_1
+PASS partial_08_choice: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.

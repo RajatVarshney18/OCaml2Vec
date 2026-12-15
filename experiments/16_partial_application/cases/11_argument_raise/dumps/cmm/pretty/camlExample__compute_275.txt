@@ -1,0 +1,54 @@
+Ctrywith (
+  Clet (g/279,
+    Clet (arg/287,
+      Cifthenelse (
+        Cop (Ccmpi Clt,
+          [Cvar x/277; Cconst_int (1, dbg)],
+          dbg),
+        dbg,
+        Cop (Craise Raise_notrace,
+          [Cop (Cload (Word_val, Mutable),
+             [Cop (Cadda,
+                [Cconst_symbol ("camlStdlib", dbg);
+                 Cconst_int (16, dbg)],
+                dbg)],
+             dbg)],
+          dbg),
+        dbg,
+        Cvar x/277,
+        dbg),
+      Clet (funct/289,
+        Cop (Cload (Word_val, Mutable),
+          [Cconst_symbol ("camlExample", dbg)],
+          dbg),
+        Cop (Calloc,
+          [Cconst_natint (4343n, dbg);
+           Cconst_symbol ("camlExample__fun_290", dbg);
+           Cconst_natint (72057594037927941n, dbg);
+           Cvar arg/287;
+           Cvar funct/289],
+          dbg))),
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__apply_271", dbg);
+       Cvar g/279;
+       Cvar y/278],
+      dbg)),
+  exn/283,
+  Cifthenelse (
+    Cop (Ccmpi Ceq,
+      [Cvar exn/283;
+       Cop (Cload (Word_val, Mutable),
+         [Cop (Cadda,
+            [Cconst_symbol ("camlStdlib", dbg);
+             Cconst_int (16, dbg)],
+            dbg)],
+         dbg)],
+      dbg),
+    dbg,
+    Cvar y/278,
+    dbg,
+    Cop (Craise Raise_notrace,
+      [Cvar exn/283],
+      dbg),
+    dbg),
+  dbg)

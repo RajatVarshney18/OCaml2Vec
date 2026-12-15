@@ -1,0 +1,6 @@
+define @camlExample__apply_275(%f_277 {mach_type: val}, %x_278 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %f_277
+    %t1 {mach_type: val} = Capply %t0, %x_278, %f_277
+    ret %t1
+}

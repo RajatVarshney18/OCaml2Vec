@@ -777,8 +777,52 @@
 
 (executable (name test_closure_boundary) (modules test_closure_boundary) (libraries ocaml2vec arithmetic_support))
 
-(rule (alias runtest) (deps run_record_boundary.sh ../experiments/15_closures/boundaries/multi_argument/example.ml)
- (action (run sh %{dep:run_record_boundary.sh} %{exe:test_closure_boundary.exe} %{dep:../experiments/15_closures/boundaries/multi_argument/example.ml} multi_argument)))
+
 
 (rule (alias runtest) (deps run_record_boundary.sh ../experiments/15_closures/boundaries/mutual_recursion/example.ml)
  (action (run sh %{dep:run_record_boundary.sh} %{exe:test_closure_boundary.exe} %{dep:../experiments/15_closures/boundaries/mutual_recursion/example.ml} mutual_recursion)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/example.ml ../experiments/16_partial_application/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/example.ml} %{dep:../experiments/16_partial_application/native_harness.ml} partial_main)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/01_two_saved/example.ml ../experiments/16_partial_application/cases/01_two_saved/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/01_two_saved/example.ml} %{dep:../experiments/16_partial_application/cases/01_two_saved/native_harness.ml} partial_01_two_saved)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/02_two_remaining/example.ml ../experiments/16_partial_application/cases/02_two_remaining/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/02_two_remaining/example.ml} %{dep:../experiments/16_partial_application/cases/02_two_remaining/native_harness.ml} partial_02_two_remaining)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/03_unknown/example.ml ../experiments/16_partial_application/cases/03_unknown/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/03_unknown/example.ml} %{dep:../experiments/16_partial_application/cases/03_unknown/native_harness.ml} partial_03_unknown)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/04_staged/example.ml ../experiments/16_partial_application/cases/04_staged/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/04_staged/example.ml} %{dep:../experiments/16_partial_application/cases/04_staged/native_harness.ml} partial_04_staged)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/05_shortcut/example.ml ../experiments/16_partial_application/cases/05_shortcut/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/05_shortcut/example.ml} %{dep:../experiments/16_partial_application/cases/05_shortcut/native_harness.ml} partial_05_shortcut)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/06_fallback/example.ml ../experiments/16_partial_application/cases/06_fallback/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/06_fallback/example.ml} %{dep:../experiments/16_partial_application/cases/06_fallback/native_harness.ml} partial_06_fallback)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/07_reuse/example.ml ../experiments/16_partial_application/cases/07_reuse/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/07_reuse/example.ml} %{dep:../experiments/16_partial_application/cases/07_reuse/native_harness.ml} partial_07_reuse)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/08_choice/example.ml ../experiments/16_partial_application/cases/08_choice/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/08_choice/example.ml} %{dep:../experiments/16_partial_application/cases/08_choice/native_harness.ml} partial_08_choice)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/09_effect/example.ml ../experiments/16_partial_application/cases/09_effect/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/09_effect/example.ml} %{dep:../experiments/16_partial_application/cases/09_effect/native_harness.ml} partial_09_effect)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/10_exception/example.ml ../experiments/16_partial_application/cases/10_exception/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/10_exception/example.ml} %{dep:../experiments/16_partial_application/cases/10_exception/native_harness.ml} partial_10_exception)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/11_argument_raise/example.ml ../experiments/16_partial_application/cases/11_argument_raise/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/11_argument_raise/example.ml} %{dep:../experiments/16_partial_application/cases/11_argument_raise/native_harness.ml} partial_11_argument_raise)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/12_captured_binary/example.ml ../experiments/16_partial_application/cases/12_captured_binary/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/12_captured_binary/example.ml} %{dep:../experiments/16_partial_application/cases/12_captured_binary/native_harness.ml} partial_12_captured_binary)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/13_apply_three/example.ml ../experiments/16_partial_application/cases/13_apply_three/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/13_apply_three/example.ml} %{dep:../experiments/16_partial_application/cases/13_apply_three/native_harness.ml} partial_13_apply_three)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/16_partial_application/cases/14_underapply_two/example.ml ../experiments/16_partial_application/cases/14_underapply_two/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/16_partial_application/cases/14_underapply_two/example.ml} %{dep:../experiments/16_partial_application/cases/14_underapply_two/native_harness.ml} partial_14_underapply_two)))

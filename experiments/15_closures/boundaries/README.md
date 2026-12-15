@@ -1,10 +1,8 @@
 # Closure boundaries
 
-- [Multi-argument closure](multi_argument/example.ml) requires a curry entry and
-  the arity-2 closure layout. Its maker rejects the unrecognized curry symbol.
-- [Mutual recursion](mutual_recursion/example.ml) requires a shared closure group
-  with infix headers and a later environment start. Its maker rejects the layout.
+The [binary maker](multi_argument/example.ml) is now supported. Its original
+diagnostic records the unary-only milestone. See [Experiment 16 case 12](../../16_partial_application/cases/12_captured_binary/WALKTHROUGH.md)
+for the same source, its current SSA and validation.
 
-Both are valid OCaml programs. `generate_boundaries.sh` saves stock/extracted Cmm,
-empty SSA stdout and the exact diagnostic under each folder's dumps/validation.
-These failures delimit this unary-closure milestone; they are not compiler errors.
+[Mutually recursive closures](mutual_recursion/example.ml) still require shared
+infix layouts. The boundary generator checks this rejection against stock Cmm.

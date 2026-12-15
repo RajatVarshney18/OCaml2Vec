@@ -1,0 +1,8 @@
+Cop (Calloc,
+  [Cconst_natint (5367n, dbg);
+   Cconst_symbol ("caml_curry4_2", dbg);
+   Cconst_natint (144115188075855879n, dbg);
+   Cconst_symbol ("caml_curry4_2_app", dbg);
+   Cvar arg/316;
+   Cvar clos/317],
+  dbg)

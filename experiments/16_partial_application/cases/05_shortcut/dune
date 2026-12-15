@@ -1,0 +1,1 @@
+(library (name partial_05_shortcut) (modules example))

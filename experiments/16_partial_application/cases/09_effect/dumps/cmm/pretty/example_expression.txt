@@ -1,0 +1,29 @@
+Clet_mut (r/279, int,
+  Cvar x/277,
+  Clet (g/280,
+    Clet (arg/287,
+      Csequence (
+        Cassign (r/279,
+          Cop (Caddi,
+            [Cvar r/279; Cconst_int (2, dbg)],
+            dbg)),
+        Cvar r/279),
+      Clet (funct/289,
+        Cop (Cload (Word_val, Mutable),
+          [Cconst_symbol ("camlExample", dbg)],
+          dbg),
+        Cop (Calloc,
+          [Cconst_natint (4343n, dbg);
+           Cconst_symbol ("camlExample__fun_290", dbg);
+           Cconst_natint (72057594037927941n, dbg);
+           Cvar arg/287;
+           Cvar funct/289],
+          dbg))),
+    Csequence (
+      Cassign (r/279,
+        Cvar y/278),
+      Cop (Capply val,
+        [Cconst_symbol ("camlExample__apply_271", dbg);
+         Cvar g/280;
+         Cvar r/279],
+        dbg))))

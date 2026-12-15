@@ -6,6 +6,7 @@ test "$(ocamlopt -version)" = 4.14.2
 (cd "$root" && dune build)
 for dir in "$suite"/boundaries/*; do
   test -d "$dir" || continue
+  test "$(basename "$dir")" != multi_argument || continue # promoted in Experiment 16
   (
     cd "$dir"
     mkdir -p dumps/compiled/extracted dumps/cmm/raw dumps/validation
@@ -17,8 +18,7 @@ for dir in "$suite"/boundaries/*; do
     test ! -s dumps/validation/stdout.txt
     diff -u dumps/cmm/raw/example.txt dumps/cmm/raw/extracted.txt
     case "$(basename "$dir")" in
-      multi_argument) expected='unsupported expression Cconst_symbol' ;;
-      mutual_recursion) expected='Calloc closure requires unary code/info fields' ;;
+      mutual_recursion) expected='Calloc requires a matching single-closure header' ;;
       *) exit 2 ;;
     esac
     grep -F "$expected" dumps/validation/diagnostic.txt

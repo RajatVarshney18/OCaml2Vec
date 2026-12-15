@@ -1,0 +1,3 @@
+static &camlExample__3: header=4087n; fields=[@caml_curry3, 216172782113783815n, @camlExample__combine_267]
+static &camlExample__2: header=4087n; fields=[@caml_curry3, 216172782113783815n, @camlExample__apply2_272]
+static &camlExample__1: header=4087n; fields=[@caml_curry2, 144115188075855879n, @camlExample__compute_277]

@@ -1,6 +1,6 @@
 # OCaml2Vec
 
-Experiments 01–15 are implemented and validated using the existing **OCaml 4.14.2,
+Experiments 01–16 are implemented and validated using the existing **OCaml 4.14.2,
 non-Flambda, amd64** compiler. [OCaml2Vec_PROJECT.md](docs/OCaml2Vec_PROJECT.md)
 is the authoritative specification; it has not been changed.
 
@@ -139,3 +139,9 @@ and indirect Capply reuse the original operation names. All 17,600 new native
 comparisons pass (185,154 overall); all 288 earlier SSA files remain unchanged.
 General currying, multi-argument dynamic calls and mutually recursive closure
 groups remain future work. No semantic enrichment or embeddings. Stop for review.
+
+## Experiment 16 — currying and partial application
+
+[Experiment 16](experiments/16_partial_application/README.md) covers currying
+and partial application. The main example and 14 cases pass 16,500 native/Cmm/SSA
+comparisons. See the [case index](experiments/16_partial_application/cases/README.md).

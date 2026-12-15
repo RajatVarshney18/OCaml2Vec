@@ -245,3 +245,11 @@ symbol rather than `Craise` itself.
 The code-pointer load observed in the fixtures has machine Val. Source function
 types must not be inferred from this. General currying/infix layouts remain
 boundaries. See [Experiment 15](../experiments/15_closures/README.md).
+
+## Experiment 16 — currying and partial application
+
+Calloc supports a second code symbol in field 2 of a curried closure.
+Indirect Capply accepts multiple arguments before the environment. caml_applyN
+and caml_curryN name compiler-generated functions. Their bodies use the existing
+computational vocabulary, including Cload, Cadda, Casr, Ccmpi, Calloc and Capply.
+Closure-info words remain literal operands and source types remain deferred.

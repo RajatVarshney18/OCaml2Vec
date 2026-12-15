@@ -1,0 +1,40 @@
+Cifthenelse (
+  Cop (Ccmpi Ceq,
+    [Cop (Casr,
+       [Cop (Cload (Word_val, Mutable),
+          [Cop (Cadda,
+             [Cvar clos/297; Cconst_int (8, dbg)],
+             dbg)],
+          dbg);
+        Cconst_int (56, dbg)],
+       dbg);
+     Cconst_int (2, dbg)],
+    dbg),
+  dbg,
+  Cop (Capply val,
+    [Cop (Cload (Word_val, Mutable),
+       [Cop (Cadda,
+          [Cvar clos/297; Cconst_int (16, dbg)],
+          dbg)],
+       dbg);
+     Cvar arg/295;
+     Cvar arg/296;
+     Cvar clos/297],
+    dbg),
+  dbg,
+  Clet (clos/298,
+    Cop (Capply val,
+      [Cop (Cload (Word_val, Mutable),
+         [Cvar clos/297],
+         dbg);
+       Cvar arg/295;
+       Cvar clos/297],
+      dbg),
+    Cop (Capply val,
+      [Cop (Cload (Word_val, Mutable),
+         [Cvar clos/298],
+         dbg);
+       Cvar arg/296;
+       Cvar clos/298],
+      dbg)),
+  dbg)

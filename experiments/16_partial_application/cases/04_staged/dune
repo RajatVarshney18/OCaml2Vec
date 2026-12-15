@@ -1,0 +1,1 @@
+(library (name partial_04_staged) (modules example))

@@ -1,0 +1,19 @@
+Clet (g/280,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__apply_272", dbg);
+     Cop (Cload (Word_val, Mutable),
+       [Cconst_symbol ("camlExample", dbg)],
+       dbg);
+     Cvar x/278],
+    dbg),
+  Clet (h/281,
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__apply_272", dbg);
+       Cvar g/280;
+       Cvar y/279],
+      dbg),
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__apply_272", dbg);
+       Cvar h/281;
+       Cconst_int (15, dbg)],
+      dbg)))

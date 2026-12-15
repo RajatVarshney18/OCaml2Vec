@@ -1,0 +1,22 @@
+define @caml_apply2(%arg_295 {mach_type: val}, %arg_296 {mach_type: val}, %clos_297 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: addr} = Cadda %clos_297, 8
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t2 {mach_type: int} = Casr %t1, 56
+    %t3 {mach_type: int} = Ccmpi [predicate=Ceq] %t2, 2
+    condbr %t3, b1, b2
+b1:
+    %t4 {mach_type: addr} = Cadda %clos_297, 16
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    %t6 {mach_type: val} = Capply %t5, %arg_295, %arg_296, %clos_297
+    br b3
+b2:
+    %t7 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %clos_297
+    %t8 {mach_type: val} = Capply %t7, %arg_295, %clos_297
+    %t9 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t8
+    %t10 {mach_type: val} = Capply %t9, %arg_296, %t8
+    br b3
+b3:
+    %t11 {mach_type: val} = phi [b1: %t6], [b2: %t10]
+    ret %t11
+}

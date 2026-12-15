@@ -1,0 +1,22 @@
+Clet (g/280,
+  Clet (arg/288,
+    Cvar y/279,
+    Clet (arg/287,
+      Cvar x/278,
+      Clet (funct/290,
+        Cop (Cload (Word_val, Mutable),
+          [Cconst_symbol ("camlExample", dbg)],
+          dbg),
+        Cop (Calloc,
+          [Cconst_natint (5367n, dbg);
+           Cconst_symbol ("camlExample__fun_291", dbg);
+           Cconst_natint (72057594037927941n, dbg);
+           Cvar arg/287;
+           Cvar arg/288;
+           Cvar funct/290],
+          dbg)))),
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__apply_272", dbg);
+     Cvar g/280;
+     Cconst_int (15, dbg)],
+    dbg))

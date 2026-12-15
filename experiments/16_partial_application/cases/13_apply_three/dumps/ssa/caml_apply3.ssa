@@ -1,0 +1,24 @@
+define @caml_apply3(%arg_288 {mach_type: val}, %arg_289 {mach_type: val}, %arg_290 {mach_type: val}, %clos_291 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: addr} = Cadda %clos_291, 8
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t2 {mach_type: int} = Casr %t1, 56
+    %t3 {mach_type: int} = Ccmpi [predicate=Ceq] %t2, 3
+    condbr %t3, b1, b2
+b1:
+    %t4 {mach_type: addr} = Cadda %clos_291, 16
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    %t6 {mach_type: val} = Capply %t5, %arg_288, %arg_289, %arg_290, %clos_291
+    br b3
+b2:
+    %t7 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %clos_291
+    %t8 {mach_type: val} = Capply %t7, %arg_288, %clos_291
+    %t9 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t8
+    %t10 {mach_type: val} = Capply %t9, %arg_289, %t8
+    %t11 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t10
+    %t12 {mach_type: val} = Capply %t11, %arg_290, %t10
+    br b3
+b3:
+    %t13 {mach_type: val} = phi [b1: %t6], [b2: %t12]
+    ret %t13
+}

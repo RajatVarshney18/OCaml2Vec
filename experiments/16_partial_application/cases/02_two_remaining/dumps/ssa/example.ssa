@@ -1,0 +1,7 @@
+define @camlExample__compute_277(%x_279 {mach_type: val}, %y_280 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] &camlExample
+    %t1 {mach_type: val} = Calloc 5367, @caml_curry2, 144115188075855879, @camlExample__fun_292, %x_279, %t0
+    %t2 {mach_type: val} = Capply @camlExample__apply2_272, %t1, %y_280, 15
+    ret %t2
+}

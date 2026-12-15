@@ -1,0 +1,70 @@
+
+cmm:
+(function caml_curry4 (arg/310: val clos/311: val)
+ (alloc 5367 "caml_curry4_1" 216172782113783815 "caml_curry4_1_app" arg/310
+   clos/311))
+
+(function caml_curry4_1_app
+     (arg2/312: val arg3/313: val arg4/314: val clos/311: val)
+ (let clos/315 (load_mut val (+a clos/311 32))
+   (app (load_mut val (+a clos/315 16)) (load_mut val (+a clos/311 24))
+     arg2/312 arg3/313 arg4/314 clos/315 val)))
+
+(function caml_curry4_1 (arg/316: val clos/317: val)
+ (alloc 5367 "caml_curry4_2" 144115188075855879 "caml_curry4_2_app" arg/316
+   clos/317))
+
+(function caml_curry4_2_app (arg3/318: val arg4/319: val clos/317: val)
+ (let
+   (clos/320 (load_mut val (+a clos/317 32))
+    clos/321 (load_mut val (+a clos/320 32)))
+   (app (load_mut val (+a clos/321 16)) (load_mut val (+a clos/320 24))
+     (load_mut val (+a clos/317 24)) arg3/318 arg4/319 clos/321 val)))
+
+(function caml_curry4_2 (arg/322: val clos/323: val)
+ (alloc 4343 "caml_curry4_3" 72057594037927941 arg/322 clos/323))
+
+(function caml_curry4_3 (arg/324: val clos/325: val)
+ (let
+   (clos/326 (load_mut val (+a clos/325 24))
+    clos/327 (load_mut val (+a clos/326 32))
+    clos/328 (load_mut val (+a clos/327 32)))
+   (app (load_mut val (+a clos/328 16)) (load_mut val (+a clos/327 24))
+     (load_mut val (+a clos/326 24)) (load_mut val (+a clos/325 16)) arg/324
+     clos/328 val)))
+
+(function caml_curry3 (arg/299: val clos/300: val)
+ (alloc 5367 "caml_curry3_1" 144115188075855879 "caml_curry3_1_app" arg/299
+   clos/300))
+
+(function caml_curry3_1_app (arg2/301: val arg3/302: val clos/300: val)
+ (let clos/303 (load_mut val (+a clos/300 32))
+   (app (load_mut val (+a clos/303 16)) (load_mut val (+a clos/300 24))
+     arg2/301 arg3/302 clos/303 val)))
+
+(function caml_curry3_1 (arg/304: val clos/305: val)
+ (alloc 4343 "caml_curry3_2" 72057594037927941 arg/304 clos/305))
+
+(function caml_curry3_2 (arg/306: val clos/307: val)
+ (let
+   (clos/308 (load_mut val (+a clos/307 24))
+    clos/309 (load_mut val (+a clos/308 32)))
+   (app (load_mut val (+a clos/309 16)) (load_mut val (+a clos/308 24))
+     (load_mut val (+a clos/307 16)) arg/306 clos/309 val)))
+
+(function caml_curry2 (arg/294: val clos/295: val)
+ (alloc 4343 "caml_curry2_1" 72057594037927941 arg/294 clos/295))
+
+(function caml_curry2_1 (arg/296: val clos/297: val)
+ (let clos/298 (load_mut val (+a clos/297 24))
+   (app (load_mut val (+a clos/298 16)) (load_mut val (+a clos/297 16))
+     arg/296 clos/298 val)))
+
+(function caml_apply3 (arg/288: val arg/289: val arg/290: val clos/291: val)
+ (if (== (>>s (load_mut val (+a clos/291 8)) 56) 3)
+   (app (load_mut val (+a clos/291 16)) arg/288 arg/289 arg/290 clos/291 val)
+   (let
+     (clos/292 (app (load_mut val clos/291) arg/288 clos/291 val)
+      clos/293 (app (load_mut val clos/292) arg/289 clos/292 val))
+     (app (load_mut val clos/293) arg/290 clos/293 val))))
+

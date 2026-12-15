@@ -1,0 +1,26 @@
+Clet (f/283,
+  Cifthenelse (
+    Cop (Ccmpi Clt,
+      [Cvar x/281; Cconst_int (1, dbg)],
+      dbg),
+    dbg,
+    Cop (Cload (Word_val, Mutable),
+      [Cconst_symbol ("camlExample", dbg)],
+      dbg),
+    dbg,
+    Cop (Cload (Word_val, Mutable),
+      [Cop (Cadda,
+         [Cconst_symbol ("camlExample", dbg);
+          Cconst_int (8, dbg)],
+         dbg)],
+      dbg),
+    dbg),
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__apply_275", dbg);
+     Cop (Capply val,
+       [Cconst_symbol ("camlExample__apply_275", dbg);
+        Cvar f/283;
+        Cvar x/281],
+       dbg);
+     Cvar y/282],
+    dbg))

@@ -427,3 +427,13 @@ type. No new computational opcodes were added. Single recursive captures reuse
 direct recursion with an explicit environment. General multi-argument/currying
 helpers and mutually recursive infix groups remain outside this milestone.
 See [examples and validation](../experiments/15_closures/README.md).
+
+## Experiment 16 — currying and partial application
+
+For a positive multi-argument closure, validate tag 247, size, curry code,
+arity and startenv 3, then preserve the direct code field and captures. A
+generated intermediate shortcut must match its remaining arity. Unary wrappers
+keep startenv 2. Indirect Capply accepts one or more arguments plus the final
+environment. Lower the compiler's helper bodies through existing operations,
+branch joins and exception edges. Preserve specialized wrappers even when they
+retain an unused original closure field.

@@ -1,0 +1,2 @@
+Executed functions: camlExample__apply2_276, camlExample__apply_272, camlExample__combine_267, camlExample__compute_281, caml_apply2, caml_curry3, caml_curry3_1_app
+PASS partial_05_shortcut: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.

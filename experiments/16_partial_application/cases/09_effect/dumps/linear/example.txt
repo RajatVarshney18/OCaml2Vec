@@ -1,0 +1,60 @@
+*** Linearized code
+camlExample__add_267: {example.ml:1,23-34}
+  L100: {example.ml:1,29-34}
+  I/31[%rax] := x/29[%rax] + y/30[%rbx] + -1 {example.ml:1,29-34}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__apply_271: {example.ml:2,25-34}
+  prologue
+  L101:
+  f/29[%rdi] := R/0[%rax]
+  x/30[%rax] := R/1[%rbx]
+  {f/29[%rdi]* x/30[%rax]*}
+  poll call {example.ml:2,25-34}
+  V/31[%rsi] := val mut[f/29[%rdi]] {example.ml:2,31-34}
+  R/1[%rbx] := f/29[%rdi]
+  tailcall V/31[%rsi] R/0[%rax] R/1[%rbx] {example.ml:2,31-34}
+  
+*** Linearized code
+camlExample__compute_275: {example.ml:3,12-92}
+  prologue
+  L105:
+  y/30[%rdi] := R/1[%rbx]
+  r/31[%rbx] := x/29[%rax]
+  I/32[%rbx] := I/32[%rbx] + 2 {example.ml:5,20-26}
+  I/34[%rax] := "camlExample"
+  funct/35[%rsi] := val mut[I/34[%rax]]
+  {y/30[%rdi]* arg/33[%rbx] funct/35[%rsi]*}
+  g/36[%rax] := alloc 40 {example.ml:5,10-31}
+  [g/36[%rax] + -8] := 4343 (init)
+  I/37[%rdx] := "camlExample__fun_290"
+  val[g/36[%rax]] := I/37[%rdx] (init)
+  I/38[%rdx] := 72057594037927941
+  val[g/36[%rax] + 8] := I/38[%rdx] (init)
+  val[g/36[%rax] + 16] := arg/33[%rbx] (init)
+  val[g/36[%rax] + 24] := funct/35[%rsi] (init)
+  r/31[%rbx] := y/30[%rdi]
+  tailcall "camlExample__apply_271" R/0[%rax] R/1[%rbx] {example.ml:6,10-20}
+  
+*** Linearized code
+camlExample__fun_290: {example.ml:5,10-31}
+  L109:
+  arg/29[%rdi] := R/0[%rax]
+  V/31[%rax] := val[env/30[%rbx] + 16]
+  R/1[%rbx] := arg/29[%rdi]
+  tailcall "camlExample__add_267" R/0[%rax] R/1[%rbx] {example.ml:5,10-31}
+  
+*** Linearized code
+camlExample__entry:
+  L110:
+  add/29[%rax] := "camlExample__3"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := add/29[%rax] (init)
+  apply/31[%rax] := "camlExample__2"
+  val[I/32[%rbx] + 8] := apply/31[%rax] (init)
+  compute/33[%rax] := "camlExample__1"
+  val[I/34[%rbx] + 16] := compute/33[%rax] (init)
+  I/35[%rax] := 1
+  return R/0[%rax]
+  

@@ -1,0 +1,63 @@
+*** Linearized code
+camlExample__combine_267: {example.ml:1,27-44}
+  L100: {example.ml:1,35-40}
+  I/32[%rax] := I/32[%rax] - b/30[%rbx] {example.ml:1,35-40}
+  I/33[%rax] := I/33[%rax] + c/31[%rdi] {example.ml:1,35-44}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__apply2_272: {example.ml:2,26-39}
+  prologue
+  L101:
+  f/29[%rsi] := R/0[%rax]
+  x/30[%rax] := R/1[%rbx]
+  y/31[%rbx] := R/2[%rdi]
+  {f/29[%rsi]* x/30[%rax]* y/31[%rbx]*}
+  poll call {example.ml:2,26-39}
+  R/2[%rdi] := f/29[%rsi]
+  tailcall "caml_apply2" R/0[%rax] R/1[%rbx] R/2[%rdi] {example.ml:2,34-39}
+  
+*** Linearized code
+camlExample__fun_292: {example.ml:3,26-35}
+  L105:
+  arg/29[%rsi] := R/0[%rax]
+  arg/30[%rdx] := R/1[%rbx]
+  V/32[%rax] := val[env/31[%rdi] + 24]
+  R/1[%rbx] := arg/29[%rsi]
+  R/2[%rdi] := arg/30[%rdx]
+  tailcall "camlExample__combine_267" R/0[%rax] R/1[%rbx] R/2[%rdi] {example.ml:3,26-35}
+  
+*** Linearized code
+camlExample__compute_277: {example.ml:3,12-51}
+  prologue
+  L106:
+  I/32[%rdi] := "camlExample"
+  funct/33[%rdi] := val mut[I/32[%rdi]]
+  {y/30[%rbx]* arg/31[%rax]* funct/33[%rdi]*}
+  g/34[%rsi] := alloc 48 {example.ml:3,26-35}
+  [g/34[%rsi] + -8] := 5367 (init)
+  I/35[%rdx] := "caml_curry2"
+  val[g/34[%rsi]] := I/35[%rdx] (init)
+  I/36[%rdx] := 144115188075855879
+  val[g/34[%rsi] + 8] := I/36[%rdx] (init)
+  I/37[%rdx] := "camlExample__fun_292"
+  val[g/34[%rsi] + 16] := I/37[%rdx] (init)
+  val[g/34[%rsi] + 24] := arg/31[%rax] (init)
+  val[g/34[%rsi] + 32] := funct/33[%rdi] (init)
+  I/38[%rdi] := 15
+  R/0[%rax] := g/34[%rsi]
+  tailcall "camlExample__apply2_272" R/0[%rax] R/1[%rbx] R/2[%rdi] {example.ml:3,39-51}
+  
+*** Linearized code
+camlExample__entry:
+  L110:
+  combine/29[%rax] := "camlExample__3"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := combine/29[%rax] (init)
+  apply2/31[%rax] := "camlExample__2"
+  val[I/32[%rbx] + 8] := apply2/31[%rax] (init)
+  compute/33[%rax] := "camlExample__1"
+  val[I/34[%rbx] + 16] := compute/33[%rax] (init)
+  I/35[%rax] := 1
+  return R/0[%rax]
+  

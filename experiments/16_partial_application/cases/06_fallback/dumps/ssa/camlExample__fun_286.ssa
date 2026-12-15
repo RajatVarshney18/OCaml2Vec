@@ -1,0 +1,8 @@
+define @camlExample__fun_286(%y_276 {mach_type: val}, %env_288 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: addr} = Cadda %env_288, 16
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Immutable] %t0
+    %t2 {mach_type: int} = Csubi %t1, %y_276
+    %t3 {mach_type: int} = Caddi %t2, 1
+    ret %t3
+}

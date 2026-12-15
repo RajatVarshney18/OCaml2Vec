@@ -101,7 +101,7 @@ let check (f : Ssa.func) =
         | Ok ty -> ty | Error message -> fail message in
       let values = match i.opcode, i.operands with
         | Cmm.Capply _, Ssa.Symbol _ :: args -> args
-        | Cmm.Calloc, header :: Ssa.Symbol _ :: fields -> header :: fields
+        | Cmm.Calloc, fields -> List.filter (function Ssa.Symbol _ -> false | _ -> true) fields
         | _ -> i.operands in
       let types = List.map (operand_type b.label n) values in
       let data_address = match i.operands with Ssa.Data_symbol _ :: _ -> true | _ -> false in

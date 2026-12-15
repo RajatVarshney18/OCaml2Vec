@@ -12,6 +12,7 @@ let () =
       let ppf = Format.formatter_of_out_channel channel in
       Cmm_extract.print_phrases ppf phrases;
       Format.pp_print_flush ppf ());
+    let phrases = phrases @ Cmm_extract.application_helpers () in
     let f = Cmm_extract.find_function ~symbol:Sys.argv.(3) phrases in
     let ssa = Cmm_to_ssa.lower ~code_symbols:(Cmm_closure.code_symbols phrases)
       ~data_symbols:(Cmm_extract.exception_data_symbols () @ Cmm_closure.data_symbols phrases) f in

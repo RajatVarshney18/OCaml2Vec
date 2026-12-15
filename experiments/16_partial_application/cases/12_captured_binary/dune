@@ -1,0 +1,1 @@
+(library (name partial_12_captured_binary) (modules example))

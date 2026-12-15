@@ -16,6 +16,13 @@ let check (f:Cmm.fundecl) =
     "closure code missing",Cmm.Cop(Calloc,[c 3319;c 7;Cconst_natint(Cmm_closure.unary_info,d);c 3],d);
     "literal indirect target",Cmm.Cop(Capply Cmm.typ_val,[c 1;c 3;c 5],d)
   ];
+  let binary curry info =
+    Cmm.Cop(Calloc,[c 3319;Cconst_symbol(curry,d);Cconst_natint(info,d);code],d) in
+  let lower_binary curry info = Cmm_to_ssa.lower ~code_symbols:[curry;"closure_code"]
+      {f with fun_body=binary curry info} in
+  Ssa_validate.check(lower_binary "caml_curry2" 144115188075855879n);
+  reject "binary entry arity mismatch" (fun()->ignore(lower_binary "caml_curry3" 144115188075855879n));
+  reject "binary startenv mismatch" (fun()->ignore(lower_binary "caml_curry2" 144115188075855877n));
   let parameter=Backend_var.With_provenance.var(fst(List.hd f.fun_args)) in
   let indirect=lower(Cmm.Cop(Capply Cmm.typ_val,[Cvar parameter;c 3;Cvar parameter],d)) in
   Ssa_validate.check indirect;
@@ -25,6 +32,6 @@ let check (f:Cmm.fundecl) =
   require(List.length(Cmm_closure.statics [valid_data])=1) "static unary closure not extracted";
   require(Cmm_closure.statics [Cdata [Cint 2048n;Cdefine_symbol "ordinary";Csymbol_address f.fun_name;Cint Cmm_closure.unary_info]]=[])
     "ordinary block mistaken for static closure";
-  require(Cmm_closure.statics [Cdata [Cint 4087n;Cdefine_symbol "binary";Csymbol_address "caml_curry2";Cint 144115188075855879n;Csymbol_address f.fun_name]]=[])
-    "binary closure mistaken for unary closure";
-  Printf.printf "PASS synthetic closure rules: unary allocation, 9 malformed-layout/call/group rejections, 3 static-data checks.\n"
+  require(Cmm_closure.statics [Cdata [Cint 4087n;Cdefine_symbol "binary";Csymbol_address "caml_curry2";Cint 144115188075855879n;Csymbol_address f.fun_name]]<>[])
+    "binary closure missing";
+  Printf.printf "PASS synthetic closure rules: unary and binary allocation, 11 malformed-layout/call/group rejections, 3 static-data checks.\n"

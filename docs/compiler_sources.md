@@ -256,3 +256,13 @@ Actual stock dumps confirm dynamic header 3319 (three fields/tag 247), info
 followed by Capply with both user argument and environment. Static no-capture
 closures use header 3063 with black color bits; their code may omit the unused
 environment formal. Native tests cover that calling convention explicitly.
+
+## Experiment 16 — currying and partial application
+
+In pinned asmcomp/cmm_helpers.ml see apply_function_body around 1795 for
+arity dispatch, final_curry_function and intermediate_curry_functions around
+1954–2060 for saved arguments and shortcuts, and generic_functions around
+2090 for unit requests. The installed cmm_helpers.mli exports generic_functions
+and compilenv.mli exports current_unit_infos. Passing true suppresses default
+apply helpers that would otherwise be added independently of the unit.
+asmcomp/cmmgen.ml around 378–408 supplies dynamic code/info/direct fields.

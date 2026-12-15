@@ -10,13 +10,13 @@ let check_closed ?indirect_targets functions =
     Ssa_validate.check f;
     if Hashtbl.mem symbols f.symbol then raise (Ssa_validate.Error "duplicate function symbol");
     Hashtbl.add symbols f.symbol f) functions;
-  let check_unary_code name =
+  let check_code arity name =
     match Hashtbl.find_opt symbols name with
     | None -> raise(Ssa_validate.Error("unresolved closure code: "^name))
     | Some f ->
-        let arity=List.length f.Ssa.parameters in
-        if arity<>1 && arity<>2 then
-          raise(Ssa_validate.Error("closure code requires a unary argument and optional environment: "^name)) in
+        let count=List.length f.Ssa.parameters in
+        if count<>arity && count<>arity+1 then
+          raise(Ssa_validate.Error("closure code arity mismatch: "^name)) in
   List.iter (fun f -> List.iter (fun (block:Ssa.block) ->
     List.iter (fun (i:Ssa.instruction) -> match i.opcode,i.operands with
       | Cmm.Capply _, Ssa.Symbol(name,_)::args ->
@@ -24,10 +24,13 @@ let check_closed ?indirect_targets functions =
            | None -> raise (Ssa_validate.Error ("unresolved direct callee: "^name))
            | Some callee -> if List.length args <> List.length callee.parameters then
                raise (Ssa_validate.Error ("callee arity mismatch: "^name)))
+      | Cmm.Calloc, _ :: Ssa.Symbol(name,_) :: Native_constant(info,_) :: Symbol(direct,_) :: _ ->
+          check_code 1 name; check_code (Cmm_closure.arity info) direct
       | Cmm.Calloc, _ :: Ssa.Symbol(name,_) :: _ ->
-          check_unary_code name
+          check_code 1 name
       | Cmm.Capply _, Ssa.Value _ :: _ ->
           (match indirect_targets with
-           | Some (_::_ as targets) -> List.iter check_unary_code targets
+           | Some (_::_ as targets) -> List.iter (fun name -> if not (Hashtbl.mem symbols name) then
+               raise (Ssa_validate.Error ("unresolved indirect candidate: "^name))) targets
            | _ -> raise(Ssa_validate.Error "indirect call requires an explicit candidate set"))
       | _ -> ()) (block.instructions @ (match block.terminator with Ssa.Invoke {call;_}->[call] | _->[]))) (Ssa.all_blocks f)) functions

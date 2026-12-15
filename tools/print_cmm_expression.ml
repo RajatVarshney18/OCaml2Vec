@@ -82,6 +82,7 @@ let () =
   try
     let phrases = Cmm_extract.from_file ~source_file:Sys.argv.(1)
         ~output_prefix:Sys.argv.(2) in
+    let phrases = phrases @ Cmm_extract.application_helpers () in
     let f = Cmm_extract.find_function ~symbol:Sys.argv.(3) phrases in
     (* Render fully before writing, so unsupported input produces no partial tree. *)
     let rendered = Format.asprintf "%a" expression f.fun_body in

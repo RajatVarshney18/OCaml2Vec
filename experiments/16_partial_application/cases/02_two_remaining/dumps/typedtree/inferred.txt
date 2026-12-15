@@ -1,0 +1,3 @@
+val combine : int -> int -> int -> int
+val apply2 : ('a -> 'b -> 'c) -> 'a -> 'b -> 'c
+val compute : int -> int -> int

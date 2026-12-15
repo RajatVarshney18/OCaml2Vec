@@ -359,3 +359,11 @@ Two valid sources delimit multi-argument and mutually recursive infix closures.
 Dune build/runtest pass; all 288 prior saved SSA files remain byte-identical.
 General currying/partial application and multi-argument runtime dispatch remain
 future work. No semantic enrichment or embeddings. Stopped for researcher review.
+
+## Experiment 16 — currying and partial application
+
+2026-12-15. The main case and 14 separate cases passed 16,500 comparisons
+(201,654 cumulative). Dune build and runtest passed. All 392 prior saved SSA
+files reproduced unchanged. The former binary boundary is covered in case 12.
+Mutually recursive infix closures and tupled application remain outside scope.
+Stopped after this milestone for review.

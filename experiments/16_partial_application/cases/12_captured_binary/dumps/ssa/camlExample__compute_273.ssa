@@ -1,0 +1,10 @@
+define @camlExample__compute_273(%x_275 {mach_type: val}, %y_276 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: val} = Capply @camlExample__make_267, %x_275
+    %t1 {mach_type: addr} = Cadda %t0, 24
+    %t2 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t1
+    %t3 {mach_type: int} = Caddi %t2, %y_276
+    %t4 {mach_type: int} = Caddi %t3, %y_276
+    %t5 {mach_type: int} = Caddi %t4, -2
+    ret %t5
+}

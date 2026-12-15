@@ -1,0 +1,5 @@
+define @camlExample__apply2_276(%f_278 {mach_type: val}, %x_279 {mach_type: val}, %y_280 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Capply @caml_apply2, %x_279, %y_280, %f_278
+    ret %t0
+}

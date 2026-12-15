@@ -1,0 +1,7 @@
+define @camlExample__fun_292(%arg_289 {mach_type: val}, %arg_290 {mach_type: val}, %env_294 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: addr} = Cadda %env_294, 24
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Immutable] %t0
+    %t2 {mach_type: val} = Capply @camlExample__combine_267, %t1, %arg_289, %arg_290
+    ret %t2
+}

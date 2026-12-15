@@ -482,3 +482,13 @@ indirect dispatch. Native OCaml supplies an independent result check. A closed
 unary code body can omit the unused environment formal; its extra native call
 argument is modeled explicitly. See the [experiment](../experiments/15_closures/README.md)
 for coverage and the multi-argument/infix-group boundaries.
+
+## Experiment 16 — currying and partial application
+
+The extractor keeps the source-unit Cmm separate from helper phrases generated
+by Cmm_helpers.generic_functions using the unit's recorded positive curry and
+apply requests. Both are selectable in the CLI and pretty printer. The test
+runtime initializes known module closure slots from structured root stores.
+Static and dynamic layouts retain the optional direct entry. Group checks
+resolve candidate names, while execution checks the actual entry and environment.
+No general points-to analysis or module initialization is claimed.
