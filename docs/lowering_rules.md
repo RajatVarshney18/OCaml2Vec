@@ -446,3 +446,26 @@ loads, explicit environment operands and exception edges. For a generic
 identity Cvar, return the existing parameter. Preserve each caller's actual
 Capply and machine type. No type instantiation rule is needed for these Cmm
 bodies. A generic comparison that emits Cextcall still fails explicitly.
+
+## Experiments 19–21
+
+* **Abstract types.** Lower each selected function body as emitted.
+  A signature constraint adds no computational operation. Keep each Capply
+  and use the actual implementation's allocation and access operations.
+* **Integer arrays.** Preserve Clsr and Cor as binary word operations.
+  Cadda accepts computed integer offsets and literal multiples of four
+  bytes on this target. This accommodates the tagged index correction.
+  The result is a derived address. Ccheckbound takes bound then index and
+  has a void result. Preserve the compiler's operands even for folded constant
+  checks. Continue only when the unsigned index is below the bound. Use the
+  nearest protected exception edge when one exists.
+* **Loops.** In effect position recognize
+  `Ccatch (Recursive, [(k, [], body, dbg)], Cexit (k, []))`.
+  Snapshot incoming state, branch to a fresh header, reserve one phi per
+  scoped mutable binding and lower body with k bound to the header.
+  Each matching Cexit records a back edge. Other exits retain their outer
+  targets. Complete each phi with the entry value and one value per back
+  edge. Ordinary fallthrough remains possible only when the body falls
+  through. Propagate Val inputs through dependent Int/Val phis until stable
+  and update the return machine type. This finite join preserves fixed
+  opcode result types and keeps semantic information separate.

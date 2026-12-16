@@ -1,0 +1,31 @@
+Clet (a/271,
+  Cop (Calloc,
+    [Cconst_natint (2048n, dbg);
+     Cvar x/269;
+     Cop (Caddi,
+       [Cvar x/269; Cconst_int (2, dbg)],
+       dbg)],
+    dbg),
+  Csequence (
+    Cop (Ccheckbound,
+      [Cop (Clsr,
+         [Cop (Cload (Word_int, Mutable),
+            [Cop (Cadda,
+               [Cvar a/271; Cconst_int (-8, dbg)],
+               dbg)],
+            dbg);
+          Cconst_int (9, dbg)],
+         dbg);
+       Cvar i/270],
+      dbg),
+    Cop (Cload (Word_int, Mutable),
+      [Cop (Cadda,
+         [Cop (Cadda,
+            [Cvar a/271;
+             Cop (Clsl,
+               [Cvar i/270; Cconst_int (2, dbg)],
+               dbg)],
+            dbg);
+          Cconst_int (-4, dbg)],
+         dbg)],
+      dbg)))

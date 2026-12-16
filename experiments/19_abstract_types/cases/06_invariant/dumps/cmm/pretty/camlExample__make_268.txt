@@ -1,0 +1,16 @@
+Cifthenelse (
+  Cop (Ccmpi Clt,
+    [Cvar x/270; Cconst_int (1, dbg)],
+    dbg),
+  dbg,
+  Cop (Craise Raise_notrace,
+    [Cop (Cload (Word_val, Mutable),
+       [Cop (Cadda,
+          [Cconst_symbol ("camlStdlib", dbg);
+           Cconst_int (16, dbg)],
+          dbg)],
+       dbg)],
+    dbg),
+  dbg,
+  Cvar x/270,
+  dbg)

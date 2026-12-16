@@ -1,0 +1,47 @@
+
+cmm:
+(data)
+(data
+ int 4087
+ "camlExample__2":
+ addr "caml_curry3"
+ int 216172782113783815
+ addr "camlExample__set_267")
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_319")
+(data int 2816 global "camlExample" "camlExample": int 1 int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,23-55} camlExample__set_267
+     (a/269: val i/270: val v/271: val)
+ (checkbound{example.ml:1,45-55} (>>u (load_mut int (+a a/269 -8)) 9) i/270)
+ (store int (+a (+a a/269 (<< i/270 2)) -4) v/271) 1)
+
+(function{example.ml:2,12-66} camlExample__compute_319
+     (x/321: val i/322: val)
+ (let a/323 (alloc{example.ml:2,26-38} 2048 x/321 (+ x/321 2))
+   (app{example.ml:2,42-51} "camlExample__set_267" a/323 i/322 15 unit)
+   (+
+     (-
+       (seq
+         (checkbound{example.ml:2,53-58} (load_mut int (+a a/323 -8)) 1023)
+         (load_mut int a/323))
+       (seq
+         (checkbound{example.ml:2,61-66} (load_mut int (+a a/323 -8)) 2047)
+         (load_mut int (+a a/323 8))))
+     1)))
+
+(function camlExample__entry ()
+ (let set/267 "camlExample__2" (store val(root-init) "camlExample" set/267))
+ (let compute/319 "camlExample__1"
+   (store val(root-init) (+a "camlExample" 8) compute/319))
+ 1)
+
+(data)

@@ -1,0 +1,43 @@
+*** Linearized code
+camlExample__compute_267: {example.ml:1,12-81}
+  prologue {example.ml:1,26-40}
+  L102: {example.ml:1,26-40}
+  {x/29[%rax]* i/30[%rbx]*}
+  a/31[%rdi] := alloc 24 {example.ml:1,26-40}
+  spilled-a/41[s0] := a/31[%rdi] (spill)
+  [a/31[%rdi] + -8] := 2048 (init)
+  val[a/31[%rdi]] := x/29[%rax] (init)
+  I/32[%rax] := I/32[%rax] + 2 {example.ml:1,32-37}
+  val[a/31[%rdi] + 8] := I/32[%rax] (init)
+  push trap L101
+  I/33[%rax] := int mut[a/31[%rdi] + -8] {example.ml:1,48-58}
+  I/34[%rax] := I/34[%rax] >>u 9 {example.ml:1,48-58}
+  I/34[%rax]check > i/30[%rbx] {example.ml:1,48-58}
+  [a/31[%rdi] + i/30[%rbx] * 4 + -4] := 15 (assign) {example.ml:1,48-58}
+  I/35[%rax] := int mut[a/31[%rdi] + -8] {example.ml:1,60-65}
+  I/36[%rax] := I/36[%rax] >>u 9 {example.ml:1,60-65}
+  I/36[%rax]check > i/30[%rbx] {example.ml:1,60-65}
+  I/37[%rax] := int mut[a/31[%rdi] + i/30[%rbx] * 4 + -4] {example.ml:1,60-65}
+  pop trap
+  goto L100
+  L101:
+  enter trap
+  a/42[%rbx] := spilled-a/41[s0] (reload)
+  I/39[%rax] := int mut[a/42[%rbx] + -8] {example.ml:1,76-81}
+  I/39[%rax]check > 1023 {example.ml:1,76-81}
+  I/40[%rax] := int mut[a/42[%rbx]] {example.ml:1,76-81}
+  reload retaddr
+  return R/0[%rax]
+  L100:
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L107:
+  compute/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := compute/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

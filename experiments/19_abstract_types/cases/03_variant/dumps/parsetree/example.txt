@@ -1,0 +1,211 @@
+[
+  structure_item (example.ml[1,0+0]..[9,253+3])
+    Pstr_module
+    "Box" (example.ml[1,0+7]..[1,0+10])
+      module_expr (example.ml[1,0+11]..[9,253+3])
+        Pmod_constraint
+        module_expr (example.ml[5,70+6]..[9,253+3])
+          Pmod_structure
+          [
+            structure_item (example.ml[6,83+2]..[6,83+35])
+              Pstr_type Rec
+              [
+                type_declaration "t" (example.ml[6,83+7]..[6,83+8]) (example.ml[6,83+2]..[6,83+35])
+                  ptype_params =
+                    []
+                  ptype_cstrs =
+                    []
+                  ptype_kind =
+                    Ptype_variant
+                      [
+                        (example.ml[6,83+11]..[6,83+18])
+                          "Missing" (example.ml[6,83+11]..[6,83+18])
+                          []
+                          None
+                        (example.ml[6,83+19]..[6,83+35])
+                          "Present" (example.ml[6,83+21]..[6,83+28])
+                          [
+                            core_type (example.ml[6,83+32]..[6,83+35])
+                              Ptyp_constr "int" (example.ml[6,83+32]..[6,83+35])
+                              []
+                          ]
+                          None
+                      ]
+                  ptype_private = Public
+                  ptype_manifest =
+                    None
+              ]
+            structure_item (example.ml[7,119+2]..[7,119+66])
+              Pstr_value Nonrec
+              [
+                <def>
+                    attribute "inline"
+                      [
+                        structure_item (example.ml[7,119+14]..[7,119+19])
+                          Pstr_eval
+                          expression (example.ml[7,119+14]..[7,119+19])
+                            Pexp_ident "never" (example.ml[7,119+14]..[7,119+19])
+                      ]
+                  pattern (example.ml[7,119+21]..[7,119+25])
+                    Ppat_var "make" (example.ml[7,119+21]..[7,119+25])
+                  expression (example.ml[7,119+26]..[7,119+66]) ghost
+                    Pexp_fun
+                    Nolabel
+                    None
+                    pattern (example.ml[7,119+26]..[7,119+27])
+                      Ppat_var "x" (example.ml[7,119+26]..[7,119+27])
+                    expression (example.ml[7,119+30]..[7,119+66])
+                      Pexp_ifthenelse
+                      expression (example.ml[7,119+33]..[7,119+38])
+                        Pexp_apply
+                        expression (example.ml[7,119+35]..[7,119+36])
+                          Pexp_ident "<" (example.ml[7,119+35]..[7,119+36])
+                        [
+                          <arg>
+                          Nolabel
+                            expression (example.ml[7,119+33]..[7,119+34])
+                              Pexp_ident "x" (example.ml[7,119+33]..[7,119+34])
+                          <arg>
+                          Nolabel
+                            expression (example.ml[7,119+37]..[7,119+38])
+                              Pexp_constant PConst_int (0,None)
+                        ]
+                      expression (example.ml[7,119+44]..[7,119+51])
+                        Pexp_construct "Missing" (example.ml[7,119+44]..[7,119+51])
+                        None
+                      Some
+                        expression (example.ml[7,119+57]..[7,119+66])
+                          Pexp_construct "Present" (example.ml[7,119+57]..[7,119+64])
+                          Some
+                            expression (example.ml[7,119+65]..[7,119+66])
+                              Pexp_ident "x" (example.ml[7,119+65]..[7,119+66])
+              ]
+            structure_item (example.ml[8,186+2]..[8,186+66])
+              Pstr_value Nonrec
+              [
+                <def>
+                    attribute "inline"
+                      [
+                        structure_item (example.ml[8,186+14]..[8,186+19])
+                          Pstr_eval
+                          expression (example.ml[8,186+14]..[8,186+19])
+                            Pexp_ident "never" (example.ml[8,186+14]..[8,186+19])
+                      ]
+                  pattern (example.ml[8,186+21]..[8,186+25])
+                    Ppat_var "read" (example.ml[8,186+21]..[8,186+25])
+                  expression (example.ml[8,186+28]..[8,186+66])
+                    Pexp_function
+                    [
+                      <case>
+                        pattern (example.ml[8,186+37]..[8,186+44])
+                          Ppat_construct "Missing" (example.ml[8,186+37]..[8,186+44])
+                          None
+                        expression (example.ml[8,186+48]..[8,186+49])
+                          Pexp_constant PConst_int (0,None)
+                      <case>
+                        pattern (example.ml[8,186+52]..[8,186+61])
+                          Ppat_construct "Present" (example.ml[8,186+52]..[8,186+59])
+                          Some
+                            []
+                            pattern (example.ml[8,186+60]..[8,186+61])
+                              Ppat_var "x" (example.ml[8,186+60]..[8,186+61])
+                        expression (example.ml[8,186+65]..[8,186+66])
+                          Pexp_ident "x" (example.ml[8,186+65]..[8,186+66])
+                    ]
+              ]
+          ]
+        module_type (example.ml[1,0+13]..[5,70+3])
+          Pmty_signature
+          [
+            signature_item (example.ml[2,17+2]..[2,17+8])
+              Psig_type Rec
+              [
+                type_declaration "t" (example.ml[2,17+7]..[2,17+8]) (example.ml[2,17+2]..[2,17+8])
+                  ptype_params =
+                    []
+                  ptype_cstrs =
+                    []
+                  ptype_kind =
+                    Ptype_abstract
+                  ptype_private = Public
+                  ptype_manifest =
+                    None
+              ]
+            signature_item (example.ml[3,26+2]..[3,26+21])
+              Psig_value
+              value_description "make" (example.ml[3,26+6]..[3,26+10]) (example.ml[3,26+2]..[3,26+21])
+                core_type (example.ml[3,26+13]..[3,26+21])
+                  Ptyp_arrow
+                  Nolabel
+                  core_type (example.ml[3,26+13]..[3,26+16])
+                    Ptyp_constr "int" (example.ml[3,26+13]..[3,26+16])
+                    []
+                  core_type (example.ml[3,26+20]..[3,26+21])
+                    Ptyp_constr "t" (example.ml[3,26+20]..[3,26+21])
+                    []
+                []
+            signature_item (example.ml[4,48+2]..[4,48+21])
+              Psig_value
+              value_description "read" (example.ml[4,48+6]..[4,48+10]) (example.ml[4,48+2]..[4,48+21])
+                core_type (example.ml[4,48+13]..[4,48+21])
+                  Ptyp_arrow
+                  Nolabel
+                  core_type (example.ml[4,48+13]..[4,48+14])
+                    Ptyp_constr "t" (example.ml[4,48+13]..[4,48+14])
+                    []
+                  core_type (example.ml[4,48+18]..[4,48+21])
+                    Ptyp_constr "int" (example.ml[4,48+18]..[4,48+21])
+                    []
+                []
+          ]
+  structure_item (example.ml[11,258+0]..[11,258+43])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[11,258+4]..[11,258+11])
+          Ppat_var "compute" (example.ml[11,258+4]..[11,258+11])
+        expression (example.ml[11,258+12]..[11,258+43]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[11,258+12]..[11,258+13])
+            Ppat_var "x" (example.ml[11,258+12]..[11,258+13])
+          expression (example.ml[11,258+14]..[11,258+43]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[11,258+14]..[11,258+15])
+              Ppat_var "y" (example.ml[11,258+14]..[11,258+15])
+            expression (example.ml[11,258+18]..[11,258+43])
+              Pexp_apply
+              expression (example.ml[11,258+40]..[11,258+41])
+                Pexp_ident "+" (example.ml[11,258+40]..[11,258+41])
+              [
+                <arg>
+                Nolabel
+                  expression (example.ml[11,258+18]..[11,258+39])
+                    Pexp_apply
+                    expression (example.ml[11,258+18]..[11,258+26])
+                      Pexp_ident "Box.read" (example.ml[11,258+18]..[11,258+26])
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[11,258+27]..[11,258+39])
+                          Pexp_apply
+                          expression (example.ml[11,258+28]..[11,258+36])
+                            Pexp_ident "Box.make" (example.ml[11,258+28]..[11,258+36])
+                          [
+                            <arg>
+                            Nolabel
+                              expression (example.ml[11,258+37]..[11,258+38])
+                                Pexp_ident "x" (example.ml[11,258+37]..[11,258+38])
+                          ]
+                    ]
+                <arg>
+                Nolabel
+                  expression (example.ml[11,258+42]..[11,258+43])
+                    Pexp_ident "y" (example.ml[11,258+42]..[11,258+43])
+              ]
+    ]
+]
+

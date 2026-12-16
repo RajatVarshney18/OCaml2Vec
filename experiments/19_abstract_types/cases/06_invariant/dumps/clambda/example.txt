@@ -1,0 +1,25 @@
+
+clambda:
+(let
+  (Box/277
+     (let
+       (make/268
+          (closure 
+            (fun camlExample__make_268:int 1  x/270[int]
+              (if (< x/270 0) (raise (field 2 (read_symbol camlStdlib)))
+                x/270)) )
+        read/271 (closure  (fun camlExample__read_271 1  x/273 x/273) ))
+       (makeblock 0 make/268 read/271)))
+  (seq (setfield_ptr(root-init) 0 (read_symbol camlExample) Box/277)
+    (let
+      (compute/278
+         (closure 
+           (fun camlExample__compute_278:int 2  x/280[int] y/281[int]
+             (try
+               (apply* camlExample__read_271 
+                 (apply* camlExample__make_268  x/280))
+              with exn/287
+               (if (== exn/287 (field 2 (read_symbol camlStdlib))) y/281
+                 (reraise exn/287)))) ))
+      (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/278))
+    0))

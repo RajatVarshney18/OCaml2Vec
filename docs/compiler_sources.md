@@ -276,3 +276,18 @@ conventions audited for Experiments 15–16 still apply. Compare the actual
 with the [identity caller](../experiments/18_polymorphism/dumps/cmm/pretty/example_expression.txt).
 The latter supplies two representations to one code symbol. The saved
 Typedtree evidence is for inspection only.
+
+## Experiments 19–21 · OCaml 4.14.2
+
+* `typing/typedtree.mli` defines Tstr_module, Tmod_constraint, Tmod_structure,
+  Texp_array, Texp_while and Texp_for. Compare the exposed signature in
+  [Experiment 19](../experiments/19_abstract_types/dumps/typedtree/inferred.txt)
+  with the make and read function bodies in its [Cmm](../experiments/19_abstract_types/dumps/cmm/raw/example.txt).
+* `asmcomp/cmm_helpers.ml` lines 680–747 describe shifted lengths and
+  indexing from tagged offsets. Lines 824–829 implement make_checkbound,
+  including constant-index folding. `asmcomp/selectgen.ml` assigns typ_void
+  to Ccheckbound. See [Experiment 20](../experiments/20_arrays/WALKTHROUGH.md).
+* `asmcomp/cmmgen.ml` from lines 624 and 636 lowers Uwhile and Ufor.
+  `asmcomp/cmm_helpers.ml` lines 320–324 implement create_loop via a
+  recursive Ccatch and matching Cexit. See the [while](../experiments/21_loops/WALKTHROUGH.md)
+  and [for](../experiments/21_loops/cases/01_for/WALKTHROUGH.md) dumps.

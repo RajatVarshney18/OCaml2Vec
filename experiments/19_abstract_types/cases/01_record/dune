@@ -1,0 +1,1 @@
+(library (name abstract_01_record) (modules example))

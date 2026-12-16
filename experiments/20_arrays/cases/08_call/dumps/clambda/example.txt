@@ -1,0 +1,18 @@
+
+clambda:
+(seq
+  (let
+    (set/267
+       (closure 
+         (fun camlExample__set_267:int 3  a/269 i/270[int] v/271[int]
+           (array.set[int] a/269 i/270 v/271)) ))
+    (setfield_ptr(root-init) 0 (read_symbol camlExample) set/267))
+  (let
+    (compute/319
+       (closure 
+         (fun camlExample__compute_319:int 2  x/321[int] i/322[int]
+           (let (a/323 (makearray[int] x/321 (+ x/321 1)))
+             (seq (apply* camlExample__set_267  a/323 i/322 7)
+               (- (array.get[int] a/323 0) (array.get[int] a/323 1))))) ))
+    (setfield_ptr(root-init) 1 (read_symbol camlExample) compute/319))
+  0)

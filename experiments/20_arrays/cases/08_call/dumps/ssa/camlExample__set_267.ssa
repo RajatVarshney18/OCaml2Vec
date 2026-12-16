@@ -1,0 +1,12 @@
+define @camlExample__set_267(%a_269 {mach_type: val}, %i_270 {mach_type: val}, %v_271 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: addr} = Cadda %a_269, -8
+    %t1 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t0
+    %t2 {mach_type: int} = Clsr %t1, 9
+    Ccheckbound %t2, %i_270
+    %t3 {mach_type: int} = Clsl %i_270, 2
+    %t4 {mach_type: addr} = Cadda %a_269, %t3
+    %t5 {mach_type: addr} = Cadda %t4, -4
+    Cstore [chunk=Word_int, mode=Assignment] %t5, %v_271
+    ret 1
+}

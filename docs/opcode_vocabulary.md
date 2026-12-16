@@ -260,3 +260,16 @@ No new computational tokens. Callback calls use Capply and compiler-generated
 helpers, and a polymorphic identity needs only structural ret. Word_val and
 Val do not distinguish source integers, closures and pair pointers. The
 generic comparison boundary does not register Cextcall as supported.
+
+## Experiments 19–21
+
+| Cmm operation | Operands | Machine result | Observed use |
+|---|---|---|---|
+| Clsr | word, literal shift 0–63 | int | logical right shift of array header |
+| Cor | word, word | int | bitwise OR restores the length tag |
+| Ccheckbound | bound, index | void | raises on unsigned index ≥ bound |
+
+Cadda now also handles a computed byte offset and the −4 adjustment.
+Abstract signatures and recursive Ccatch introduce no computational opcode.
+Loop headers reuse phi, br and condbr. A protected Ccheckbound keeps its
+constructor name when rendered with normal and exceptional successors.

@@ -18,6 +18,7 @@ let lower ?(code_symbols=[]) ?(data_symbols=[]) (f : Cmm.fundecl) =
      control signal propagates through operands/bindings until a CFG join. *)
   let exception No_fallthrough in
   let handlers = ref [] in
+  let has_loop = ref false in
   let exception_handler = ref None in
   (* Only Clet_mut identities live here. Immutable bindings remain lexical.
      Persistent snapshots are attached to CFG edges before any scope unwinding. *)
@@ -225,7 +226,7 @@ let lower ?(code_symbols=[]) ?(data_symbols=[]) (f : Cmm.fundecl) =
     | Ccatch (Nonrecursive, [(id, params, handler, dbg)], body) ->
         let merge,results=catch env path id params handler dbg body expression in
         join path dbg merge results
-    | Ccatch _ -> fail path "only single nonrecursive Ccatch is supported"
+    | Ccatch _ -> fail path "unsupported Ccatch shape or result context"
     | Cexit (id, args) ->
         (match List.assoc_opt id !handlers with
          | None -> fail path "unbound or recursive static exit"
@@ -239,6 +240,7 @@ let lower ?(code_symbols=[]) ?(data_symbols=[]) (f : Cmm.fundecl) =
              incoming := (Ssa_builder.label builder,values) :: !incoming;
              Ssa_builder.terminate builder (Ssa.Br target);
              raise No_fallthrough)
+    | Cop (Ccheckbound, _, _) -> fail path "Ccheckbound requires effect context"
     | Cop (Cstore _, _, _) -> fail path "Cstore has no scalar result; expected effect context"
     | Cop (Capply ty, _, _) when ty=Cmm.typ_void -> fail path "void Capply has no scalar result; expected effect context"
     | Cop (Capply _, _, _) as call -> lower_operation env path call
@@ -285,6 +287,30 @@ let lower ?(code_symbols=[]) ?(data_symbols=[]) (f : Cmm.fundecl) =
         let predecessors=List.filter_map(Option.map fst) results in
         if predecessors=[] then begin Ssa_builder.remove_empty builder merge; raise No_fallthrough end;
         Ssa_builder.switch builder merge; merge_state path dbg predecessors
+    | Cmm.Ccatch (Recursive,[(id,[],body,dbg)],Cexit(start,[])) when id=start ->
+        (* The pinned compiler enters a while/for handler with a static exit.
+           Its outer nonrecursive handler already collects the loop exits. *)
+        if List.mem_assoc id !handlers then fail path "duplicate loop identity";
+        has_loop:=true;
+        let header=Ssa_builder.new_block builder dbg in
+        let first=Ssa_builder.label builder in
+        save_edge first;
+        Ssa_builder.terminate builder (Br header);
+        Ssa_builder.switch builder header;
+        let pending=Backend_var.Map.mapi (fun _ (_,ty) ->
+          Ssa_builder.fresh builder,ty) !mutable_values in
+        mutable_values:=Backend_var.Map.map (fun (n,ty)->Ssa.Value(Temporary n),ty) pending;
+        let incoming=ref [] and outer= !handlers in
+        handlers:=(id,(header,[],incoming))::outer;
+        let falls_through=Fun.protect ~finally:(fun ()->handlers:=outer)
+          (fun ()->try discard env (path@[1]) body; true with No_fallthrough->false) in
+        let preds=first::List.rev_map fst !incoming in
+        let phis=Backend_var.Map.bindings pending |> List.map (fun (v,(result,machine_type))->
+          let incoming=List.map (fun pred ->
+            pred,fst(Backend_var.Map.find v (Hashtbl.find edge_states pred))) preds in
+          Ssa.{result;machine_type;incoming;debug=dbg;cmm_path=path@[1]}) in
+        Ssa_builder.complete_header builder header phis;
+        if not falls_through then raise No_fallthrough
     | Cmm.Ccatch (_,[],body) -> discard env (path@[0]) body
     | Ccatch (Nonrecursive,[(id,params,handler,dbg)],body) ->
         let merge,results=catch env path id params handler dbg body discard in
@@ -309,14 +335,14 @@ let lower ?(code_symbols=[]) ?(data_symbols=[]) (f : Cmm.fundecl) =
     (* Empty Ctuple is a zero-component machine value, not a heap tuple.
        It is accepted only when discarded; no fictitious word is emitted. *)
     | Cmm.Cop (opcode, args, dbg) when (match opcode with
-        | Cstore _ -> true | Capply ty -> ty=Cmm.typ_void | _ -> false) ->
+        | Ccheckbound | Cstore _ -> true | Capply ty -> ty=Cmm.typ_void | _ -> false) ->
         let operands=Cmm_arguments.lower (fun n arg -> match opcode,n,arg with
           | Cmm.Capply _,0,Cmm.Cconst_symbol(name,dbg)->Ssa.Symbol(name,dbg)
           | _->fst(expression env (path@[n]) arg)) args in
         (match Cmm_subset.check_operands opcode operands with
          | Ok ty when ty=Cmm.typ_void ->
              (match opcode,!exception_handler with
-              | Cmm.Capply _,Some _ -> ignore(invoke path dbg opcode operands ty)
+              | (Cmm.Capply _ | Ccheckbound),Some _ -> ignore(invoke path dbg opcode operands ty)
               | _ -> Ssa_builder.emit_effect builder ~opcode ~operands ~debug:dbg ~cmm_path:path)
          | Ok _ -> fail path "expected void effect"
          | Error message -> fail path message)
@@ -347,5 +373,6 @@ let lower ?(code_symbols=[]) ?(data_symbols=[]) (f : Cmm.fundecl) =
     | Some(operand,ty) ->
         if ty=Cmm.typ_addr then fail [] "returning derived heap addresses is unsupported";
         let entry,blocks=Ssa_builder.finish builder operand in ty,entry,blocks in
-  Ssa.{ symbol = f.fun_name; parameters; result_type;
-        entry; blocks; debug = f.fun_dbg }
+  let ir=Ssa.{ symbol = f.fun_name; parameters; result_type;
+        entry; blocks; debug = f.fun_dbg } in
+  if !has_loop then Ssa_builder.resolve_loop_types ir else ir

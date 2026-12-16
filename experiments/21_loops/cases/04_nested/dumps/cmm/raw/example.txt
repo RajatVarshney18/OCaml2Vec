@@ -1,0 +1,45 @@
+
+cmm:
+(data)
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_267")
+(data int 1792 global "camlExample" "camlExample": int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,12-105} camlExample__compute_267
+     (x/269: val y/270: val)
+ (let_mut s/271: int x/269
+   (let_mut i/272: int 3
+     (let bound/277 (and y/270 7)
+       (catch
+         (if (> i/272 bound/277) (exit 1)
+           (catch rec (exit 4) with(4)
+             (let_mut j/273: int 3
+               (let bound/279 i/272
+                 (catch
+                   (if (> j/273 bound/279) (exit 2)
+                     (catch rec (exit 3) with(3)
+                       (assign s/271 (+ (+ s/271 j/273) -1))
+                       (let *id_prev*/278 j/273 (assign j/273 (+ j/273 2))
+                         (if (== *id_prev*/278 bound/279) (exit 2) []))
+                       (exit 3)))
+                 with(2) [])))
+             (let *id_prev*/276 i/272 (assign i/272 (+ i/272 2))
+               (if (== *id_prev*/276 bound/277) (exit 1) []))
+             (exit 4)))
+       with(1) [])))
+   s/271))
+
+(function camlExample__entry ()
+ (let compute/267 "camlExample__1"
+   (store val(root-init) "camlExample" compute/267))
+ 1)
+
+(data)

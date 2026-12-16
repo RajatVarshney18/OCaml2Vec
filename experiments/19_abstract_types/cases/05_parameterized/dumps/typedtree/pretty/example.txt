@@ -1,0 +1,40 @@
+Typedtree module Example (inspection only)
+Tstr_module Box
+  public sig type 'a t val make : 'a -> 'a t val read : 'a t -> 'a end
+Tstr_type type 'a t = { value : 'a; }
+Tstr_value Nonrecursive
+  Tpat_var make_269 : 'a -> 'a t
+    Texp_function parameter value_271 : 'a -> 'a t
+      Tpat_var value_271 : 'a
+      Texp_record : 'a t
+        field value (position 0):
+          Texp_ident value : 'a
+Tstr_value Nonrecursive
+  Tpat_var read_272 : 'a t -> 'a
+    Texp_function parameter b_274 : 'a t -> 'a
+      Tpat_var b_274 : 'a t
+      Texp_field value : 'a
+        Texp_ident b : 'a t
+End module
+Tstr_value Nonrecursive
+  Tpat_var compute_279 : int -> int -> int
+    Texp_function parameter x_281 : int -> int -> int
+      Tpat_var x_281 : int
+      Texp_function parameter y_282 : int -> int
+        Tpat_var y_282 : int
+        Texp_apply : int
+          Texp_ident Stdlib.- : int -> int -> int
+          Texp_apply : int
+            Texp_ident Box.read : int Box.t -> int
+            Texp_apply : int Box.t
+              Texp_ident Box.make : int -> int Box.t
+              Texp_ident x : int
+          Texp_apply : int
+            Texp_ident Stdlib.snd : int * int -> int
+            Texp_apply : int * int
+              Texp_ident Box.read : (int * int) Box.t -> int * int
+              Texp_apply : (int * int) Box.t
+                Texp_ident Box.make : int * int -> (int * int) Box.t
+                Texp_tuple : int * int
+                  Texp_ident x : int
+                  Texp_ident y : int

@@ -7,7 +7,9 @@ let () =
   require(Format.asprintf "%a" Cmm_extract.print_phrases phrases=read_file "dumps/cmm/raw/example.txt") "stock Cmm mismatch";
   let higher=String.starts_with ~prefix:"hof_" case in
   let poly=String.starts_with ~prefix:"poly_" case in
-  let include_helpers=higher || poly || String.starts_with ~prefix:"partial_" case in
+  let structural=List.exists (fun prefix -> String.starts_with ~prefix case)
+    ["abstract_";"array_";"loop_"] in
+  let include_helpers=structural || higher || poly || String.starts_with ~prefix:"partial_" case in
   let helpers=Cmm_extract.application_helpers () in
   let phrases=phrases @ helpers in
   if include_helpers then begin
@@ -41,7 +43,7 @@ let () =
       | Ctrywith(a,_,b,_) | Clet(_,a,b)|Csequence(a,b)->visit(path@[0]) a;visit(path@[1]) b
       | Cifthenelse(a,_,b,_,c,_)->visit(path@[0]) a;visit(path@[1]) b;visit(path@[2]) c
       | Cswitch(e,_,cases,_) -> visit(path@[0]) e; Array.iteri(fun n (e,_)->visit(path@[n+1]) e) cases
-      | Ccatch(Nonrecursive,[( _,_,handler,_)],body)->visit(path@[0]) body;visit(path@[1]) handler
+      | Ccatch(_,[( _,_,handler,_)],body)->visit(path@[0]) body;visit(path@[1]) handler
       | Cexit(_,args)->List.iteri(fun n e->visit(path@[n]) e) args
       | Clet_mut(_,_,a,b)->visit(path@[0]) a;visit(path@[1]) b
       | Cassign(_,rhs)->visit(path@[0]) rhs
@@ -71,7 +73,11 @@ let () =
   let bounds=[0;1;-1;2;3;4;min_int;min_int+1;max_int-1;max_int] in
   let rng=Random.State.make [|4142;15|] in
   let random()=let n=Random.State.full_int rng max_int in if Random.State.bool rng then n else -n in
-  let pairs=List.concat_map(fun x->List.map(fun y->x,y)bounds)bounds @ List.init 1000(fun _->let x=random() in x,random()) in
+  let pairs=List.concat_map(fun x->List.map(fun y->x,y)bounds)bounds @ List.init 1000(fun n->
+    let x=random() in
+    (* Full-width random indices almost always fail the first check. *)
+    let y=if String.starts_with ~prefix:"array_" case && n<500 then n mod 3 else random() in
+    x,y) in
   let out=open_out "dumps/validation/inputs.txt" in
   List.iter(fun(x,y)->Printf.fprintf out "%d %d\n" x y) pairs;close_out out;
   require(Sys.command "./dumps/compiled/native < dumps/validation/inputs.txt > dumps/validation/native.txt"=0) "native failure";
@@ -108,6 +114,20 @@ let () =
             "identity must preserve the integer and the original pair"
       | _ -> failwith "expected two calls to the shared identity body"
     end;
+    if case="array_main" then begin
+      (* Static closures also have sizes. Select the tag-zero three-word block. *)
+      let arrays=Hashtbl.to_seq hs.sizes |> Seq.filter (fun (base,_)->
+        Hashtbl.find hs.words (Int64.sub base 8L)=3072L) |> List.of_seq in
+      require (List.length arrays=1) "expected one array";
+      List.iter (fun (base,size) ->
+        require (size=3) "expected three slots";
+        for slot=0 to size-1 do
+          let address=Int64.add base (Int64.of_int (8*slot)) in
+          let delta=if y=slot then 10 else 0 in
+          require (Hashtbl.find hs.words address=tag (x+slot+delta))
+            "wrong slot updated or failed check modified array"
+        done) arrays
+    end;
     callback_count:= !callback_count + !callbacks;
     if higher then begin
       let count=match case with
@@ -124,7 +144,7 @@ let () =
       | "partial_11_argument_raise" when x < 0 -> 0
       | "02_two_instances" | "08_nested" | "partial_04_staged" | "partial_14_underapply_two" -> 2
       | _ -> 1 in
-    require(!ac= !ass && (higher || poly || !ac=expected_allocations)) "unexpected dynamic closure allocation count";
+    require(!ac= !ass && (structural || higher || poly || !ac=expected_allocations)) "unexpected dynamic closure allocation count";
     require(Hashtbl.length hc.words=Hashtbl.length hs.words) "heap size mismatch";
     Hashtbl.iter(fun address word->require(Hashtbl.find hs.words address=word) "heap contents mismatch") hc.words) pairs;
   require(try ignore(input_line native);false with End_of_file->true) "extra native output";close_in native;
@@ -144,4 +164,5 @@ let () =
        | _ -> [])
   end;
   if case="main" then Closure_rules.check (List.hd functions);
-  Printf.printf "PASS %s: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; validated closure layouts, code/environment dispatch, allocation counts, dominance and phis.\n" case
+  Printf.printf "PASS %s: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; %sallocation counts, dominance and phis.\n" case
+    (if structural then "" else "validated closure layouts, code/environment dispatch, ")

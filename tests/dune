@@ -926,3 +926,88 @@
   (run sh %{dep:check_poly_boundaries.sh} %{exe:../bin/main.exe}
    %{dep:../experiments/18_polymorphism/boundaries/generic_comparison/example.ml}
    %{dep:../experiments/18_polymorphism/boundaries/value_restriction.ml.in})))
+
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/19_abstract_types/example.ml ../experiments/19_abstract_types/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/19_abstract_types/example.ml} %{dep:../experiments/19_abstract_types/native_harness.ml} abstract_main)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/19_abstract_types/cases/01_record/example.ml ../experiments/19_abstract_types/cases/01_record/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/19_abstract_types/cases/01_record/example.ml} %{dep:../experiments/19_abstract_types/cases/01_record/native_harness.ml} abstract_01_record)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/19_abstract_types/cases/02_pair/example.ml ../experiments/19_abstract_types/cases/02_pair/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/19_abstract_types/cases/02_pair/example.ml} %{dep:../experiments/19_abstract_types/cases/02_pair/native_harness.ml} abstract_02_pair)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/19_abstract_types/cases/03_variant/example.ml ../experiments/19_abstract_types/cases/03_variant/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/19_abstract_types/cases/03_variant/example.ml} %{dep:../experiments/19_abstract_types/cases/03_variant/native_harness.ml} abstract_03_variant)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/19_abstract_types/cases/04_mutation/example.ml ../experiments/19_abstract_types/cases/04_mutation/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/19_abstract_types/cases/04_mutation/example.ml} %{dep:../experiments/19_abstract_types/cases/04_mutation/native_harness.ml} abstract_04_mutation)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/19_abstract_types/cases/05_parameterized/example.ml ../experiments/19_abstract_types/cases/05_parameterized/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/19_abstract_types/cases/05_parameterized/example.ml} %{dep:../experiments/19_abstract_types/cases/05_parameterized/native_harness.ml} abstract_05_parameterized)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/19_abstract_types/cases/06_invariant/example.ml ../experiments/19_abstract_types/cases/06_invariant/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/19_abstract_types/cases/06_invariant/example.ml} %{dep:../experiments/19_abstract_types/cases/06_invariant/native_harness.ml} abstract_06_invariant)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/example.ml ../experiments/20_arrays/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/example.ml} %{dep:../experiments/20_arrays/native_harness.ml} array_main)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/cases/01_read/example.ml ../experiments/20_arrays/cases/01_read/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/cases/01_read/example.ml} %{dep:../experiments/20_arrays/cases/01_read/native_harness.ml} array_01_read)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/cases/02_write/example.ml ../experiments/20_arrays/cases/02_write/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/cases/02_write/example.ml} %{dep:../experiments/20_arrays/cases/02_write/native_harness.ml} array_02_write)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/cases/03_length/example.ml ../experiments/20_arrays/cases/03_length/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/cases/03_length/example.ml} %{dep:../experiments/20_arrays/cases/03_length/native_harness.ml} array_03_length)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/cases/04_alias/example.ml ../experiments/20_arrays/cases/04_alias/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/cases/04_alias/example.ml} %{dep:../experiments/20_arrays/cases/04_alias/native_harness.ml} array_04_alias)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/cases/05_index_ref/example.ml ../experiments/20_arrays/cases/05_index_ref/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/cases/05_index_ref/example.ml} %{dep:../experiments/20_arrays/cases/05_index_ref/native_harness.ml} array_05_index_ref)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/cases/06_catch/example.ml ../experiments/20_arrays/cases/06_catch/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/cases/06_catch/example.ml} %{dep:../experiments/20_arrays/cases/06_catch/native_harness.ml} array_06_catch)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/cases/07_swap/example.ml ../experiments/20_arrays/cases/07_swap/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/cases/07_swap/example.ml} %{dep:../experiments/20_arrays/cases/07_swap/native_harness.ml} array_07_swap)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/20_arrays/cases/08_call/example.ml ../experiments/20_arrays/cases/08_call/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/20_arrays/cases/08_call/example.ml} %{dep:../experiments/20_arrays/cases/08_call/native_harness.ml} array_08_call)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/example.ml ../experiments/21_loops/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/example.ml} %{dep:../experiments/21_loops/native_harness.ml} loop_main)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/01_for/example.ml ../experiments/21_loops/cases/01_for/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/01_for/example.ml} %{dep:../experiments/21_loops/cases/01_for/native_harness.ml} loop_01_for)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/02_down/example.ml ../experiments/21_loops/cases/02_down/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/02_down/example.ml} %{dep:../experiments/21_loops/cases/02_down/native_harness.ml} loop_02_down)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/03_branch/example.ml ../experiments/21_loops/cases/03_branch/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/03_branch/example.ml} %{dep:../experiments/21_loops/cases/03_branch/native_harness.ml} loop_03_branch)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/04_nested/example.ml ../experiments/21_loops/cases/04_nested/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/04_nested/example.ml} %{dep:../experiments/21_loops/cases/04_nested/native_harness.ml} loop_04_nested)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/05_swap/example.ml ../experiments/21_loops/cases/05_swap/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/05_swap/example.ml} %{dep:../experiments/21_loops/cases/05_swap/native_harness.ml} loop_05_swap)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/06_array/example.ml ../experiments/21_loops/cases/06_array/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/06_array/example.ml} %{dep:../experiments/21_loops/cases/06_array/native_harness.ml} loop_06_array)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/07_early_exit/example.ml ../experiments/21_loops/cases/07_early_exit/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/07_early_exit/example.ml} %{dep:../experiments/21_loops/cases/07_early_exit/native_harness.ml} loop_07_early_exit)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/08_old_boundary/example.ml ../experiments/21_loops/cases/08_old_boundary/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/08_old_boundary/example.ml} %{dep:../experiments/21_loops/cases/08_old_boundary/native_harness.ml} loop_08_old_boundary)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/09_widen/example.ml ../experiments/21_loops/cases/09_widen/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/09_widen/example.ml} %{dep:../experiments/21_loops/cases/09_widen/native_harness.ml} loop_09_widen)))
+
+(rule (alias runtest) (deps run_matching.sh ../experiments/21_loops/cases/10_extreme/example.ml ../experiments/21_loops/cases/10_extreme/native_harness.ml)
+ (action (run sh %{dep:run_matching.sh} %{exe:test_closures.exe} %{dep:../experiments/21_loops/cases/10_extreme/example.ml} %{dep:../experiments/21_loops/cases/10_extreme/native_harness.ml} loop_10_extreme)))
+
+(rule (alias runtest)
+ (action (run sh %{dep:check_abstract.sh} %{dep:../experiments/19_abstract_types/example.ml})))

@@ -1,0 +1,87 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[1,0+78])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..example.ml[1,0+11])
+          Tpat_var "compute/267"
+        expression (example.ml[1,0+12]..example.ml[1,0+78]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[1,0+12]..example.ml[1,0+13])
+                Tpat_var "x/269"
+              expression (example.ml[1,0+14]..example.ml[1,0+78]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[1,0+14]..example.ml[1,0+15])
+                      Tpat_var "y/270"
+                    expression (example.ml[1,0+18]..example.ml[1,0+78])
+                      Texp_let Nonrec
+                      [
+                        <def>
+                          pattern (example.ml[1,0+22]..example.ml[1,0+23])
+                            Tpat_var "s/271"
+                          expression (example.ml[1,0+26]..example.ml[1,0+31])
+                            Texp_apply
+                            expression (example.ml[1,0+26]..example.ml[1,0+29])
+                              Texp_ident "Stdlib!.ref"
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[1,0+30]..example.ml[1,0+31])
+                                  Texp_constant Const_int 0
+                            ]
+                      ]
+                      expression (example.ml[1,0+35]..example.ml[1,0+78])
+                        Texp_sequence
+                        expression (example.ml[1,0+35]..example.ml[1,0+74])
+                          Texp_for "_i/272" Up
+                          expression (example.ml[1,0+44]..example.ml[1,0+45])
+                            Texp_constant Const_int 1
+                          expression (example.ml[1,0+49]..example.ml[1,0+59])
+                            Texp_apply
+                            expression (example.ml[1,0+52]..example.ml[1,0+56])
+                              Texp_ident "Stdlib!.land"
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[1,0+50]..example.ml[1,0+51])
+                                  Texp_ident "y/270"
+                              <arg>
+                                Nolabel
+                                expression (example.ml[1,0+57]..example.ml[1,0+58])
+                                  Texp_constant Const_int 3
+                            ]
+                          expression (example.ml[1,0+63]..example.ml[1,0+69])
+                            Texp_apply
+                            expression (example.ml[1,0+65]..example.ml[1,0+67])
+                              Texp_ident "Stdlib!.:="
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[1,0+63]..example.ml[1,0+64])
+                                  Texp_ident "s/271"
+                              <arg>
+                                Nolabel
+                                expression (example.ml[1,0+68]..example.ml[1,0+69])
+                                  Texp_ident "x/269"
+                            ]
+                        expression (example.ml[1,0+76]..example.ml[1,0+78])
+                          Texp_apply
+                          expression (example.ml[1,0+76]..example.ml[1,0+77])
+                            Texp_ident "Stdlib!.!"
+                          [
+                            <arg>
+                              Nolabel
+                              expression (example.ml[1,0+77]..example.ml[1,0+78])
+                                Texp_ident "s/271"
+                          ]
+                ]
+          ]
+    ]
+]
+

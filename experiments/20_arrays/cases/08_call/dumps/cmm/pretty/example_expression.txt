@@ -1,0 +1,46 @@
+Clet (a/323,
+  Cop (Calloc,
+    [Cconst_natint (2048n, dbg);
+     Cvar x/321;
+     Cop (Caddi,
+       [Cvar x/321; Cconst_int (2, dbg)],
+       dbg)],
+    dbg),
+  Csequence (
+    Cop (Capply unit,
+      [Cconst_symbol ("camlExample__set_267", dbg);
+       Cvar a/323;
+       Cvar i/322;
+       Cconst_int (15, dbg)],
+      dbg),
+    Cop (Caddi,
+      [Cop (Csubi,
+         [Csequence (
+            Cop (Ccheckbound,
+              [Cop (Cload (Word_int, Mutable),
+                 [Cop (Cadda,
+                    [Cvar a/323; Cconst_int (-8, dbg)],
+                    dbg)],
+                 dbg);
+               Cconst_int (1023, dbg)],
+              dbg),
+            Cop (Cload (Word_int, Mutable),
+              [Cvar a/323],
+              dbg));
+          Csequence (
+            Cop (Ccheckbound,
+              [Cop (Cload (Word_int, Mutable),
+                 [Cop (Cadda,
+                    [Cvar a/323; Cconst_int (-8, dbg)],
+                    dbg)],
+                 dbg);
+               Cconst_int (2047, dbg)],
+              dbg),
+            Cop (Cload (Word_int, Mutable),
+              [Cop (Cadda,
+                 [Cvar a/323; Cconst_int (8, dbg)],
+                 dbg)],
+              dbg))],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg)))

@@ -1,0 +1,28 @@
+Cop (Caddi,
+  [Cop (Csubi,
+     [Cop (Capply val,
+        [Cconst_symbol ("camlExample__read_272", dbg);
+         Cop (Capply val,
+           [Cconst_symbol ("camlExample__make_269", dbg);
+            Cvar x/281],
+           dbg)],
+        dbg);
+      Cop (Cload (Word_val, Mutable),
+        [Cop (Cadda,
+           [Cop (Capply val,
+              [Cconst_symbol ("camlExample__read_272", dbg);
+               Cop (Capply val,
+                 [Cconst_symbol ("camlExample__make_269", dbg);
+                  Cop (Calloc,
+                    [Cconst_natint (2048n, dbg);
+                     Cvar x/281;
+                     Cvar y/282],
+                    dbg)],
+                 dbg)],
+              dbg);
+            Cconst_int (8, dbg)],
+           dbg)],
+        dbg)],
+     dbg);
+   Cconst_int (1, dbg)],
+  dbg)

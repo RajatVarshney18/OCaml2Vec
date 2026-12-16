@@ -1,0 +1,20 @@
+(let
+  (Box/277 =
+     (let
+       (make/268 =
+          (function x/270[int] never_inline : int
+            (if (< x/270 0) (raise (field 2 (global Stdlib!))) x/270))
+        read/271 = (function x/273 never_inline x/273))
+       (makeblock 0 make/268 read/271)))
+  (seq (setfield_ptr(root-init) 0 (global Example!) Box/277)
+    (let
+      (compute/278 =
+         (function x/280[int] y/281[int] : int
+           (try
+             (apply (field 1 (field 0 (global Example!)))
+               (apply (field 0 (field 0 (global Example!))) x/280))
+            with exn/287
+             (if (== exn/287 (field 2 (global Stdlib!))) y/281
+               (reraise exn/287)))))
+      (setfield_ptr(root-init) 1 (global Example!) compute/278))
+    0))

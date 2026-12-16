@@ -1,0 +1,39 @@
+Typedtree module Example (inspection only)
+Tstr_module Box
+  public sig type t val make : int -> t val read : t -> int end
+Tstr_type type t = Missing | Present of int
+Tstr_value Nonrecursive
+  Tpat_var make_270 : int -> t
+    Texp_function parameter x_272 : int -> t
+      Tpat_var x_272 : int
+      Texp_ifthenelse : t
+        Texp_apply : bool
+          Texp_ident Stdlib.< : int -> int -> bool
+          Texp_ident x : int
+          Texp_constant 0 : int
+        Texp_construct Missing : t
+        Texp_construct Present : t
+          Texp_ident x : int
+Tstr_value Nonrecursive
+  Tpat_var read_273 : t -> int
+    Texp_function parameter param_276 : t -> int
+      Tpat_construct Missing
+      Texp_constant 0 : int
+      Tpat_construct Present
+        Tpat_var x_275 : int
+      Texp_ident x : int
+End module
+Tstr_value Nonrecursive
+  Tpat_var compute_281 : int -> int -> int
+    Texp_function parameter x_283 : int -> int -> int
+      Tpat_var x_283 : int
+      Texp_function parameter y_284 : int -> int
+        Tpat_var y_284 : int
+        Texp_apply : int
+          Texp_ident Stdlib.+ : int -> int -> int
+          Texp_apply : int
+            Texp_ident Box.read : Box.t -> int
+            Texp_apply : Box.t
+              Texp_ident Box.make : int -> Box.t
+              Texp_ident x : int
+          Texp_ident y : int

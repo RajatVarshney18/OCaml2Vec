@@ -5,7 +5,7 @@ starting exceptions, as requested. The existing OCaml 4.14.2, non-Flambda, amd64
 Linux setup is retained (64-bit words, 63-bit integers). The authoritative project
 specification is unchanged. No exceptions, closures, semantic enrichment or
 embeddings are implemented here. Scope: scalar Int/Val mutable locals in the
-supported acyclic structured control flow; loops remain an explicit boundary.
+supported acyclic structured control flow; loops are covered in Experiment 21.
 
 ## Small main example
 
@@ -179,17 +179,11 @@ under dumps/cmm/pretty. Native harness build artifacts stay in dumps/compiled.
 - [Main validation log](dumps/validation/results.txt)
 - [Boundary example](boundaries/README.md)
 
-## Limits and next step
+## Scope
 
-A while loop emits recursive Ccatch and needs loop-carried state phis/backedges.
-It remains explicitly rejected; this milestone handles acyclic local updates,
-not all imperative control flow. Pointer write barriers, floating operations,
-multiple/recursive static handlers and unsupported runtime effects remain outside
-the tested subset. Original source polymorphism is not semantically enriched.
-
-Existing Ccatch/Cexit are local control transfers, not runtime exceptions.
-Craise/Ctrywith support is the next requested milestone and has not been started.
-Stop here for review before implementing exceptions.
+This experiment covers acyclic updates. [Experiment 14](../14_exceptions/README.md)
+adds runtime exceptions. [Experiment 21](../21_loops/README.md) handles the
+[former while boundary](boundaries/README.md) with loop-carried phis.
 
 ## Reproduce
 

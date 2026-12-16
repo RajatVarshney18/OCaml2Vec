@@ -1,0 +1,26 @@
+Csequence (
+  Csequence (
+    Cop (Ccheckbound,
+      [Cop (Clsr,
+         [Cop (Cload (Word_int, Mutable),
+            [Cop (Cadda,
+               [Cvar a/269; Cconst_int (-8, dbg)],
+               dbg)],
+            dbg);
+          Cconst_int (9, dbg)],
+         dbg);
+       Cvar i/270],
+      dbg),
+    Cop (Cstore (Word_int, Assignment),
+      [Cop (Cadda,
+         [Cop (Cadda,
+            [Cvar a/269;
+             Cop (Clsl,
+               [Cvar i/270; Cconst_int (2, dbg)],
+               dbg)],
+            dbg);
+          Cconst_int (-4, dbg)],
+         dbg);
+       Cvar v/271],
+      dbg)),
+  Cconst_int (1, dbg))

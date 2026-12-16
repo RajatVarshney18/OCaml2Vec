@@ -122,7 +122,7 @@ let check (f : Ssa.func) =
         (match opcode with Cmm.Craise _ -> () | _ -> fail "raise terminator requires Craise");
         if not(scalar(operand_type b.label max_int exception_value)) then fail "invalid exception value"
     | Invoke {call;_} ->
-        (match call.opcode with Cmm.Capply _ -> () | _ -> fail "exceptional call requires Capply");
+        (match call.opcode with Cmm.Capply _ | Ccheckbound -> () | _ -> fail "expected protected Capply or Ccheckbound");
         check_instruction max_int call
     | Br _ -> ()
     | Switch {selector; targets; _} ->

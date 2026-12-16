@@ -1,0 +1,64 @@
+Clet (a/271,
+  Cop (Calloc,
+    [Cconst_natint (2048n, dbg);
+     Cvar x/269;
+     Cop (Caddi,
+       [Cvar x/269; Cconst_int (2, dbg)],
+       dbg)],
+    dbg),
+  Csequence (
+    Csequence (
+      Cop (Ccheckbound,
+        [Cop (Clsr,
+           [Cop (Cload (Word_int, Mutable),
+              [Cop (Cadda,
+                 [Cvar a/271; Cconst_int (-8, dbg)],
+                 dbg)],
+              dbg);
+            Cconst_int (9, dbg)],
+           dbg);
+         Cvar i/270],
+        dbg),
+      Cop (Cstore (Word_int, Assignment),
+        [Cop (Cadda,
+           [Cop (Cadda,
+              [Cvar a/271;
+               Cop (Clsl,
+                 [Cvar i/270; Cconst_int (2, dbg)],
+                 dbg)],
+              dbg);
+            Cconst_int (-4, dbg)],
+           dbg);
+         Cconst_int (15, dbg)],
+        dbg)),
+    Cop (Caddi,
+      [Cop (Csubi,
+         [Csequence (
+            Cop (Ccheckbound,
+              [Cop (Cload (Word_int, Mutable),
+                 [Cop (Cadda,
+                    [Cvar a/271; Cconst_int (-8, dbg)],
+                    dbg)],
+                 dbg);
+               Cconst_int (1023, dbg)],
+              dbg),
+            Cop (Cload (Word_int, Mutable),
+              [Cvar a/271],
+              dbg));
+          Csequence (
+            Cop (Ccheckbound,
+              [Cop (Cload (Word_int, Mutable),
+                 [Cop (Cadda,
+                    [Cvar a/271; Cconst_int (-8, dbg)],
+                    dbg)],
+                 dbg);
+               Cconst_int (2047, dbg)],
+              dbg),
+            Cop (Cload (Word_int, Mutable),
+              [Cop (Cadda,
+                 [Cvar a/271; Cconst_int (8, dbg)],
+                 dbg)],
+              dbg))],
+         dbg);
+       Cconst_int (1, dbg)],
+      dbg)))

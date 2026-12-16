@@ -1,0 +1,178 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[1,0+55])
+    Tstr_value Nonrec
+    [
+      <def>
+          attribute "inline"
+            [
+              structure_item (example.ml[1,0+12]..[1,0+17])
+                Pstr_eval
+                expression (example.ml[1,0+12]..[1,0+17])
+                  Pexp_ident "never" (example.ml[1,0+12]..[1,0+17])
+            ]
+        pattern (example.ml[1,0+19]..example.ml[1,0+22])
+          Tpat_var "set/267"
+        expression (example.ml[1,0+23]..example.ml[1,0+55]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[1,0+24]..example.ml[1,0+25])
+                extra
+                  Tpat_extra_constraint
+                  core_type (example.ml[1,0+28]..example.ml[1,0+37])
+                    Ttyp_constr "array/8!"
+                    [
+                      core_type (example.ml[1,0+28]..example.ml[1,0+31])
+                        Ttyp_constr "int/1!"
+                        []
+                    ]
+                Tpat_alias "a/269"
+                pattern (example.ml[1,0+24]..example.ml[1,0+25])
+                  Tpat_any
+              expression (example.ml[1,0+39]..example.ml[1,0+55]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[1,0+39]..example.ml[1,0+40])
+                      Tpat_var "i/270"
+                    expression (example.ml[1,0+41]..example.ml[1,0+55]) ghost
+                      Texp_function
+                      Nolabel
+                      [
+                        <case>
+                          pattern (example.ml[1,0+41]..example.ml[1,0+42])
+                            Tpat_var "v/271"
+                          expression (example.ml[1,0+45]..example.ml[1,0+55])
+                            Texp_apply
+                            expression (example.ml[1,0+45]..example.ml[1,0+55]) ghost
+                              Texp_ident "Stdlib!.Array.set"
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[1,0+45]..example.ml[1,0+46])
+                                  Texp_ident "a/269"
+                              <arg>
+                                Nolabel
+                                expression (example.ml[1,0+48]..example.ml[1,0+49])
+                                  Texp_ident "i/270"
+                              <arg>
+                                Nolabel
+                                expression (example.ml[1,0+54]..example.ml[1,0+55])
+                                  Texp_ident "v/271"
+                            ]
+                      ]
+                ]
+          ]
+    ]
+  structure_item (example.ml[2,56+0]..example.ml[2,56+66])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[2,56+4]..example.ml[2,56+11])
+          Tpat_var "compute/319"
+        expression (example.ml[2,56+12]..example.ml[2,56+66]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[2,56+12]..example.ml[2,56+13])
+                Tpat_var "x/321"
+              expression (example.ml[2,56+14]..example.ml[2,56+66]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[2,56+14]..example.ml[2,56+15])
+                      Tpat_var "i/322"
+                    expression (example.ml[2,56+18]..example.ml[2,56+66])
+                      Texp_let Nonrec
+                      [
+                        <def>
+                          pattern (example.ml[2,56+22]..example.ml[2,56+23])
+                            Tpat_var "a/323"
+                          expression (example.ml[2,56+26]..example.ml[2,56+38])
+                            Texp_array
+                            [
+                              expression (example.ml[2,56+29]..example.ml[2,56+30])
+                                Texp_ident "x/321"
+                              expression (example.ml[2,56+32]..example.ml[2,56+35])
+                                Texp_apply
+                                expression (example.ml[2,56+33]..example.ml[2,56+34])
+                                  Texp_ident "Stdlib!.+"
+                                [
+                                  <arg>
+                                    Nolabel
+                                    expression (example.ml[2,56+32]..example.ml[2,56+33])
+                                      Texp_ident "x/321"
+                                  <arg>
+                                    Nolabel
+                                    expression (example.ml[2,56+34]..example.ml[2,56+35])
+                                      Texp_constant Const_int 1
+                                ]
+                            ]
+                      ]
+                      expression (example.ml[2,56+42]..example.ml[2,56+66])
+                        Texp_sequence
+                        expression (example.ml[2,56+42]..example.ml[2,56+51])
+                          Texp_apply
+                          expression (example.ml[2,56+42]..example.ml[2,56+45])
+                            Texp_ident "set/267"
+                          [
+                            <arg>
+                              Nolabel
+                              expression (example.ml[2,56+46]..example.ml[2,56+47])
+                                Texp_ident "a/323"
+                            <arg>
+                              Nolabel
+                              expression (example.ml[2,56+48]..example.ml[2,56+49])
+                                Texp_ident "i/322"
+                            <arg>
+                              Nolabel
+                              expression (example.ml[2,56+50]..example.ml[2,56+51])
+                                Texp_constant Const_int 7
+                          ]
+                        expression (example.ml[2,56+53]..example.ml[2,56+66])
+                          Texp_apply
+                          expression (example.ml[2,56+59]..example.ml[2,56+60])
+                            Texp_ident "Stdlib!.-"
+                          [
+                            <arg>
+                              Nolabel
+                              expression (example.ml[2,56+53]..example.ml[2,56+58])
+                                Texp_apply
+                                expression (example.ml[2,56+53]..example.ml[2,56+58]) ghost
+                                  Texp_ident "Stdlib!.Array.get"
+                                [
+                                  <arg>
+                                    Nolabel
+                                    expression (example.ml[2,56+53]..example.ml[2,56+54])
+                                      Texp_ident "a/323"
+                                  <arg>
+                                    Nolabel
+                                    expression (example.ml[2,56+56]..example.ml[2,56+57])
+                                      Texp_constant Const_int 0
+                                ]
+                            <arg>
+                              Nolabel
+                              expression (example.ml[2,56+61]..example.ml[2,56+66])
+                                Texp_apply
+                                expression (example.ml[2,56+61]..example.ml[2,56+66]) ghost
+                                  Texp_ident "Stdlib!.Array.get"
+                                [
+                                  <arg>
+                                    Nolabel
+                                    expression (example.ml[2,56+61]..example.ml[2,56+62])
+                                      Texp_ident "a/323"
+                                  <arg>
+                                    Nolabel
+                                    expression (example.ml[2,56+64]..example.ml[2,56+65])
+                                      Texp_constant Const_int 1
+                                ]
+                          ]
+                ]
+          ]
+    ]
+]
+

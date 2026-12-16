@@ -1,0 +1,12 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] y/270[int] : int
+         (let (total/271 =mut[int] x/269 i/272 =mut[int] 0)
+           (seq
+             (while (< *i/272 (and y/270 7))
+               (seq (assign total/271 (+ *total/271 *i/272))
+                 (assign i/272 (1+ *i/272))))
+             *total/271))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

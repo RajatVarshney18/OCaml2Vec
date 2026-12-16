@@ -1,0 +1,10 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] i/270[int] : int
+         (let (a/271 = (makearray[int] x/269 (+ x/269 1) (+ x/269 2)))
+           (seq
+             (array.set[int] a/271 i/270 (+ (array.get[int] a/271 i/270) 10))
+             (array.get[int] a/271 i/270)))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

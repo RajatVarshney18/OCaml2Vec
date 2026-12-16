@@ -1,0 +1,46 @@
+Typedtree module Example (inspection only)
+Tstr_value Nonrecursive
+  Tpat_var set_267 : int array -> int -> int -> unit
+    Texp_function parameter a_269 : int array -> int -> int -> unit
+      Tpat_alias a_269 : int array
+        Tpat_any : int array
+      Texp_function parameter i_270 : int -> int -> unit
+        Tpat_var i_270 : int
+        Texp_function parameter v_271 : int -> unit
+          Tpat_var v_271 : int
+          Texp_apply : unit
+            Texp_ident Stdlib.Array.set : int array -> int -> int -> unit
+            Texp_ident a : int array
+            Texp_ident i : int
+            Texp_ident v : int
+Tstr_value Nonrecursive
+  Tpat_var compute_319 : int -> int -> int
+    Texp_function parameter x_321 : int -> int -> int
+      Tpat_var x_321 : int
+      Texp_function parameter i_322 : int -> int
+        Tpat_var i_322 : int
+        Texp_let Nonrecursive : int
+          Tpat_var a_323 : int array
+            Texp_array : int array
+              Texp_ident x : int
+              Texp_apply : int
+                Texp_ident Stdlib.+ : int -> int -> int
+                Texp_ident x : int
+                Texp_constant 1 : int
+          body:
+            Texp_sequence : int
+              Texp_apply : unit
+                Texp_ident set : int array -> int -> int -> unit
+                Texp_ident a : int array
+                Texp_ident i : int
+                Texp_constant 7 : int
+              Texp_apply : int
+                Texp_ident Stdlib.- : int -> int -> int
+                Texp_apply : int
+                  Texp_ident Stdlib.Array.get : int array -> int -> int
+                  Texp_ident a : int array
+                  Texp_constant 0 : int
+                Texp_apply : int
+                  Texp_ident Stdlib.Array.get : int array -> int -> int
+                  Texp_ident a : int array
+                  Texp_constant 1 : int

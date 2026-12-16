@@ -1,0 +1,2 @@
+val set : int array -> int -> int -> unit
+val compute : int -> int -> int

@@ -58,3 +58,43 @@ let remove_empty t label =
   if b.instructions <> [] || b.phis <> [] || b.terminator <> None then
     invalid_arg "SSA builder: cannot remove a populated block";
   t.blocks <- List.filter (fun b -> b.label <> label) t.blocks
+
+(* The loop body needs the header definitions before its back edges are known.
+   Reserve IDs first, then install the finished phis at the header's start. *)
+let complete_header t label phis =
+  let b = List.find (fun b -> b.label = label) t.blocks in
+  b.phis <- b.phis @ List.rev phis
+
+(* A back edge can widen a provisional Int to Val. Only phi definitions and
+   the return type depend on these joins. Opcode result types are fixed.
+   The scalar lattice has one upward step, so even cyclic joins terminate. *)
+let resolve_loop_types (f:Ssa.func) =
+  let blocks=Ssa.all_blocks f in
+  let values=Hashtbl.create 16 in
+  let mark id=Hashtbl.replace values id () in
+  let register (i:Ssa.instruction) =
+    if i.machine_type=Cmm.typ_val then Option.iter mark i.result in
+  List.iter (fun (b:Ssa.block) ->
+    List.iter register b.instructions;
+    match b.terminator with
+    | Invoke {call;exception_result;_} -> register call; mark exception_result
+    | _ -> ()) blocks;
+  let is_val = function
+    | Ssa.Value (Temporary n) -> Hashtbl.mem values n
+    | Value (Parameter v) -> List.exists (fun (p:Ssa.parameter) ->
+        Backend_var.same (Backend_var.With_provenance.var p.binding) v &&
+        p.machine_type=Cmm.typ_val) f.parameters
+    | _ -> false in
+  let changed=ref true in
+  while !changed do
+    changed:=false;
+    List.iter (fun (b:Ssa.block) -> List.iter (fun (p:Ssa.phi) ->
+      if not (Hashtbl.mem values p.result) &&
+         List.exists (fun (_,op)->is_val op) p.incoming then
+        (mark p.result; changed:=true)) b.phis) blocks
+  done;
+  let update (b:Ssa.block) = {b with phis=List.map (fun (p:Ssa.phi) ->
+    if Hashtbl.mem values p.result then {p with machine_type=Cmm.typ_val} else p) b.phis} in
+  let result_type=if List.exists (fun (b:Ssa.block)->match b.terminator with
+    | Ret op -> is_val op | _ -> false) blocks then Cmm.typ_val else f.result_type in
+  {f with entry=update f.entry;blocks=List.map update f.blocks;result_type}

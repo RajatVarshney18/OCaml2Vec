@@ -501,3 +501,20 @@ and checks their entry points and arities against the selected function group.
 The evaluator checks the actual target at runtime. The main identity test checks
 word preservation across immediate and heap inputs. Inferred signatures and
 Typedtree artifacts remain separate from machine SSA.
+
+## Experiments 19–21
+
+The Typedtree inspector traverses constrained module structures, arrays,
+while and for expressions. It records source evidence separately from lowering.
+The same compiler-libs Cmm extractor feeds all three experiments.
+
+A protected bounds check uses the existing Invoke terminator. Its normal
+edge carries no result. Its exceptional edge carries the exception value.
+Outside a local handler the check remains an ordered effect.
+
+Loop headers need names before their incoming values are available.
+Cmm_to_ssa reserves those names and records mutable state on each incoming
+edge. Ssa_builder installs the phis and propagates machine types over cyclic
+joins. The existing validator checks the finished graph. The test Cmm
+interpreter follows static exits while the SSA interpreter follows branches
+and reads phi inputs simultaneously. The interpreter budgets are test guards.

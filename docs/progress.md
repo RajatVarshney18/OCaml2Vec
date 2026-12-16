@@ -376,3 +376,14 @@ native comparison count is 235,754. Dune build and the forced full test
 suite passed. Static callback validation now checks entry arity. Two boundary
 checks cover the value restriction and generic comparison. Stopped after
 Experiment 18 before selecting any semantic type mapping strategy.
+
+## Experiments 19–21 — abstract types, arrays and loops
+
+2026-12-15. Abstract module types passed 7,700 comparisons, mutable integer
+arrays 9,900 and loops 12,100. All 27 programs passed 29,700 comparisons
+in total, bringing the cumulative count to 265,454. The pinned Dune build
+and forced test suite passed, including a rejected abstract client and a
+missing loop phi input. All 734 previously saved function SSA files checked
+outside boundary folders in Experiments 01–18 reproduced byte for byte.
+The former Experiment 13 loop boundary is now a positive case. Semantic
+enrichment and embeddings remain deferred.

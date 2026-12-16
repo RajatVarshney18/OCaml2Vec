@@ -1,0 +1,5 @@
+File "client.ml", line 13, characters 23-25:
+13 | let invalid = Box.read 42
+                            ^^
+Error: This expression has type int but an expression was expected of type
+         Box.t

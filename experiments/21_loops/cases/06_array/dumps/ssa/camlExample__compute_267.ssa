@@ -1,0 +1,63 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Csubi %x_269, %y_270
+    %t1 {mach_type: int} = Caddi %t0, 1
+    %t2 {mach_type: val} = Calloc 3072, %x_269, %y_270, %t1
+    %t3 {mach_type: addr} = Cadda %t2, -8
+    %t4 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t3
+    %t5 {mach_type: int} = Clsr %t4, 9
+    %t6 {mach_type: int} = Cor %t5, 1
+    %t7 {mach_type: int} = Caddi %t6, -2
+    %t8 {mach_type: int} = Ccmpi [predicate=Cgt] 1, %t7
+    condbr %t8, b2, b3
+b1:
+    %t27 {mach_type: int} = phi [b6: %t25], [b2: 1]
+    br b9
+b2:
+    br b1
+b3:
+    br b5
+b5:
+    %t9 {mach_type: int} = phi [b3: 1], [b8: %t25]
+    %t10 {mach_type: addr} = Cadda %t2, -8
+    %t11 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t10
+    %t12 {mach_type: int} = Clsr %t11, 9
+    Ccheckbound %t12, %t9
+    %t13 {mach_type: int} = Clsl %t9, 2
+    %t14 {mach_type: addr} = Cadda %t2, %t13
+    %t15 {mach_type: addr} = Cadda %t14, -4
+    %t16 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t15
+    %t17 {mach_type: int} = Caddi %t16, %t9
+    %t18 {mach_type: int} = Caddi %t17, -1
+    %t19 {mach_type: addr} = Cadda %t2, -8
+    %t20 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t19
+    %t21 {mach_type: int} = Clsr %t20, 9
+    Ccheckbound %t21, %t9
+    %t22 {mach_type: int} = Clsl %t9, 2
+    %t23 {mach_type: addr} = Cadda %t2, %t22
+    %t24 {mach_type: addr} = Cadda %t23, -4
+    Cstore [chunk=Word_int, mode=Assignment] %t24, %t18
+    %t25 {mach_type: int} = Caddi %t9, 2
+    %t26 {mach_type: int} = Ccmpi [predicate=Ceq] %t9, %t7
+    condbr %t26, b6, b7
+b6:
+    br b1
+b7:
+    br b8
+b8:
+    br b5
+b9:
+    %t28 {mach_type: addr} = Cadda %t2, -8
+    %t29 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t28
+    Ccheckbound %t29, 3071
+    %t30 {mach_type: addr} = Cadda %t2, 16
+    %t31 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t30
+    %t32 {mach_type: addr} = Cadda %t2, -8
+    %t33 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t32
+    Ccheckbound %t33, 2047
+    %t34 {mach_type: addr} = Cadda %t2, 8
+    %t35 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t34
+    %t36 {mach_type: int} = Caddi %t35, %t31
+    %t37 {mach_type: int} = Caddi %t36, -1
+    ret %t37
+}

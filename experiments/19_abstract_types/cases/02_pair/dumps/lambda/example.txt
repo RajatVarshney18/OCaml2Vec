@@ -1,0 +1,17 @@
+(let
+  (Box/277 =
+     (let
+       (make/268 =
+          (function x/270 never_inline (makeblock 0 (int,*) 0 x/270))
+        read/271 = (function b/273 never_inline (field 1 b/273)))
+       (makeblock 0 make/268 read/271)))
+  (seq (setfield_ptr(root-init) 0 (global Example!) Box/277)
+    (let
+      (compute/278 =
+         (function x/280[int] y/281[int] : int
+           (+
+             (apply (field 1 (field 0 (global Example!)))
+               (apply (field 0 (field 0 (global Example!))) x/280))
+             y/281)))
+      (setfield_ptr(root-init) 1 (global Example!) compute/278))
+    0))

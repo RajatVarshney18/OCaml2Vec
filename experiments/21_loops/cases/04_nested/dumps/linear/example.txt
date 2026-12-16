@@ -1,0 +1,36 @@
+*** Linearized code
+camlExample__compute_267: {example.ml:1,12-105}
+  prologue
+  L104:
+  I/32[%rdi] := 3
+  bound/34[%rbx] := bound/34[%rbx] & 7 {example.ml:1,48-58}
+  if i/33[%rdi] >s bound/34[%rbx] goto L100
+  L101:
+  I/35[%rsi] := 3
+  if j/36[%rsi] >s bound/37[%rdi] goto L102
+  L103:
+  I/38[%rax] := s/31[%rax] + j/36[%rsi] + -1 {example.ml:1,85-91}
+  *id_prev*/39[%rdx] := j/36[%rsi]
+  I/40[%rsi] := I/40[%rsi] + 2
+  if *id_prev*/39[%rdx] ==s bound/37[%rdi] goto L102
+  {s/31[%rax] i/33[%rdi] bound/34[%rbx] j/36[%rsi] bound/37[%rdi]}
+  poll call returning to L103
+  L102:
+  *id_prev*/41[%rsi] := i/33[%rdi]
+  I/42[%rdi] := I/42[%rdi] + 2
+  if *id_prev*/41[%rsi] ==s bound/34[%rbx] goto L100
+  {s/31[%rax] i/33[%rdi] bound/34[%rbx]}
+  poll call returning to L101
+  L100:
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L109:
+  compute/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := compute/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

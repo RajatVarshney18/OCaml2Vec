@@ -1,0 +1,5 @@
+define @camlExample__read_275(%r_277 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %r_277
+    ret %t0
+}

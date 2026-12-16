@@ -1,0 +1,8 @@
+module Counter :
+  sig
+    type t
+    val make : int -> t
+    val add : t -> int -> unit
+    val read : t -> int
+  end
+val compute : int -> int -> int

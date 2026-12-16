@@ -1,0 +1,18 @@
+(let
+  (Counter/282 =
+     (let
+       (make/268 = (function x/270 never_inline (makemutable 0 x/270))
+        add/271 =
+          (function r/273 n/274[int] never_inline : int
+            (setfield_imm 0 r/273 (+ (field 0 r/273) n/274)))
+        read/275 = (function r/277 never_inline (field 0 r/277)))
+       (makeblock 0 make/268 add/271 read/275)))
+  (seq (setfield_ptr(root-init) 0 (global Example!) Counter/282)
+    (let
+      (compute/283 =
+         (function x/285[int] y/286[int] : int
+           (let (c/287 = (apply (field 0 (field 0 (global Example!))) x/285))
+             (seq (apply (field 1 (field 0 (global Example!))) c/287 y/286)
+               (apply (field 2 (field 0 (global Example!))) c/287)))))
+      (setfield_ptr(root-init) 1 (global Example!) compute/283))
+    0))

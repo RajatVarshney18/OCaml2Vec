@@ -50,6 +50,13 @@ let rec expression indent (e : Typedtree.expression) =
   | Texp_field (record,_,label) ->
       line ("Texp_field " ^ label.Types.lbl_name);
       expression (indent+2) record
+  | Texp_while (condition,body) ->
+      line "Texp_while"; expression (indent+2) condition; expression (indent+2) body
+  | Texp_for (id,_,lo,hi,direction,body) ->
+      line ("Texp_for " ^ Ident.unique_name id ^
+        (match direction with Upto -> " to" | Downto -> " downto"));
+      List.iter (expression (indent+2)) [lo;hi;body]
+  | Texp_array fields -> line "Texp_array"; List.iter (expression (indent+2)) fields
   | Texp_tuple fields -> line "Texp_tuple"; List.iter (expression (indent + 2)) fields
   | Texp_apply (fn, args) ->
       line "Texp_apply";
@@ -88,6 +95,28 @@ and pattern indent (p : Typedtree.pattern) =
       (String.make indent ' ') (Ident.unique_name id) Printtyp.type_expr p.pat_type
   | _ -> failwith "Typedtree inspector: pattern outside the supported arithmetic subset"
 
+let rec inspect_module (m:Typedtree.module_expr) =
+  match m.mod_desc with
+  | Tmod_constraint (inner, signature, _, _) ->
+      Format.printf "  public %a@." Printtyp.modtype signature;
+      inspect_module inner
+  | Tmod_structure body -> inspect_structure body
+  | _ -> failwith "Unsupported module expression"
+and inspect_structure (structure:Typedtree.structure) =
+  List.iter (fun (item:Typedtree.structure_item) ->
+    match item.str_desc with
+    | Tstr_module binding ->
+        Format.printf "Tstr_module %s@." (Option.value ~default:"_" binding.mb_name.txt);
+        inspect_module binding.mb_expr;
+        Format.printf "End module@."
+    | Tstr_type (_,decls) -> List.iter (fun (d:Typedtree.type_declaration) ->
+        Format.printf "Tstr_type %a@." (Printtyp.type_declaration d.typ_id) d.typ_type) decls
+    | Tstr_exception e -> Format.printf "Tstr_exception %s@." e.tyexn_constructor.ext_name.txt
+    | Tstr_value (flag,bindings) ->
+        Format.printf "Tstr_value %s@." (match flag with Asttypes.Nonrecursive -> "Nonrecursive" | Recursive -> "Recursive");
+        List.iter (fun (b:Typedtree.value_binding) -> pattern 2 b.vb_pat; expression 4 b.vb_expr) bindings
+    | _ -> failwith "Typedtree inspector: unsupported structure item") structure.str_items
+
 let () =
   if Array.length Sys.argv <> 2 then begin
     prerr_endline "Usage: print_typedtree FILE.cmt"; exit 2
@@ -96,18 +125,6 @@ let () =
     let cmt = Cmt_format.read_cmt Sys.argv.(1) in
     Format.printf "Typedtree module %s (inspection only)@." cmt.cmt_modname;
     match cmt.cmt_annots with
-    | Implementation structure ->
-        List.iter (fun (item : Typedtree.structure_item) ->
-          match item.str_desc with
-          | Tstr_exception e -> Format.printf "Tstr_exception %s@." e.tyexn_constructor.ext_name.txt
-          | Tstr_type (_,declarations) ->
-              List.iter (fun (d:Typedtree.type_declaration) ->
-                Format.printf "Tstr_type %a@." (Printtyp.type_declaration d.typ_id) d.typ_type) declarations
-          | Tstr_value (flag, bindings) ->
-              Format.printf "Tstr_value %s@."
-                (match flag with Asttypes.Nonrecursive -> "Nonrecursive" | Recursive -> "Recursive");
-              List.iter (fun (b : Typedtree.value_binding) ->
-                pattern 2 b.vb_pat; expression 4 b.vb_expr) bindings
-          | _ -> failwith "Typedtree inspector: unsupported structure item") structure.str_items
+    | Implementation structure -> inspect_structure structure
     | _ -> failwith "Typedtree inspector requires an implementation .cmt"
   with exn -> Location.report_exception Format.err_formatter exn; exit 1

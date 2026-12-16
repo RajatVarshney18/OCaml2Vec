@@ -19,6 +19,8 @@ let untag n = Int64.to_int (Int64.shift_right n 1)
 (* Traces contain executed Cop source paths and selected Cifthenelse edges.
    They detect accidental speculation, omission and evaluation-order changes. *)
 exception Raised of int64
+(* A stable test handle for the bounds exception. The runtime message is opaque. *)
+let bounds_exception = 16777344L
 exception Static_exit of int * int64 list
 
 let cmm_eval ?(indirect = fun _ _ -> failwith "unresolved indirect Cmm call") ?(symbol = fun _ -> failwith "unresolved data symbol") ?(memory = fun _ _ -> failwith "no Cmm memory model") ?(call = fun _ _ -> failwith "unresolved Cmm call") ?(on_operation = fun _ -> ()) ?(on_branch = fun _ _ -> ())
@@ -81,6 +83,8 @@ let cmm_eval ?(indirect = fun _ _ -> failwith "unresolved indirect Cmm call") ?(
         let args=Cmm_arguments.lower(fun n arg->eval env (path@[n]) arg) [a;b] in
         let a=List.hd args and b=List.nth args 1 in
         let result = match op with
+          | Clsr when b>=0L && b<64L -> Int64.shift_right_logical a (Int64.to_int b)
+          | Cor -> Int64.logor a b
           | Cand -> Int64.logand a b
           | Caddi -> Int64.add a b | Csubi -> Int64.sub a b | Cmuli -> Int64.mul a b
           | Clsl when b >= 0L && b < 64L -> Int64.shift_left a (Int64.to_int b)
@@ -103,6 +107,12 @@ let cmm_eval ?(indirect = fun _ _ -> failwith "unresolved indirect Cmm call") ?(
     | Cmm.Ctrywith(body,binding,handler,_) ->
         (try discard env (path@[0]) body with Raised exn ->
           discard (Backend_var.Map.add (Backend_var.With_provenance.var binding) exn env) (path@[1]) handler)
+    | Cmm.Ccatch (Recursive,[(id,[],body,_)],Cexit(start,[])) when id=start ->
+        let rec repeat n =
+          require (n < 1000) "Cmm test loop exceeded iteration budget";
+          try discard env (path@[1]) body with
+          | Static_exit(target,[]) when target=id -> repeat (n+1) in
+        repeat 0
     | Cmm.Ccatch (_,[],body) -> discard env (path@[0]) body
     | Ccatch (Nonrecursive,[(id,params,handler,_)],body) ->
         (try discard env (path@[0]) body with Static_exit(target,values) when target=id ->
@@ -121,6 +131,11 @@ let cmm_eval ?(indirect = fun _ _ -> failwith "unresolved indirect Cmm call") ?(
         locals := Backend_var.Map.add v (ref value) !locals;
         Fun.protect ~finally:(fun()->locals:=Backend_var.Map.remove v !locals)
           (fun()->discard env (path@[1]) body)
+    | Cmm.Cop(Ccheckbound,[bound;index],_) ->
+        let args=Cmm_arguments.lower(fun n arg->eval env (path@[n]) arg) [bound;index] in
+        on_operation path;
+        if Int64.unsigned_compare (List.nth args 1) (List.hd args) >= 0 then
+          raise (Raised bounds_exception)
     | Cmm.Cop ((Cstore _ as op), [address;value], _) ->
         let args=Cmm_arguments.lower(fun n arg->eval env (path@[n]) arg) [address;value] in
         let address=List.hd args and value=List.nth args 1 in
@@ -152,6 +167,10 @@ let ssa_eval ?(indirect = fun _ _ -> failwith "unresolved indirect SSA call") ?(
     | Ssa.Constant (n, _) -> Int64.of_int n
     | Value (Parameter v) -> Backend_var.Map.find v params
     | Value (Temporary n) -> Hashtbl.find temps n in
+  let check_bound args = match List.map operand args with
+    | [bound;index] when Int64.unsigned_compare index bound < 0 -> 0L
+    | [_;_] -> raise (Raised bounds_exception)
+    | _ -> failwith "malformed bounds check" in
   let rec execute steps predecessor (block : Ssa.block) =
     require (steps < 1000) "SSA interpreter exceeded block limit";
     (* Phi reads happen simultaneously on entry, from the actual incoming edge. *)
@@ -166,6 +185,10 @@ let ssa_eval ?(indirect = fun _ _ -> failwith "unresolved indirect SSA call") ?(
         | Cmm.Capply _, target::args ->
             (try indirect (operand target) (List.map operand args)
              with Raised _ as exn -> on_operation i.cmm_path; raise exn)
+        | Cmm.Ccheckbound,args ->
+            (try check_bound args with Raised _ as exn -> on_operation i.cmm_path; raise exn)
+        | Cmm.Clsr,[a;Constant(n,_)] -> Int64.shift_right_logical (operand a) n
+        | Cmm.Cor,[a;b] -> Int64.logor (operand a) (operand b)
         | Cmm.Cand, [a; b] -> Int64.logand (operand a) (operand b)
         | Cmm.Csubi, [a; b] -> Int64.sub (operand a) (operand b)
         | Cmm.Clsl, [a; Constant (count, _)] when count >= 0 && count < 64 ->
@@ -191,7 +214,7 @@ let ssa_eval ?(indirect = fun _ _ -> failwith "unresolved indirect SSA call") ?(
         (match target with Some target->goto target | None->raise(Raised exn))
     | Invoke {call=i;normal;exceptional;exception_result} ->
         let outcome=try
-          let value=match i.operands with
+          let value=if i.opcode=Cmm.Ccheckbound then check_bound i.operands else match i.operands with
             | Symbol(name,_)::args -> call name (List.map operand args)
             | target::args -> indirect (operand target) (List.map operand args)
             | [] -> failwith "invalid exceptional call" in Ok value

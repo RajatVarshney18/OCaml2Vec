@@ -4,7 +4,7 @@
 let is_supported = function
   | Cmm.Cstore ((Word_val | Word_int), Assignment) -> true
   | Cmm.Calloc | Cload ((Word_val | Word_int | Byte_unsigned), _) | Cadda -> true
-  | Cmm.Cand | Caddi | Csubi | Clsl | Cmuli | Casr | Ccmpi _ | Ccmpa _ | Capply _ -> true
+  | Cmm.Ccheckbound | Clsr | Cor | Cand | Caddi | Csubi | Clsl | Cmuli | Casr | Ccmpi _ | Ccmpa _ | Capply _ -> true
   | _ -> false
 
 let check_operands opcode operands =
@@ -43,8 +43,11 @@ let check_operands opcode operands =
     | Cload (Word_val, _), [_] -> Ok Cmm.typ_val
     | Cload ((Byte_unsigned | Word_int), _), [_] -> Ok Cmm.typ_int
     | Cload _, _ -> Error "Cload requires one address"
-    | Cadda, [_; Ssa.Constant (offset,_)] when offset = -8 || (offset >= 0 && offset mod 8 = 0) -> Ok Cmm.typ_addr
-    | Cadda, _ -> Error "Cadda requires a literal field offset (nonnegative, word-aligned) or header offset -8"
+    | Ccheckbound, [_; _] -> Ok Cmm.typ_void
+    | Ccheckbound, _ -> Error "Ccheckbound requires a bound and an index"
+    | Cadda, [_; Ssa.Value _] -> Ok Cmm.typ_addr
+    | Cadda, [_; Ssa.Constant (offset,_)] when offset mod 4 = 0 -> Ok Cmm.typ_addr
+    | Cadda, _ -> Error "Cadda requires a computed offset or a multiple of four bytes"
     | Cmm.Capply ty, Ssa.Symbol _ :: args ->
         if ty <> Cmm.typ_int && ty <> Cmm.typ_val && ty <> Cmm.typ_void then Error "Capply requires scalar int/val or void result"
         else if List.exists (function Ssa.Symbol _ -> true | _ -> false) args then
@@ -62,9 +65,9 @@ let check_operands opcode operands =
     | _, operands -> match operands with
     | [_; right] ->
         (match opcode, right with
-         | (Cmm.Casr | Clsl), Ssa.Constant (count, _) when count >= 0 && count < 64 ->
+         | (Cmm.Casr | Clsr | Clsl), Ssa.Constant (count, _) when count >= 0 && count < 64 ->
              Ok Cmm.typ_int
-         | (Casr | Clsl), _ ->
+         | (Casr | Clsr | Clsl), _ ->
              Error (name ^ " requires a literal shift count in 0..63 on this target")
          | _ -> Ok Cmm.typ_int)
     | _ -> Error (name ^ " requires exactly two operands")

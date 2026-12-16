@@ -1,0 +1,195 @@
+[
+  structure_item (example.ml[1,0+0]..example.ml[9,177+3])
+    Tstr_module
+    Box/277
+      module_expr (example.ml[1,0+11]..example.ml[9,177+3])
+        Tmod_constraint
+        module_expr (example.ml[5,70+6]..example.ml[9,177+3])
+          Tmod_structure
+          [
+            structure_item (example.ml[6,83+2]..example.ml[6,83+20])
+              Tstr_type Rec
+              [
+                type_declaration t/267 (example.ml[6,83+2]..example.ml[6,83+20])
+                  ptype_params =
+                    []
+                  ptype_cstrs =
+                    []
+                  ptype_kind =
+                    Ttype_abstract
+                  ptype_private = Public
+                  ptype_manifest =
+                    Some
+                      core_type (example.ml[6,83+11]..example.ml[6,83+20])
+                        Ttyp_tuple
+                        [
+                          core_type (example.ml[6,83+11]..example.ml[6,83+14])
+                            Ttyp_constr "int/1!"
+                            []
+                          core_type (example.ml[6,83+17]..example.ml[6,83+20])
+                            Ttyp_constr "int/1!"
+                            []
+                        ]
+              ]
+            structure_item (example.ml[7,104+2]..example.ml[7,104+36])
+              Tstr_value Nonrec
+              [
+                <def>
+                    attribute "inline"
+                      [
+                        structure_item (example.ml[7,104+14]..[7,104+19])
+                          Pstr_eval
+                          expression (example.ml[7,104+14]..[7,104+19])
+                            Pexp_ident "never" (example.ml[7,104+14]..[7,104+19])
+                      ]
+                  pattern (example.ml[7,104+21]..example.ml[7,104+25])
+                    Tpat_var "make/268"
+                  expression (example.ml[7,104+26]..example.ml[7,104+36]) ghost
+                    Texp_function
+                    Nolabel
+                    [
+                      <case>
+                        pattern (example.ml[7,104+26]..example.ml[7,104+27])
+                          Tpat_var "x/270"
+                        expression (example.ml[7,104+30]..example.ml[7,104+36])
+                          Texp_tuple
+                          [
+                            expression (example.ml[7,104+31]..example.ml[7,104+32])
+                              Texp_constant Const_int 0
+                            expression (example.ml[7,104+34]..example.ml[7,104+35])
+                              Texp_ident "x/270"
+                          ]
+                    ]
+              ]
+            structure_item (example.ml[8,141+2]..example.ml[8,141+35])
+              Tstr_value Nonrec
+              [
+                <def>
+                    attribute "inline"
+                      [
+                        structure_item (example.ml[8,141+14]..[8,141+19])
+                          Pstr_eval
+                          expression (example.ml[8,141+14]..[8,141+19])
+                            Pexp_ident "never" (example.ml[8,141+14]..[8,141+19])
+                      ]
+                  pattern (example.ml[8,141+21]..example.ml[8,141+25])
+                    Tpat_var "read/271"
+                  expression (example.ml[8,141+26]..example.ml[8,141+35]) ghost
+                    Texp_function
+                    Nolabel
+                    [
+                      <case>
+                        pattern (example.ml[8,141+26]..example.ml[8,141+27])
+                          Tpat_var "b/273"
+                        expression (example.ml[8,141+30]..example.ml[8,141+35])
+                          Texp_apply
+                          expression (example.ml[8,141+30]..example.ml[8,141+33])
+                            Texp_ident "Stdlib!.snd"
+                          [
+                            <arg>
+                              Nolabel
+                              expression (example.ml[8,141+34]..example.ml[8,141+35])
+                                Texp_ident "b/273"
+                          ]
+                    ]
+              ]
+          ]
+        module_type (example.ml[1,0+13]..example.ml[5,70+3])
+          Tmty_signature
+          [
+            signature_item (example.ml[2,17+2]..example.ml[2,17+8])
+              Tsig_type Rec
+              [
+                type_declaration t/274 (example.ml[2,17+2]..example.ml[2,17+8])
+                  ptype_params =
+                    []
+                  ptype_cstrs =
+                    []
+                  ptype_kind =
+                    Ttype_abstract
+                  ptype_private = Public
+                  ptype_manifest =
+                    None
+              ]
+            signature_item (example.ml[3,26+2]..example.ml[3,26+21])
+              Tsig_value
+              value_description make/275 (example.ml[3,26+2]..example.ml[3,26+21])
+                core_type (example.ml[3,26+13]..example.ml[3,26+21])
+                  Ttyp_arrow
+                  Nolabel
+                  core_type (example.ml[3,26+13]..example.ml[3,26+16])
+                    Ttyp_constr "int/1!"
+                    []
+                  core_type (example.ml[3,26+20]..example.ml[3,26+21])
+                    Ttyp_constr "t/274"
+                    []
+                []
+            signature_item (example.ml[4,48+2]..example.ml[4,48+21])
+              Tsig_value
+              value_description read/276 (example.ml[4,48+2]..example.ml[4,48+21])
+                core_type (example.ml[4,48+13]..example.ml[4,48+21])
+                  Ttyp_arrow
+                  Nolabel
+                  core_type (example.ml[4,48+13]..example.ml[4,48+14])
+                    Ttyp_constr "t/274"
+                    []
+                  core_type (example.ml[4,48+18]..example.ml[4,48+21])
+                    Ttyp_constr "int/1!"
+                    []
+                []
+          ]
+  structure_item (example.ml[11,182+0]..example.ml[11,182+43])
+    Tstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[11,182+4]..example.ml[11,182+11])
+          Tpat_var "compute/278"
+        expression (example.ml[11,182+12]..example.ml[11,182+43]) ghost
+          Texp_function
+          Nolabel
+          [
+            <case>
+              pattern (example.ml[11,182+12]..example.ml[11,182+13])
+                Tpat_var "x/280"
+              expression (example.ml[11,182+14]..example.ml[11,182+43]) ghost
+                Texp_function
+                Nolabel
+                [
+                  <case>
+                    pattern (example.ml[11,182+14]..example.ml[11,182+15])
+                      Tpat_var "y/281"
+                    expression (example.ml[11,182+18]..example.ml[11,182+43])
+                      Texp_apply
+                      expression (example.ml[11,182+40]..example.ml[11,182+41])
+                        Texp_ident "Stdlib!.+"
+                      [
+                        <arg>
+                          Nolabel
+                          expression (example.ml[11,182+18]..example.ml[11,182+39])
+                            Texp_apply
+                            expression (example.ml[11,182+18]..example.ml[11,182+26])
+                              Texp_ident "Box/277.read"
+                            [
+                              <arg>
+                                Nolabel
+                                expression (example.ml[11,182+27]..example.ml[11,182+39])
+                                  Texp_apply
+                                  expression (example.ml[11,182+28]..example.ml[11,182+36])
+                                    Texp_ident "Box/277.make"
+                                  [
+                                    <arg>
+                                      Nolabel
+                                      expression (example.ml[11,182+37]..example.ml[11,182+38])
+                                        Texp_ident "x/280"
+                                  ]
+                            ]
+                        <arg>
+                          Nolabel
+                          expression (example.ml[11,182+42]..example.ml[11,182+43])
+                            Texp_ident "y/281"
+                      ]
+                ]
+          ]
+    ]
+]
+

@@ -1,0 +1,12 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] y/270[int] : int
+         (let (a/271 = (makearray[int] x/269 y/270 (- x/269 y/270)))
+           (seq
+             (for i/319 0 to (- (array.length[int] a/271) 1)
+               (array.set[int] a/271 i/319
+                 (+ (array.get[int] a/271 i/319) i/319)))
+             (+ (array.get[int] a/271 1) (array.get[int] a/271 2))))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

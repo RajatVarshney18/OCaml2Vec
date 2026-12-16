@@ -1,0 +1,18 @@
+(seq
+  (let
+    (compute/267 =
+       (function x/269[int] y/270[int] : int
+         (let (s/271 =mut[int] x/269)
+           (try
+             (seq
+               (for i/272 0 to 5
+                 (seq
+                   (if (== i/272 (and y/270 7))
+                     (raise (field 2 (global Stdlib!))) 0)
+                   (assign s/271 (+ *s/271 i/272))))
+               *s/271)
+            with exn/274
+             (if (== exn/274 (field 2 (global Stdlib!))) *s/271
+               (reraise exn/274))))))
+    (setfield_ptr(root-init) 0 (global Example!) compute/267))
+  0)

@@ -1,0 +1,2 @@
+Executed functions: camlExample__add_271, camlExample__compute_283, camlExample__make_268, camlExample__read_275
+PASS abstract_04_mutation: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; allocation counts, dominance and phis.

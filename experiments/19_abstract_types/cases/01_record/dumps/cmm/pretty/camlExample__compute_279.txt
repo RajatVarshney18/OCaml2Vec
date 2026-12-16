@@ -1,0 +1,13 @@
+Cop (Caddi,
+  [Cop (Caddi,
+     [Cop (Capply val,
+        [Cconst_symbol ("camlExample__read_272", dbg);
+         Cop (Capply val,
+           [Cconst_symbol ("camlExample__make_269", dbg);
+            Cvar x/281],
+           dbg)],
+        dbg);
+      Cvar y/282],
+     dbg);
+   Cconst_int (-1, dbg)],
+  dbg)

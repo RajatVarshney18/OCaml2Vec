@@ -1,0 +1,5 @@
+define @camlExample__make_269(%x_271 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: val} = Calloc 1024, %x_271
+    ret %t0
+}

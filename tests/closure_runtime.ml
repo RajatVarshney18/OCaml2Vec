@@ -76,5 +76,6 @@ let create phrases =
     let value=run() in
     require(Int64.logand value 1L=1L) "expected a tagged integer result";
     "ok:"^string_of_int(untag value) with
-    Raised 16777216L -> "raise:Exit" in
+    Raised exn when exn=bounds_exception -> "raise:Invalid_argument"
+    | Raised 16777216L -> "raise:Exit" in
   heap,symbol,memory,dispatch,outcome,allocations

@@ -1,0 +1,28 @@
+Clet (a/271,
+  Cifthenelse (
+    Cop (Ccmpi Clt,
+      [Cvar x/269; Cconst_int (1, dbg)],
+      dbg),
+    dbg,
+    Cop (Calloc,
+      [Cconst_natint (1024n, dbg);
+       Cvar y/270],
+      dbg),
+    dbg,
+    Cop (Calloc,
+      [Cconst_natint (2048n, dbg);
+       Cvar x/269;
+       Cvar y/270],
+      dbg),
+    dbg),
+  Cop (Cor,
+    [Cop (Clsr,
+       [Cop (Cload (Word_int, Mutable),
+          [Cop (Cadda,
+             [Cvar a/271; Cconst_int (-8, dbg)],
+             dbg)],
+          dbg);
+        Cconst_int (9, dbg)],
+       dbg);
+     Cconst_int (1, dbg)],
+    dbg))

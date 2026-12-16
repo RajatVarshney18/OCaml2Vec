@@ -37,7 +37,7 @@ let block ppf (b : Ssa.block) =
       (match target with None->Format.fprintf ppf " propagate\n" | Some n->Format.fprintf ppf " handler %a\n" label n)
   | Invoke {call;normal;exceptional;exception_result} ->
       (match call.result with None->Format.fprintf ppf "    " | Some id->Format.fprintf ppf "    %%t%d %a = " id machine_type call.machine_type);
-      Format.fprintf ppf "Capply %a normal %a exception %%t%d {mach_type: val} %a\n"
+      Format.fprintf ppf "%s %a normal %a exception %%t%d {mach_type: val} %a\n" (Cmm_names.operation call.opcode)
         (Format.pp_print_list ~pp_sep:(fun ppf ()->Format.fprintf ppf ", ") operand) call.operands
         label normal exception_result label exceptional
   | Ret op -> Format.fprintf ppf "    ret %a\n" operand op

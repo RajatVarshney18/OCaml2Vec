@@ -1,0 +1,1 @@
+(library (name abstract_05_parameterized) (modules example))

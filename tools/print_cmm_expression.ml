@@ -29,8 +29,9 @@ let rec expression ppf = function
       Format.fprintf ppf "@[<v 2>Clet (%a,@,%a,@,%a)@]"
         Backend_var.print (Backend_var.With_provenance.var binding)
         expression definition expression body
-  | Ccatch (Nonrecursive, [(id, params, handler, _)], body) ->
-      Format.fprintf ppf "@[<v 2>Ccatch (Nonrecursive,@,[(%d, [%a],@,  %a,@,  dbg)],@,%a)@]"
+  | Ccatch (flag, [(id, params, handler, _)], body) ->
+      Format.fprintf ppf "@[<v 2>Ccatch (%s,@,[(%d, [%a],@,  %a,@,  dbg)],@,%a)@]"
+        (match flag with Recursive -> "Recursive" | Nonrecursive -> "Nonrecursive")
         id (Format.pp_print_list ~pp_sep:(fun ppf () -> Format.fprintf ppf "; ")
           (fun ppf (v,ty) -> Format.fprintf ppf "%a: %a"
             Backend_var.print (Backend_var.With_provenance.var v) Printcmm.machtype ty)) params
@@ -60,7 +61,7 @@ let rec expression ppf = function
       Format.fprintf ppf "@[<v 2>Cop (Cload (%s, %s),@,%a,@,dbg)@]"
         (match chunk with Cmm.Word_val -> "Word_val" | Word_int -> "Word_int" | _ -> "Byte_unsigned")
         (match mutability with Asttypes.Mutable -> "Mutable" | Immutable -> "Immutable") arguments args
-  | Cop ((Calloc | Cadda | Cand | Caddi | Csubi | Clsl | Cmuli | Casr) as op, args, _) ->
+  | Cop ((Calloc | Cadda | Ccheckbound | Clsr | Cor | Cand | Caddi | Csubi | Clsl | Cmuli | Casr) as op, args, _) ->
       Format.fprintf ppf "@[<v 2>Cop (%s,@,%a,@,dbg)@]"
         (Cmm_names.operation op) arguments args
   | Cop (op, _, _) ->

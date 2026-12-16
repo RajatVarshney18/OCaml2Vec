@@ -1,0 +1,39 @@
+Clet_mut (total/271, int,
+  Cvar x/269,
+  Clet_mut (i/272, int,
+    Cconst_int (1, dbg),
+    Csequence (
+      Ccatch (Nonrecursive,
+        [(1, [],
+          Ctuple [],
+          dbg)],
+        Ccatch (Recursive,
+          [(2, [],
+            Csequence (
+              Cifthenelse (
+                Cop (Ccmpi Clt,
+                  [Cvar i/272;
+                   Cop (Cand,
+                     [Cvar y/270; Cconst_int (15, dbg)],
+                     dbg)],
+                  dbg),
+                dbg,
+                Csequence (
+                  Cassign (total/271,
+                    Cop (Caddi,
+                      [Cop (Caddi,
+                         [Cvar total/271; Cvar i/272],
+                         dbg);
+                       Cconst_int (-1, dbg)],
+                      dbg)),
+                  Cassign (i/272,
+                    Cop (Caddi,
+                      [Cvar i/272; Cconst_int (2, dbg)],
+                      dbg))),
+                dbg,
+                Cexit (1, []),
+                dbg),
+              Cexit (2, [])),
+            dbg)],
+          Cexit (2, []))),
+      Cvar total/271)))

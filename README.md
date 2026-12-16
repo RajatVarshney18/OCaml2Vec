@@ -153,3 +153,14 @@ callbacks, composition, recursive list functions and callback effects.
 [Experiment 18](experiments/18_polymorphism/README.md) exercises the same
 polymorphic function at different concrete types. Both remain in Phase I.
 The two suites add 34,100 native/Cmm/SSA comparisons.
+
+## Experiments 19–21 — abstraction, arrays and loops
+
+| Experiment | Main observation | Programs | Native/Cmm/SSA comparisons |
+|---|---|---:|---:|
+| [19 · Abstract types](experiments/19_abstract_types/README.md) | Same public interface, different private layouts | 7 | 7,700 |
+| [20 · Mutable integer arrays](experiments/20_arrays/README.md) | Bounds checks, computed addresses and stores | 9 | 9,900 |
+| [21 · Loops](experiments/21_loops/README.md) | Cyclic control flow and loop-carried phis | 11 | 12,100 |
+
+Each experiment links to the compiler dumps, generated SSA, walkthrough and
+individual cases. All three remain in Phase I.

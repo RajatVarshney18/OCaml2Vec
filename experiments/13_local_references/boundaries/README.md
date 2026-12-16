@@ -1,9 +1,8 @@
-# Loop boundary
+# Former loop boundary
 
-[while_loop/example.ml](while_loop/example.ml) is a valid finite loop over local
-references. The compiler emits recursive Ccatch. This requires loop-carried SSA
-phis and is outside the current acyclic mutable-local lowering.
-
-The generator saves actual stock/extracted Cmm, an empty SSA stdout file and the
-exact diagnostic in [validation](while_loop/dumps/validation/diagnostic.txt).
-This is not a runtime exception boundary and does not start exception support.
+[The original loop](while_loop/example.ml) needed a recursive Ccatch.
+The [old diagnostic](while_loop/dumps/validation/diagnostic.txt) and empty
+stdout record the Experiment 13 result. Experiment 21 now generates
+[valid SSA](while_loop/dumps/ssa/example.ssa) for the identical source.
+The boundary script compares it with [case 08](../../21_loops/cases/08_old_boundary/WALKTHROUGH.md).
+Dune checks that removing a header phi input fails validation.

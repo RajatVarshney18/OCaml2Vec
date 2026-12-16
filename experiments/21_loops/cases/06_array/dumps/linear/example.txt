@@ -1,0 +1,49 @@
+*** Linearized code
+camlExample__compute_267: {example.ml:1,12-120}
+  prologue {example.ml:1,26-43}
+  L102: {example.ml:1,26-43}
+  {x/29[%rax]* y/30[%rbx]*}
+  a/31[%rdi] := alloc 32 {example.ml:1,26-43}
+  [a/31[%rdi] + -8] := 3072 (init)
+  val[a/31[%rdi]] := x/29[%rax] (init)
+  val[a/31[%rdi] + 8] := y/30[%rbx] (init)
+  I/32[%rax] := I/32[%rax] - y/30[%rbx] {example.ml:1,35-40}
+  I/33[%rax] := I/33[%rax] + 1 {example.ml:1,35-40}
+  val[a/31[%rdi] + 16] := I/33[%rax] (init)
+  I/34[%rax] := 1
+  I/36[%rbx] := int mut[a/31[%rdi] + -8] {example.ml:1,60-74}
+  I/37[%rbx] := I/37[%rbx] >>u 9 {example.ml:1,60-74}
+  I/38[%rbx] := I/38[%rbx] | 1 {example.ml:1,60-74}
+  bound/39[%rbx] := bound/39[%rbx] + -2 {example.ml:1,60-78}
+  if i/35[%rax] >s bound/39[%rbx] goto L100
+  L101:
+  I/40[%rsi] := int mut[a/31[%rdi] + -8] {example.ml:1,91-96}
+  I/41[%rsi] := I/41[%rsi] >>u 9 {example.ml:1,91-96}
+  I/41[%rsi]check > i/35[%rax] {example.ml:1,91-96}
+  I/42[%rsi] := int mut[a/31[%rdi] + i/35[%rax] * 4 + -4] {example.ml:1,91-96}
+  newval/43[%rsi] := I/42[%rsi] + i/35[%rax] + -1 {example.ml:1,91-100}
+  val[a/31[%rdi] + i/35[%rax] * 4 + -4] := newval/43[%rsi] (assign) {example.ml:1,82-100}
+  *id_prev*/46[%rsi] := i/35[%rax]
+  I/47[%rax] := I/47[%rax] + 2
+  if *id_prev*/46[%rsi] ==s bound/39[%rbx] goto L100
+  {a/31[%rdi]* i/35[%rax] bound/39[%rbx]}
+  poll call returning to L101
+  L100:
+  I/48[%rax] := int mut[a/31[%rdi] + -8] {example.ml:1,115-120}
+  I/48[%rax]check > 3071 {example.ml:1,115-120}
+  I/49[%rbx] := int mut[a/31[%rdi] + 16] {example.ml:1,115-120}
+  I/50[%rax]check > 2047 {example.ml:1,107-112}
+  I/51[%rax] := int mut[a/31[%rdi] + 8] {example.ml:1,107-112}
+  I/52[%rax] := I/51[%rax] + I/49[%rbx] + -1 {example.ml:1,107-120}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L109:
+  compute/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := compute/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

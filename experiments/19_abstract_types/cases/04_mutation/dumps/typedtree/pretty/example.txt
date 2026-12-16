@@ -1,0 +1,63 @@
+Typedtree module Example (inspection only)
+Tstr_module Counter
+  public sig
+           type t
+           val make : int -> t
+           val add : t -> int -> unit
+           val read : t -> int
+         end
+Tstr_type type t = int ref
+Tstr_value Nonrecursive
+  Tpat_var make_268 : 'a -> 'a ref
+    Texp_function parameter x_270 : 'a -> 'a ref
+      Tpat_var x_270 : 'a
+      Texp_apply : 'a ref
+        Texp_ident Stdlib.ref : 'a -> 'a ref
+        Texp_ident x : 'a
+Tstr_value Nonrecursive
+  Tpat_var add_271 : int ref -> int -> unit
+    Texp_function parameter r_273 : int ref -> int -> unit
+      Tpat_var r_273 : int ref
+      Texp_function parameter n_274 : int -> unit
+        Tpat_var n_274 : int
+        Texp_apply : unit
+          Texp_ident Stdlib.:= : int ref -> int -> unit
+          Texp_ident r : int ref
+          Texp_apply : int
+            Texp_ident Stdlib.+ : int -> int -> int
+            Texp_apply : int
+              Texp_ident Stdlib.! : int ref -> int
+              Texp_ident r : int ref
+            Texp_ident n : int
+Tstr_value Nonrecursive
+  Tpat_var read_275 : 'a ref -> 'a
+    Texp_function parameter r_277 : 'a ref -> 'a
+      Tpat_var r_277 : 'a ref
+      Texp_apply : 'a
+        Texp_ident Stdlib.! : 'a ref -> 'a
+        Texp_ident r : 'a ref
+End module
+Tstr_value Nonrecursive
+  Tpat_var compute_283 : int -> int -> int
+    Texp_function parameter x_285 : int -> int -> int
+      Tpat_var x_285 : int
+      Texp_function parameter y_286 : int -> int
+        Tpat_var y_286 : int
+        Texp_let Nonrecursive : int
+          Tpat_var c_287 : Counter.t
+            Texp_apply : Counter.t
+              Texp_ident Counter.make : int -> Counter.t
+              Texp_ident x : int
+          body:
+            Texp_let Nonrecursive : int
+              Tpat_var alias_288 : Counter.t
+                Texp_ident c : Counter.t
+              body:
+                Texp_sequence : int
+                  Texp_apply : unit
+                    Texp_ident Counter.add : Counter.t -> int -> unit
+                    Texp_ident alias : Counter.t
+                    Texp_ident y : int
+                  Texp_apply : int
+                    Texp_ident Counter.read : Counter.t -> int
+                    Texp_ident c : Counter.t

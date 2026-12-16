@@ -1,0 +1,37 @@
+define @camlExample__compute_267(%x_269 {mach_type: val}, %y_270 {mach_type: val}) -> {mach_type: int} {
+entry:
+    %t0 {mach_type: int} = Csubi %x_269, %y_270
+    %t1 {mach_type: int} = Caddi %t0, 1
+    %t2 {mach_type: val} = Calloc 3072, %x_269, %y_270, %t1
+    %t3 {mach_type: int} = Cand %x_269, 3
+    %t4 {mach_type: addr} = Cadda %t2, -8
+    %t5 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t4
+    %t6 {mach_type: int} = Clsr %t5, 9
+    Ccheckbound %t6, %t3
+    %t7 {mach_type: int} = Clsl %t3, 2
+    %t8 {mach_type: addr} = Cadda %t2, %t7
+    %t9 {mach_type: addr} = Cadda %t8, -4
+    %t10 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t9
+    %t11 {mach_type: int} = Caddi %t3, 2
+    %t12 {mach_type: addr} = Cadda %t2, -8
+    %t13 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t12
+    %t14 {mach_type: int} = Clsr %t13, 9
+    Ccheckbound %t14, %t11
+    %t15 {mach_type: int} = Clsl %t11, 2
+    %t16 {mach_type: addr} = Cadda %t2, %t15
+    %t17 {mach_type: addr} = Cadda %t16, -4
+    Cstore [chunk=Word_int, mode=Assignment] %t17, %t10
+    %t18 {mach_type: addr} = Cadda %t2, -8
+    %t19 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t18
+    Ccheckbound %t19, 3071
+    %t20 {mach_type: addr} = Cadda %t2, 16
+    %t21 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t20
+    %t22 {mach_type: addr} = Cadda %t2, -8
+    %t23 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t22
+    Ccheckbound %t23, 2047
+    %t24 {mach_type: addr} = Cadda %t2, 8
+    %t25 {mach_type: int} = Cload [chunk=Word_int, mutability=Mutable] %t24
+    %t26 {mach_type: int} = Csubi %t25, %t21
+    %t27 {mach_type: int} = Caddi %t26, 1
+    ret %t27
+}

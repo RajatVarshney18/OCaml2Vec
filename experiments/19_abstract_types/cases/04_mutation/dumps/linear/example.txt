@@ -1,0 +1,62 @@
+*** Linearized code
+camlExample__make_268: {example.ml:8,26-35}
+  prologue {example.ml:8,30-35}
+  L100: {example.ml:8,30-35}
+  {x/29[%rax]*}
+  V/30[%rbx] := alloc 16 {example.ml:8,30-35}
+  [V/30[%rbx] + -8] := 1024 (init)
+  val[V/30[%rbx]] := x/29[%rax] (init)
+  R/0[%rax] := V/30[%rbx]
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__add_271: {example.ml:9,25-42}
+  L104: {example.ml:9,36-38}
+  V/31[%rdi] := val mut[r/29[%rax]] {example.ml:9,36-38}
+  I/32[%rbx] := V/31[%rdi] + n/30[%rbx] + -1 {example.ml:9,36-42}
+  val[r/29[%rax]] := I/32[%rbx] (assign) {example.ml:9,31-42}
+  I/33[%rax] := 1
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__read_275: {example.ml:10,26-32}
+  L105: {example.ml:10,30-32}
+  V/30[%rax] := val mut[r/29[%rax]] {example.ml:10,30-32}
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__compute_283: {example.ml:13,12-104}
+  prologue
+  L106:
+  spilled-y/33[s0] := y/30[%rbx] (spill)
+  {spilled-y/33[s0]*}
+  R/0[%rax] := call "camlExample__make_268" R/0[%rax] {example.ml:14,10-24}
+  spilled-c/32[s1] := c/31[%rax] (spill)
+  y/34[%rbx] := spilled-y/33[s0] (reload)
+  {spilled-c/32[s1]*}
+  call "camlExample__add_271" R/0[%rax] R/1[%rbx] {example.ml:16,2-21}
+  c/35[%rax] := spilled-c/32[s1] (reload)
+  tailcall "camlExample__read_275" R/0[%rax] {example.ml:17,2-16}
+  
+*** Linearized code
+camlExample__entry:
+  prologue
+  L109:
+  make/29[%rax] := "camlExample__1"
+  add/30[%rbx] := "camlExample__2"
+  read/31[%rdi] := "camlExample__3"
+  {make/29[%rax] add/30[%rbx] read/31[%rdi]}
+  Counter/32[%rsi] := alloc 32 {example.ml:6,6-147}
+  [Counter/32[%rsi] + -8] := 3072 (init)
+  val[Counter/32[%rsi]] := make/29[%rax] (init)
+  val[Counter/32[%rsi] + 8] := add/30[%rbx] (init)
+  val[Counter/32[%rsi] + 16] := read/31[%rdi] (init)
+  I/33[%rax] := "camlExample"
+  val[I/33[%rax]] := Counter/32[%rsi] (init) {example.ml:1,0-250}
+  compute/34[%rbx] := "camlExample__4"
+  val[I/35[%rax] + 8] := compute/34[%rbx] (init)
+  I/36[%rax] := 1
+  reload retaddr
+  return R/0[%rax]
+  

@@ -1,0 +1,53 @@
+
+cmm:
+(data)
+(data
+ int 4087
+ "camlExample__1":
+ addr "caml_curry2"
+ int 144115188075855879
+ addr "camlExample__compute_267")
+(data int 1792 global "camlExample" "camlExample": int 1)
+(data
+ global "camlExample__gc_roots"
+ "camlExample__gc_roots":
+ addr "camlExample"
+ int 0)
+(function{example.ml:1,12-135} camlExample__compute_267
+     (x/269: val y/270: val)
+ (let
+   (a/271 (alloc{example.ml:1,26-36} 2048 x/269 y/270) i/272 (and x/269 3)
+    j/273 (- 4 i/272)
+    t/274
+      (seq
+        (checkbound{example.ml:1,85-90} (>>u (load_mut int (+a a/271 -8)) 9)
+          i/272)
+        (load_mut int (+a (+a a/271 (<< i/272 2)) -4))))
+   (let
+     newval/324
+       (seq
+         (checkbound{example.ml:1,103-108}
+           (>>u (load_mut int (+a a/271 -8)) 9) j/273)
+         (load_mut int (+a (+a a/271 (<< j/273 2)) -4)))
+     (checkbound{example.ml:1,94-108} (>>u (load_mut int (+a a/271 -8)) 9)
+       i/272)
+     (store int (+a (+a a/271 (<< i/272 2)) -4) newval/324))
+   (checkbound{example.ml:1,110-120} (>>u (load_mut int (+a a/271 -8)) 9)
+     j/273)
+   (store int (+a (+a a/271 (<< j/273 2)) -4) t/274)
+   (+
+     (-
+       (seq
+         (checkbound{example.ml:1,122-127} (load_mut int (+a a/271 -8)) 1023)
+         (load_mut int a/271))
+       (seq
+         (checkbound{example.ml:1,130-135} (load_mut int (+a a/271 -8)) 2047)
+         (load_mut int (+a a/271 8))))
+     1)))
+
+(function camlExample__entry ()
+ (let compute/267 "camlExample__1"
+   (store val(root-init) "camlExample" compute/267))
+ 1)
+
+(data)

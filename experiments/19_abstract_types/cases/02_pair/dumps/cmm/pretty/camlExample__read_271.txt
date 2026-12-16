@@ -1,0 +1,5 @@
+Cop (Cload (Word_val, Mutable),
+  [Cop (Cadda,
+     [Cvar b/273; Cconst_int (8, dbg)],
+     dbg)],
+  dbg)

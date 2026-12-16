@@ -1,0 +1,35 @@
+*** Linearized code
+camlExample__compute_267: {example.ml:1,12-83}
+  prologue {example.ml:2,10-31}
+  L100: {example.ml:2,10-31}
+  {x/29[%rax]* i/30[%rbx]*}
+  a/31[%rdi] := alloc 32 {example.ml:2,10-31}
+  [a/31[%rdi] + -8] := 3072 (init)
+  val[a/31[%rdi]] := x/29[%rax] (init)
+  I/32[%rsi] := x/29[%rax]
+  I/32[%rsi] := I/32[%rsi] + 2 {example.ml:2,16-21}
+  val[a/31[%rdi] + 8] := I/32[%rsi] (init)
+  I/33[%rax] := I/33[%rax] + 4 {example.ml:2,23-28}
+  val[a/31[%rdi] + 16] := I/33[%rax] (init)
+  I/34[%rax] := int mut[a/31[%rdi] + -8] {example.ml:3,11-16}
+  I/35[%rax] := I/35[%rax] >>u 9 {example.ml:3,11-16}
+  I/35[%rax]check > i/30[%rbx] {example.ml:3,11-16}
+  I/36[%rax] := int mut[a/31[%rdi] + i/30[%rbx] * 4 + -4] {example.ml:3,11-16}
+  newval/37[%rax] := newval/37[%rax] + 20 {example.ml:3,11-21}
+  val[a/31[%rdi] + i/30[%rbx] * 4 + -4] := newval/37[%rax] (assign) {example.ml:3,2-21}
+  I/40[%rax] := int mut[a/31[%rdi] + -8] {example.ml:4,2-7}
+  I/41[%rax] := I/41[%rax] >>u 9 {example.ml:4,2-7}
+  I/41[%rax]check > i/30[%rbx] {example.ml:4,2-7}
+  I/42[%rax] := int mut[a/31[%rdi] + i/30[%rbx] * 4 + -4] {example.ml:4,2-7}
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L105:
+  compute/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := compute/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

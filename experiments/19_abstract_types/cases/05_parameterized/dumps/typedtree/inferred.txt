@@ -1,0 +1,2 @@
+module Box : sig type 'a t val make : 'a -> 'a t val read : 'a t -> 'a end
+val compute : int -> int -> int

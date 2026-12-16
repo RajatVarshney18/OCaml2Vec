@@ -1,0 +1,11 @@
+define @caml_curry2_1(%arg_330 {mach_type: val}, %clos_331 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: addr} = Cadda %clos_331, 24
+    %t1 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t0
+    %t2 {mach_type: addr} = Cadda %clos_331, 16
+    %t3 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t2
+    %t4 {mach_type: addr} = Cadda %t1, 16
+    %t5 {mach_type: val} = Cload [chunk=Word_val, mutability=Mutable] %t4
+    %t6 {mach_type: val} = Capply %t5, %t3, %arg_330, %t1
+    ret %t6
+}

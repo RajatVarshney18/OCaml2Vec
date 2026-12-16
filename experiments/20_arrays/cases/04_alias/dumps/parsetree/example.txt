@@ -1,0 +1,104 @@
+[
+  structure_item (example.ml[1,0+0]..[1,0+78])
+    Pstr_value Nonrec
+    [
+      <def>
+        pattern (example.ml[1,0+4]..[1,0+11])
+          Ppat_var "compute" (example.ml[1,0+4]..[1,0+11])
+        expression (example.ml[1,0+12]..[1,0+78]) ghost
+          Pexp_fun
+          Nolabel
+          None
+          pattern (example.ml[1,0+12]..[1,0+13])
+            Ppat_var "x" (example.ml[1,0+12]..[1,0+13])
+          expression (example.ml[1,0+14]..[1,0+78]) ghost
+            Pexp_fun
+            Nolabel
+            None
+            pattern (example.ml[1,0+14]..[1,0+15])
+              Ppat_var "i" (example.ml[1,0+14]..[1,0+15])
+            expression (example.ml[1,0+18]..[1,0+78])
+              Pexp_let Nonrec
+              [
+                <def>
+                  pattern (example.ml[1,0+22]..[1,0+23])
+                    Ppat_var "a" (example.ml[1,0+22]..[1,0+23])
+                  expression (example.ml[1,0+26]..[1,0+40])
+                    Pexp_array
+                    [
+                      expression (example.ml[1,0+29]..[1,0+30])
+                        Pexp_ident "x" (example.ml[1,0+29]..[1,0+30])
+                      expression (example.ml[1,0+32]..[1,0+37])
+                        Pexp_apply
+                        expression (example.ml[1,0+34]..[1,0+35])
+                          Pexp_ident "+" (example.ml[1,0+34]..[1,0+35])
+                        [
+                          <arg>
+                          Nolabel
+                            expression (example.ml[1,0+32]..[1,0+33])
+                              Pexp_ident "x" (example.ml[1,0+32]..[1,0+33])
+                          <arg>
+                          Nolabel
+                            expression (example.ml[1,0+36]..[1,0+37])
+                              Pexp_constant PConst_int (1,None)
+                        ]
+                    ]
+              ]
+              expression (example.ml[1,0+44]..[1,0+78])
+                Pexp_let Nonrec
+                [
+                  <def>
+                    pattern (example.ml[1,0+48]..[1,0+49])
+                      Ppat_var "b" (example.ml[1,0+48]..[1,0+49])
+                    expression (example.ml[1,0+52]..[1,0+53])
+                      Pexp_ident "a" (example.ml[1,0+52]..[1,0+53])
+                ]
+                expression (example.ml[1,0+57]..[1,0+78])
+                  Pexp_sequence
+                  expression (example.ml[1,0+57]..[1,0+71])
+                    Pexp_apply
+                    expression (example.ml[1,0+57]..[1,0+71]) ghost
+                      Pexp_ident "Array.set" (example.ml[1,0+57]..[1,0+71]) ghost
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[1,0+57]..[1,0+58])
+                          Pexp_ident "b" (example.ml[1,0+57]..[1,0+58])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[1,0+60]..[1,0+61])
+                          Pexp_ident "i" (example.ml[1,0+60]..[1,0+61])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[1,0+66]..[1,0+71])
+                          Pexp_apply
+                          expression (example.ml[1,0+68]..[1,0+69])
+                            Pexp_ident "-" (example.ml[1,0+68]..[1,0+69])
+                          [
+                            <arg>
+                            Nolabel
+                              expression (example.ml[1,0+66]..[1,0+67])
+                                Pexp_ident "x" (example.ml[1,0+66]..[1,0+67])
+                            <arg>
+                            Nolabel
+                              expression (example.ml[1,0+70]..[1,0+71])
+                                Pexp_constant PConst_int (1,None)
+                          ]
+                    ]
+                  expression (example.ml[1,0+73]..[1,0+78])
+                    Pexp_apply
+                    expression (example.ml[1,0+73]..[1,0+78]) ghost
+                      Pexp_ident "Array.get" (example.ml[1,0+73]..[1,0+78]) ghost
+                    [
+                      <arg>
+                      Nolabel
+                        expression (example.ml[1,0+73]..[1,0+74])
+                          Pexp_ident "a" (example.ml[1,0+73]..[1,0+74])
+                      <arg>
+                      Nolabel
+                        expression (example.ml[1,0+76]..[1,0+77])
+                          Pexp_ident "i" (example.ml[1,0+76]..[1,0+77])
+                    ]
+    ]
+]
+

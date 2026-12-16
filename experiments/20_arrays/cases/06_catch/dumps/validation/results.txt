@@ -1,0 +1,2 @@
+Executed functions: camlExample__compute_267
+PASS array_06_catch: 1100 native/Cmm/SSA outcomes (normal or raised); exact operation/attribute/literal/debug paths; execution traces and heap contents; allocation counts, dominance and phis.

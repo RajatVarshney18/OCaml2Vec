@@ -4,6 +4,9 @@ if [ "$#" -ne 2 ]; then echo "Usage: generate_closures_ir.sh EXPERIMENT_DIR CASE
 root=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 case_id=$2
 case "$case_id" in
+  abstract_*) experiment=19; layout=curried ;;
+  array_*) experiment=20; layout=curried ;;
+  loop_*) experiment=21; layout=curried ;;
   hof_*) experiment=17; layout=curried ;;
   poly_*) experiment=18; layout=curried ;;
   partial_*) experiment=16; layout=curried ;;

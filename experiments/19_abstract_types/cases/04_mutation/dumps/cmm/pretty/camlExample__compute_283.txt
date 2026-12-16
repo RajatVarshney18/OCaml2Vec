@@ -1,0 +1,15 @@
+Clet (c/287,
+  Cop (Capply val,
+    [Cconst_symbol ("camlExample__make_268", dbg);
+     Cvar x/285],
+    dbg),
+  Csequence (
+    Cop (Capply unit,
+      [Cconst_symbol ("camlExample__add_271", dbg);
+       Cvar c/287;
+       Cvar y/286],
+      dbg),
+    Cop (Capply val,
+      [Cconst_symbol ("camlExample__read_275", dbg);
+       Cvar c/287],
+      dbg)))

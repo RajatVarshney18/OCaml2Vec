@@ -1,0 +1,24 @@
+*** Linearized code
+camlExample__compute_267: {example.ml:1,12-98}
+  prologue
+  L102:
+  I/32[%rdi] := 1
+  L101:
+  if i/33[%rdi] >=s 7 goto L100
+  I/34[%rax] := r/31[%rax] + y/30[%rbx] + -1 {example.ml:2,23-29}
+  I/35[%rdi] := I/35[%rdi] + 2 {example.ml:2,31-37}
+  {y/30[%rbx]* r/31[%rax] i/33[%rdi]}
+  poll call returning to L101
+  L100:
+  reload retaddr
+  return R/0[%rax]
+  
+*** Linearized code
+camlExample__entry:
+  L105:
+  compute/29[%rax] := "camlExample__1"
+  I/30[%rbx] := "camlExample"
+  val[I/30[%rbx]] := compute/29[%rax] (init)
+  I/31[%rax] := 1
+  return R/0[%rax]
+  

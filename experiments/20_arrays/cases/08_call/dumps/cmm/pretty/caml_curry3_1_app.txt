@@ -1,0 +1,21 @@
+Clet (clos/337,
+  Cop (Cload (Word_val, Mutable),
+    [Cop (Cadda,
+       [Cvar clos/334; Cconst_int (32, dbg)],
+       dbg)],
+    dbg),
+  Cop (Capply val,
+    [Cop (Cload (Word_val, Mutable),
+       [Cop (Cadda,
+          [Cvar clos/337; Cconst_int (16, dbg)],
+          dbg)],
+       dbg);
+     Cop (Cload (Word_val, Mutable),
+       [Cop (Cadda,
+          [Cvar clos/334; Cconst_int (24, dbg)],
+          dbg)],
+       dbg);
+     Cvar arg2/335;
+     Cvar arg3/336;
+     Cvar clos/337],
+    dbg))

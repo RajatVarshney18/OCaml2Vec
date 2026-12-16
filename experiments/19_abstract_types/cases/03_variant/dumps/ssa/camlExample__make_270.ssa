@@ -1,0 +1,13 @@
+define @camlExample__make_270(%x_272 {mach_type: val}) -> {mach_type: val} {
+entry:
+    %t0 {mach_type: int} = Ccmpi [predicate=Clt] %x_272, 1
+    condbr %t0, b1, b2
+b1:
+    br b3
+b2:
+    %t1 {mach_type: val} = Calloc 1024, %x_272
+    br b3
+b3:
+    %t2 {mach_type: val} = phi [b1: 1], [b2: %t1]
+    ret %t2
+}
